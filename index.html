@@ -25,7 +25,7 @@
 <meta property="og:site_name" content="VOOB"><meta property="og:type" content="website"><meta property="og:title" content="Профиль в VOOB"><meta property="og:description" content="VOOB — Super-App: тренировки, питание, вода, игры и друзья в одном месте. Открой профиль и добавься в друзья."><meta property="og:image" content="https://app.voob.kz/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://app.voob.kz/og.jpg?v=2"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <title>VOOB</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Onest:wght@600&display=swap">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
@@ -5399,6 +5399,25 @@ html.web .hb-sh.w3{--text:#f2f1f6;--muted:#9291a1;--surface:#1a1a22;--surface2:#
 .m1-num,.m1 .w3-num{display:block;font:700 21px/1.2 Unbounded,system-ui,sans-serif;letter-spacing:-.7px}.m1-stk{font-size:17px;max-width:100%;overflow-wrap:anywhere}.m1-mut,.m1 .w3-mut{display:block;color:var(--muted);font-size:12px;line-height:1.45}
 .m1 .w3-lab{color:var(--muted)}
 .m1 .w3-path{margin-left:6px;margin-right:6px}
+/* v1.1280: телефонное окно спора «Воздух + Хроника» */
+.m1-hd.d1-hd h2{font:600 21px/1.2 Onest,Manrope,system-ui,sans-serif;letter-spacing:-.3px}
+.d1-hero{position:relative;text-align:center;color:var(--text);margin-bottom:8px}.d1-hero::before{content:"";position:absolute;inset:-70px -30px 0;pointer-events:none;background:radial-gradient(58% 50% at 50% 46%,color-mix(in srgb,var(--hc) 42%,transparent),transparent 78%)}
+.d1-top{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:196px}.d1-art{width:188px;height:188px;flex:0 1 188px;min-width:0;animation:d1br 6s ease-in-out infinite}.d1-art svg{width:100%;height:100%;overflow:visible}@keyframes d1br{50%{transform:scale(1.06)}}
+.d1-p{width:80px;flex:none;display:flex;flex-direction:column;align-items:center;gap:2px}.d1-p .fav,.d1-p .hb-av{width:64px;height:64px;font-size:24px;margin:8px 0 14px}.d1-p .fav .lvb{display:none}.d1-p b{font-size:13px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.d1-p small{color:var(--green,#5FC98A);font-size:11.5px;font-weight:800}
+.d1-clk{position:relative;display:block;font:600 clamp(32px,11vw,42px)/1.15 Onest,Manrope,system-ui,sans-serif;font-style:normal;font-variant-numeric:tabular-nums;letter-spacing:-1px;white-space:nowrap}.d1-clk s{text-decoration:none;opacity:.5;margin:0 .22em}.d1-cap{position:relative;display:block;color:var(--muted);font-size:12px}.d1-res{position:relative;margin-top:8px;font-weight:800}.d1-hero .m1-go{position:relative;margin-top:12px}
+.d1-tl{position:relative;padding-left:26px;margin-top:14px}.d1-tl::before{content:"";position:absolute;left:7px;width:2px;top:-18px;height:24px;background:linear-gradient(transparent,var(--green,#5FC98A))}
+.d1-it{position:relative;display:flex;justify-content:space-between;gap:8px;padding-bottom:16px}.d1-it>div{min-width:0}.d1-it>span{text-align:right;flex:none}.d1-it b{display:block;font:600 15px/1.35 Onest,Manrope,system-ui,sans-serif}.d1-it small{display:block;color:var(--muted);font-size:12px}
+.d1-it::before{content:"";position:absolute;left:-24px;top:4px;width:12px;height:12px;box-sizing:border-box;border-radius:50%;background:var(--bg);border:2px solid var(--border);z-index:1}
+.d1-it:not(:last-child)::after,.d1-past summary::after{content:"";position:absolute;left:-19px;width:2px;top:16px;bottom:-4px;background:var(--border)}
+.d1-it.p::before{background:var(--green,#5FC98A);border-color:var(--green,#5FC98A)}.d1-it.p::after,.d1-past summary::after{background:var(--green,#5FC98A)!important}
+.d1-it.now::before{background:var(--text);border-color:var(--text);animation:d1pl 2s ease-in-out infinite}.d1-it.now::after{top:18px;background:linear-gradient(var(--green,#5FC98A),var(--border))}@keyframes d1pl{0%,100%{box-shadow:0 0 0 4px color-mix(in srgb,var(--text) 14%,transparent)}50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--text) 5%,transparent);transform:scale(1.1)}}
+.d1-it.nxt>div{flex:1;margin-top:-2px}.d1-it b::first-letter,.d1-it small::first-letter{text-transform:uppercase}.d1-acts{display:flex;flex-direction:column;gap:8px}.d1-acts:empty{display:none}
+.d1-bar{display:block;height:4px;border-radius:9px;background:var(--surface2);margin-top:8px;overflow:hidden}.d1-bar i{display:block;height:100%;border-radius:9px;background:var(--green,#5FC98A)}
+.d1-it.fin:last-child::after{content:"";position:absolute;left:-19px;width:2px;top:16px;height:40px;background:linear-gradient(var(--border),transparent)}
+.d1-past summary,.d1-feed summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}.d1-past summary::-webkit-details-marker,.d1-feed summary::-webkit-details-marker{display:none}
+.d1-past summary{position:relative;padding-bottom:16px;color:var(--green,#5FC98A)}.d1-past summary::before{content:"";position:absolute;left:-22px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--green,#5FC98A)}.d1-past em,.d1-feed em{font-style:normal;color:var(--muted)}.d1-past[open] em,.d1-feed[open] em{transform:rotate(90deg)}
+.d1-feed summary{justify-content:space-between;padding:6px 2px;font-size:14px}
+@media (prefers-reduced-motion:reduce){.d1-art,.d1-it.now::before{animation:none}}
 .m1-st span{background:var(--surface)}
 .m1-cal{display:flex;flex-direction:column}.m1-cal .hb-hw{margin:0 0 6px}.m1 .m1-cal .hb-hm2{margin:0;gap:6px}.m1 .m1-cal .hb-hm2 button{margin-top:0!important}
 .m1 .w3-bdg{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:46px;height:auto;gap:6px}
@@ -6198,7 +6217,7 @@ window.UNG = UNG;
 <script>
 'use strict';
 /* ============================================================ основа ==== */
-const APP = 'VOOB (by BGASHEV) Mini App v1.1279';
+const APP = 'VOOB (by BGASHEV) Mini App v1.1280';
 const API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/STEPS';
 const FEED_API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/voob-feed';   // лента друзей и лайки (v1.420)
 /* v1.694: WEB — возврат с 404.html (GitHub Pages) на нужный адрес, например /friends */
@@ -15665,29 +15684,38 @@ const NETP = Array.from({length: 14}, (_, i) => `<i class="pt" style="--x:${(i *
     const soon = act && d.today < d.starts_on, passed = Math.max(0, Math.min(d.days, d.today - d.starts_on + (done ? 1 : 0))), pct = Math.round(passed / Math.max(1, d.days) * 100), left = Math.max(0, d.ends_on - Math.max(d.today, d.starts_on) + 1);
     const myN = d.my_done != null ? d.my_done : (d.my_days || []).length, peerN = d.peer_done != null ? d.peer_done : (d.peer_days || []).length;
     const res = done ? (tm ? (d.draw ? '🤝 Цель достигнута вместе' : '😬 Цель не достигнута') : d.draw ? (sv ? '🤝 Оба продержались' : '🤝 Ничья') : d.winner === d.peer ? '😬 Поражение' : '🏆 Победа') : '';
-    const sub = `${act ? (soon ? HT('старт') + ' ' + duDay(d.starts_on) : HT('осталось {0} дн.', left)) : done ? HT('спор завершён') : HT('ждёт ответа')}${d.stake ? ' · 🎯 ' + esc(d.stake) : ''}`;
-    const pl = (id, name, label, st) => `<div class="m1-pl"><span class="du-avb">${duAv(id, name, 1)}</span><b>${label}</b>${st ? `<small>${st}</small>` : ''}</div>`;
-    const clk = sv ? `<em class="m1-clk" data-duclk="${d.started_at},${d.ended_at || ''}">${duFmt((d.ended_at || Date.now()) - d.started_at)}</em>` : `<em class="m1-clk">${myN}<s>:</s>${peerN}</em>`;
-    const arena = `<div class="m1-ar du">${w3Art(d.emoji, hc)}<div class="m1-vsr">${pl(UK, tgUser && tgUser.first_name, 'Ты', act && sv ? 'держусь' : '')}<i class="m1-vs">${tm ? '+' : 'VS'}</i>${pl(d.peer, d.peer_name, esc(nm), act && sv ? 'держится' : '')}</div><div class="m1-mid"><span class="m1-cap">${sv ? HT('Время спора') : tm ? HT('Отмечено дней') : HT('Счёт по дням')}</span>${clk}${res ? `<div class="m1-res">${res}</div>` : ''}${tm ? `<small>${HT('нужно {0} дн. у каждого', d.need)}</small>` : ''}</div>${done ? `<button type="button" class="m1-go" data-act="durematch" data-id="${d.id}">${HT('Реванш')}</button>` : ''}</div>`;
-    const nx = w3Next(d.started_at || d.starts_on * 864e5);
-    const top = act && !soon ? `<div class="m1-b m1-row">${nx.ring}${nx.txt}</div>` : `<div class="m1-b m1-c"><b class="m1-num">${d.days} ${HDU()}</b><small class="m1-mut">${duDay(d.starts_on)} → ${duDay(d.ends_on)}</small></div>`;
-    const tiles = m1Two(`<div class="m1-b m1-c">${w3Ring(pct, pct + '%', HT('спора'), hc, 96)}<small class="m1-mut">${done ? HT('спор завершён') : HT('ещё {0} дн.', left)}</small></div>`, `<div class="m1-b m1-c"><b class="m1-num m1-stk">${d.stake ? esc(d.stake) : '—'}</b><small class="m1-mut">🎯 ${HT('ставка')}</small><b class="m1-num" style="margin-top:12px">${d.days} ${HDU()}</b><small class="m1-mut">${duDay(d.starts_on)} → ${duDay(d.ends_on)}</small></div>`);
-    const marks = [30, 90, 180, 365].filter(x => x < d.days * .85 && x / d.days > .3 && x / d.days > pct / 100 + .2).reduce((a, x) => { if (!a.length || (x - a[a.length - 1]) / d.days > .22) a.push(x); return a; }, []);
-    const nowAt = Math.max(24, Math.min(74, pct));
-    const path = `<div class="m1-b">${w3Lab(HT('Путь спора'), pct + '%')}<div class="w3-path"><div class="w3-ln"><i style="width:${soon ? 0 : done && pct >= 100 ? 100 : nowAt}%"></i></div><span class="a on" style="left:0"><u></u><b>${HT('старт')}</b><small>${duDay(d.starts_on)}</small></span>${soon || done ? '' : `<span class="now on" style="left:${nowAt}%"><u></u><b>${HT('{0}-й день', passed + 1)}</b><small>${HT('сегодня')}</small></span>`}${marks.map(x => `<span style="left:${x / d.days * 100}%"><u></u><b>${x} ${HDU()}</b></span>`).join('')}<span class="z${done && pct >= 100 ? ' on' : ''}" style="left:100%"><u></u><b>${HT('финиш')}</b><small>${duDay(d.ends_on)}</small></span></div></div>`;
-    const feed = ev.map(e => ({at: +new Date(e.at), c: e.kind === 'cheat' ? '#ff9d5c' : '#9bb8ff', t: `${e.mine ? 'Ты' : esc(nm)} ${e.kind === 'cheat' ? HT('взял чит-день') : HT('отметил привычку')}`, s: w3Date(+new Date(e.at))}));
-    if (sv && d.started_at) W3MS.filter(x => d.started_at + x * 864e5 <= (d.ended_at || Date.now())).forEach(x => feed.push({at: d.started_at + x * 864e5, c: '#7ee8a8', t: HT('{0} дн. позади', x), s: w3Date(d.started_at + x * 864e5)}));
-    if (d.started_at || !soon) { const t0 = d.started_at || d.starts_on * 864e5; feed.push({at: t0, c: '#ffc65c', t: HT('Спор начался'), s: w3Date(t0)}); }
-    feed.sort((a, b) => b.at - a.at);
-    const feedBox = feed.length ? `<div class="m1-b">${w3Lab(HT('Лента спора'))}${w3Feed(feed.slice(0, 30))}</div>` : '';
+    const sub = `${sv ? HT('Спор на выживание') : tm ? HT('Вместе') : HT('Дуэль')} · ${act ? (soon ? HT('старт') + ' ' + duDay(d.starts_on) : HT('осталось {0} дн.', left)) : done ? HT('спор завершён') : HT('ждёт ответа')}`;
+    const pl = (id, name, label, st) => `<span class="d1-p">${duAv(id, name, 1)}<b>${label}</b>${st ? `<small>${st}</small>` : ''}</span>`;
+    const clk = sv ? `<em class="d1-clk" data-duclk="${d.started_at},${d.ended_at || ''}">${duFmt((d.ended_at || Date.now()) - d.started_at)}</em>` : `<em class="d1-clk">${myN}<s>:</s>${peerN}</em>`;
+    const art = d.emoji === '💧' ? GLX.drop(.62) : GLX.hold(d.emoji, hc);
+    const arena = `<div class="d1-hero"><div class="d1-top">${pl(UK, tgUser && tgUser.first_name, 'Ты', act && sv ? 'держусь' : '')}<span class="d1-art">${art}</span>${pl(d.peer, d.peer_name, esc(nm), act && sv ? 'держится' : '')}</div>${clk}<small class="d1-cap">${sv ? HT('Время спора') : tm ? HT('Отмечено дней') + ' · ' + HT('нужно {0} дн. у каждого', d.need) : HT('Счёт по дням')}</small>${res ? `<div class="d1-res">${res}</div>` : ''}${done ? `<button type="button" class="m1-go" data-act="durematch" data-id="${d.id}">${HT('Реванш')}</button>` : ''}</div>`;
+    /* шкала: позади → сегодня → следующие отметки → финиш */
+    const t0 = d.started_at || d.starts_on * 864e5, gone = sv && d.started_at ? Math.max(0, ((d.ended_at || Date.now()) - d.started_at) / 864e5) : passed;
+    const msDate = x => sv && d.started_at ? w3Date(t0 + x * 864e5) : duDay(d.starts_on + x);
+    const stake = d.stake ? '🎯 ' + esc(/^\d+$/.test(d.stake) ? (+d.stake).toLocaleString('ru-RU') : d.stake) : '';
+    const reached = soon ? [] : W3MS.filter(x => x <= gone && x < d.days), ahead = done ? [] : W3MS.filter(x => x > gone && x < d.days).slice(0, 3);
+    const was = k => { const el = document.querySelector(`#sheet details[data-d1="${d.id}-${k}"]`); return el && el.open ? ' open' : ''; };
+    const it = (cls, title, note, right) => `<div class="d1-it ${cls}"><div><b>${title}</b>${note ? `<small>${note}</small>` : ''}</div>${right ? `<span>${right}</span>` : ''}</div>`;
+    const start = it('p', HT('старт'), '', `<small>${duDay(d.starts_on)}</small>`);
+    const past = soon ? '' : reached.length ? `<details class="d1-past" data-d1="${d.id}-past"${was('past')}><summary>✓ ${HT('Позади отметок: {0}', reached.length)}<em>›</em></summary>${start}${reached.map(x => it('p', x + ' ' + HDU(), '', `<small>${msDate(x)}</small>`)).join('')}</details>` : start;
+    const best = sv && hb0 ? `${HT('вместе')} ${hbDays(hb0)} ${HDU()} · ${HT('рекорд')} ${Math.max(hb0.b || 0, hbDays(hb0))} ${HDU()} · ${HT('срывов')} ${(hb0.rl || []).length}` : HT('ещё {0} дн.', left);
+    const nowItem = done ? '' : soon ? it('now', HT('старт') + ' ' + duDay(d.starts_on), HT('ещё {0} дн.', d.days), '') : it('now', HT('{0}-й день', passed + 1) + ' · ' + HT('сегодня'), best, `<b>${pct}%</b>`);
+    const next = ahead.map((x, k) => { if (k) return it('', x + ' ' + HDU(), '', `<small>${msDate(x)}</small>`);
+      const ms = Math.max(0, t0 + x * 864e5 - Date.now()), ld = Math.floor(ms / 864e5), lh = Math.floor(ms % 864e5 / 36e5), lt = (ld ? ld + ' ' + HDU() + ' ' : '') + lh + ' ' + ({ru:'ч', en:'h', kk:'сағ'}[curLang()] || 'ч');
+      return `<div class="d1-it nxt"><div class="m1-b"><b>${x} ${HDU()}</b><small>${HT('Следующая отметка')} · ${msDate(x)}${soon ? '' : ' · ' + HT('осталось {0}', lt)}</small><i class="d1-bar"><i style="width:${Math.min(100, Math.round(gone / x * 100))}%"></i></i></div></div>`; }).join('');
+    const fin = it('fin', HT('финиш') + ' · ' + d.days + ' ' + HDU(), done ? HT('спор завершён') : soon ? '' : HT('ещё {0} дн.', left), `${stake ? `<b>${stake}</b>` : ''}<small>${duDay(d.ends_on)}</small>`);
+    const line = `<div class="d1-tl">${past}${nowItem}${next}${fin}</div>`;
+    const feed = ev.map(e => ({at: +new Date(e.at), c: e.kind === 'cheat' ? '#ff9d5c' : '#9bb8ff', t: `${e.mine ? 'Ты' : esc(nm)} ${e.kind === 'cheat' ? HT('взял чит-день') : HT('отметил привычку')}`, s: w3Date(+new Date(e.at))})).sort((x, y) => y.at - x.at);
+    const feedBox = feed.length ? `<details class="d1-feed" data-d1="${d.id}-feed"${was('feed')}><summary>${HT('Лента спора')}<em>›</em></summary>${w3Feed(feed.slice(0, 30))}</details>` : '';
     const cells = []; for (let n = d.starts_on; n <= d.ends_on; n++) cells.push([n, (d.my_days || []).includes(n), (d.peer_days || []).includes(n), (d.my_cheats || []).includes(n), (d.peer_cheats || []).includes(n)]);
     const row = i => `<div class="hb-cells">${cells.map(c => `<i class="${c[i] ? 'f' : (c[0] < d.today ? 'm' : '')}${c[i + 2] ? ' ch' : ''}${c[0] === d.today ? ' t' : ''}"></i>`).join('')}</div>`;
     const bar = tm ? `<div class="hb-bar" style="--hc:var(--green,#5FC98A)"><i style="width:${Math.min(100, Math.round((Math.min(myN, d.need) + Math.min(peerN, d.need)) / Math.max(1, 2 * d.need) * 100))}%"></i></div>` : '';
     const days = sv ? '' : `<div class="m1-b">${bar}${w3Lab('Ты', String(myN))}${row(1)}<div style="height:12px"></div>${w3Lab(esc(nm), String(peerN))}${row(2)}</div>`;
-    const stats = sv && hb0 ? `<div class="w3-st m1-st"><span><b>${Math.max(hb0.b || 0, hbDays(hb0))} ${HDU()}</b><small>${HT('рекорд')}</small></span><span><b>${(hb0.rl || []).length}</b><small>${HT('срывов')}</small></span><span><b>${hbDays(hb0)} ${HDU()}</b><small>${HT('вместе')}</small></span></div>` : '';
     const acts = `${act && !d.req ? duCtl(d) : ''}${sv && hb0 && act ? `<button type="button" class="hb-btn g m1-red" data-act="habrel" data-id="${hb0.id}">${HT('Срыв — начать заново')}</button>` : ''}`;
-    m1Open(hc, m1Head(d.emoji, d.title, sub, hc) + arena + (act && d.req ? duCtl(d) : '') + top + tiles + path + stats + days + feedBox + acts, {type:'duroom', id:d.id});
+    m1Open(hc, m1Head(d.emoji, d.title, sub, hc).replace('class="m1-hd"', 'class="m1-hd d1-hd"') + arena + (act && d.req ? duCtl(d) : '') + line + days + feedBox + `<div class="d1-acts">${acts}</div>`, {type:'duroom', id:d.id});
   }
+  Object.assign(I18N.en, {"Позади отметок: {0}": "Milestones passed: {0}"});
+  Object.assign(I18N.kk, {"Позади отметок: {0}": "Өткен белестер: {0}"});
 
   function hbM1(h){
     const q = h.k === 'quit', hc = hbCol(h.c, q ? 'r' : 'g'), n0 = todayN(), w0 = n0 - hbWd(n0), sc = hbSc(h);
