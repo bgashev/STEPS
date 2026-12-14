@@ -838,9 +838,6 @@ html:not(.web) #tabs .tbi{left:0;top:0;bottom:auto;right:auto;width:76px;height:
   box-shadow:inset 1px 1px 1px -.5px rgba(255,255,255,.32),inset -1px -1px 1px -.5px rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.04),0 8px 22px rgba(0,0,0,.2)}
 html[data-mode=light]:not(.web) #tabs .tbi{background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.45));box-shadow:inset 1px 1px 1px -.5px rgba(255,255,255,.7),inset -1px -1px 1px -.5px rgba(255,255,255,.4),0 6px 18px rgba(40,40,80,.14)}
 html:not(.web) #tabs .tbi::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 90% at 30% 0%,rgba(255,255,255,.13),transparent 55%);pointer-events:none}
-.tbf{position:absolute;left:0;top:0;pointer-events:none;z-index:2;border:1.6px solid;mix-blend-mode:screen;opacity:0;will-change:transform}
-.tbf.c{border-color:rgba(34,211,238,.95)}.tbf.m{border-color:rgba(244,114,182,.95)}.tbf.v{border-color:rgba(139,92,246,.9)}
-html.web .tbf{display:none}
 #tabs.drag .tab.on:not(.near){color:color-mix(in srgb,var(--text) 62%,var(--surface))}
 #tabs.drag .tab.on:not(.near) .ti{transform:none}
 #tabs.drag .tab.near{color:var(--accent)}
@@ -10184,19 +10181,16 @@ function updPCard(){
   el.classList.toggle('on', on); el.style.setProperty('--tc', tc);
   if (el.dataset.sig === sig) return; el.dataset.sig = sig; el.classList.toggle('hasbg', !!bg); el.innerHTML = html;
 }
-/* v1.822: док «капля» — пружина, растяжение от скорости, перетаскивание, цветная кайма по краям */
+/* v1.822: док «капля» — пружина, растяжение от скорости, перетаскивание (v1.1283: без цветной каймы, чистое стекло) */
 const DK = {x:0, v:0, tx:0, px:0, press:0, pt:0, drag:false, raf:0, last:0, W:70, H:54, ok:false, near:-1};
 function dkMeasure(){ const tb = $('#tabs'), t = tb && tb.querySelector('.tab'); if (!t) return false; DK.tb = tb; DK.W = t.offsetWidth + 4; DK.H = tb.clientHeight - 12; return DK.W > 10 && DK.H > 10; }
 function dkTarget(){ const t = DK.tb.querySelector('.tab.on'); return t ? t.offsetLeft + t.offsetWidth / 2 : null; }
 function dkDraw(){
   const tb = DK.tb, lens = tb.querySelector('.tbi'); if (!lens) return;
-  const f = [...tb.querySelectorAll('.tbf')], sp = Math.min(Math.abs(DK.v) / 1100, .55), pr = DK.press;
+  const sp = Math.min(Math.abs(DK.v) / 1100, .55), pr = DK.press;
   const w = DK.W * (1 + sp * .55) * (1 + pr * .12), h = DK.H * (1 - sp * .18) * (1 + pr * .1), top = (tb.clientHeight - h) / 2, left = DK.x - w / 2;
   const set = (el, dx, dy, g) => { el.style.width = (w + g) + 'px'; el.style.height = (h + g) + 'px'; el.style.borderRadius = ((h + g) / 2) + 'px'; el.style.transform = 'translate(' + (left + dx - g / 2) + 'px,' + (top + dy - g / 2) + 'px)'; };
   set(lens, 0, 0, 0);
-  if (f.length === 3) { const it = Math.min(1, Math.abs(DK.v) / 800 + pr * .55), d = 1.2 + it * 4.5, dir = DK.v >= 0 ? 1 : -1;
-    set(f[0], -d * .9 * dir, -d * .35, 0); set(f[1], d * .9 * dir, d * .35, 0); set(f[2], 0, 0, it * 5);
-    f[0].style.opacity = f[1].style.opacity = (.15 + it * .85) * (pr > .02 || sp > .01 ? 1 : 0); f[2].style.opacity = it * .55; }
 }
 function dkLoop(t){
   DK.raf = 0; const dt = Math.min(.032, (t - DK.last) / 1000 || .016); DK.last = t;
@@ -10473,7 +10467,7 @@ function render(){
   document.querySelectorAll('.prox:not([data-ph])').forEach(el => { el.dataset.ph = 1; el.style.setProperty('--ph', -Math.round(performance.now() % 5000) + 'ms'); });   // блик PRO не начинается заново
   setTimeout(checkRewards, 700);
   const tb = $('#tabs'), tk = S.tab === 'weight' ? 'apps' : S.tab, ti = TABS.findIndex(t => t[0] === tk);   // v1.883: «Вес» живёт внутри «Приложений», в доке подсвечиваем их
-  if (!tb.querySelector('.tab')) tb.innerHTML = (inWeb ? '<span class="brand">' + WM_LOGO(20) + '</span>' : '') + (inWeb ? '<span class="wver" data-act="copyver" title="Скопировать версию">WEB ' + ((APP.match(/v[\d.]+/) || [''])[0]) + '</span>' : '') + '<i class="tbi"></i>' + (inWeb ? '' : '<i class="tbf c"></i><i class="tbf m"></i><i class="tbf v"></i>') + TABS.map(([k, l, ic]) => `<button type="button" class="tab" data-act="tab" data-tab="${k}" aria-label="${inWeb && k === 'me' ? 'Профиль' : l}"><span class="ti">${IC(ic, 22)}</span><span class="tl">${inWeb && k === 'me' ? 'Профиль' : l}</span></button>`).join('') + (inWeb ? '<button type="button" class="siteb stb" data-act="webset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.7l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.7v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Настройки</span></button><button type="button" class="siteb" data-act="tosite"><span>VOOB.KZ</span></button>' : '');
+  if (!tb.querySelector('.tab')) tb.innerHTML = (inWeb ? '<span class="brand">' + WM_LOGO(20) + '</span>' : '') + (inWeb ? '<span class="wver" data-act="copyver" title="Скопировать версию">WEB ' + ((APP.match(/v[\d.]+/) || [''])[0]) + '</span>' : '') + '<i class="tbi"></i>' + TABS.map(([k, l, ic]) => `<button type="button" class="tab" data-act="tab" data-tab="${k}" aria-label="${inWeb && k === 'me' ? 'Профиль' : l}"><span class="ti">${IC(ic, 22)}</span><span class="tl">${inWeb && k === 'me' ? 'Профиль' : l}</span></button>`).join('') + (inWeb ? '<button type="button" class="siteb stb" data-act="webset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.7l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.7v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Настройки</span></button><button type="button" class="siteb" data-act="tosite"><span>VOOB.KZ</span></button>' : '');
   tb.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === tk));
   tb.style.setProperty('--ti', ti);
   dkSync();
