@@ -5242,7 +5242,7 @@ html.web .gw-soon{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}html
 .gla svg{width:100%;height:100%;overflow:visible;animation:glfl 4.6s ease-in-out infinite}
 /* v1.1281: стекло с блюрами рисуется один раз; искры и волна живут в своих лёгких слоях и не заставляют перерисовывать блюры каждый кадр */
 .gla .glst{position:relative;width:100%;height:100%;animation:glfl 4.6s ease-in-out infinite}.gla .glst>svg{position:absolute;left:0;top:0;animation:none}.gla .glst>.gla-a{will-change:transform}
-.gla.glw{visibility:hidden}.gla.glin{animation:glIn .42s cubic-bezier(.2,.8,.2,1) backwards}@keyframes glIn{from{opacity:0}}
+
 .ax-bt:active .gla{transform:scale(1.07) rotate(5deg)}
 .gla.pk{right:-40px;bottom:-20px;width:128px;height:128px}
 .gla.pw{right:-30px;bottom:-16px;width:128px;height:128px}
@@ -6222,7 +6222,7 @@ window.UNG = UNG;
 <script>
 'use strict';
 /* ============================================================ основа ==== */
-const APP = 'VOOB (by BGASHEV) Mini App v1.1281';
+const APP = 'VOOB (by BGASHEV) Mini App v1.1282';
 const API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/STEPS';
 const FEED_API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/voob-feed';   // лента друзей и лайки (v1.420)
 /* v1.694: WEB — возврат с 404.html (GitHub Pages) на нужный адрес, например /friends */
@@ -10345,7 +10345,7 @@ function weightIntro(v){
 let _rTab = null, _rHtml = '', _navT = 0, _navDef = 0;
 /* v1.442: морфинг DOM. Повторный render той же вкладки (пришли друзья, значки, фото…) больше не пересоздаёт
    страницу целиком: кольца, полоски, фон профиля и аватарки остаются теми же узлами, анимации не стартуют заново. */
-const KEEP_ATTR = new Set(['data-done', 'data-zh', 'data-ph', 'data-gs']);   // ставит сам скрипт (счётчик минут уже отыграл)
+const KEEP_ATTR = new Set(['data-done', 'data-zh', 'data-ph']);   // ставит сам скрипт (счётчик минут уже отыграл)
 /* v1.453: новое появляется «раскрытием» — карточка плавно вырастает по высоте, всплывает и проявляется; прежнее содержимое остаётся на месте */
 const RV = new WeakSet(), reducedMotion = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 function revealNew(root){
@@ -10465,7 +10465,7 @@ function render(){
   v.classList.toggle('rr', same);                          // та же вкладка: обновляем без повторных «появлений»
   const prevT = _rTab; _rTab = rkey; _rHtml = html;
   if (same) morphSoft(v, html);   // v1.442: та же вкладка — правим только изменившееся, без мерцаний
-  else { v.innerHTML = html; revealNew(v); glStage(v);
+  else { v.innerHTML = html; revealNew(v);
     { const dir = rkey === 'app' ? 'ax-in' : prevT === 'app' ? 'ax-out' : ''; if (dir) { v.classList.remove('ax-in', 'ax-out'); void v.offsetWidth; v.classList.add(dir); setTimeout(() => v.classList.remove(dir), 700); } }   /* v1.906: плавный въезд приложения из раздела и возврат назад */ if (S.tab === 'weight') weightIntro(v); if (S.tab === 'stats') statsIntro(v); }
   updFab();
   bmTween();
@@ -10511,7 +10511,6 @@ function openSheet(html, ctx, keep){
   $('#sheet').classList.toggle('fr', !!ctx && ctx.type === 'frall');   // выбор активности — до середины экрана, избранные под большим пальцем
   if (!keep) { $('#sheet').innerHTML = `<div class="grab"></div>` + sheetBack(ctx) + html; $('#sheet').scrollTop = 0; }
   { const sw = $('#sw'); if (!inWeb && !sw.classList.contains('open') && !reducedMotion()) { sw.classList.add('pre'); shMove(); requestAnimationFrame(() => requestAnimationFrame(() => sw.classList.remove('pre'))); } sw.classList.add('open'); }
-  glStage($('#sheet'));
   try { if (ver('6.1')) tg.BackButton.show(); } catch (e) {}
   try { updFab(); } catch (e) {}
 }
@@ -10548,12 +10547,6 @@ function openSheet(html, ctx, keep){
     if (close) { hap.tap(); if (sh.classList.contains('xl')) sh.classList.remove('xl'); else if (!liveAsk()) closeSheet(); } };
   sh.addEventListener('touchend', fin); sh.addEventListener('touchcancel', fin);
 })();
-function glStage(root){   // v1.1281: стеклянные иллюстрации проявляются по одной на кадр — первый кадр экрана не рисует все блюры разом
-  const els = root ? [...root.querySelectorAll('.gla')].filter(e => !e.dataset.gs) : []; if (!els.length) return;
-  els.forEach(e => { e.dataset.gs = 1; if (!reducedMotion()) e.classList.add('glw'); }); if (reducedMotion()) return;
-  let i = 0; const step = () => { const e = els[i++]; if (!e) return; e.classList.remove('glw'); e.classList.add('glin'); setTimeout(() => e.classList.remove('glin'), 500); requestAnimationFrame(step); };
-  requestAnimationFrame(() => requestAnimationFrame(step));
-}
 function shMove(){ const sw = $('#sw'); if (inWeb || !sw) return; sw.classList.add('mv'); clearTimeout(shMove.t); shMove.t = setTimeout(() => sw.classList.remove('mv'), 460); }   // v1.1281: слой у шторки только на время движения
 function closeSheet(){
   S.addMode = null; liveAskClose();
