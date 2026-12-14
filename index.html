@@ -6219,7 +6219,7 @@ window.UNG = UNG;
 <script>
 'use strict';
 /* ============================================================ основа ==== */
-const APP = 'VOOB (by BGASHEV) Mini App v1.1283';
+const APP = 'VOOB (by BGASHEV) Mini App v1.1284';
 const API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/STEPS';
 const FEED_API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/voob-feed';   // лента друзей и лайки (v1.420)
 /* v1.694: WEB — возврат с 404.html (GitHub Pages) на нужный адрес, например /friends */
@@ -10181,7 +10181,7 @@ function updPCard(){
   el.classList.toggle('on', on); el.style.setProperty('--tc', tc);
   if (el.dataset.sig === sig) return; el.dataset.sig = sig; el.classList.toggle('hasbg', !!bg); el.innerHTML = html;
 }
-/* v1.822: док «капля» — пружина, растяжение от скорости, перетаскивание (v1.1283: без цветной каймы, чистое стекло) */
+/* v1.822: док «капля» — пружина, растяжение от скорости, перетаскивание (v1.1284: без цветной каймы, чистое стекло) */
 const DK = {x:0, v:0, tx:0, px:0, press:0, pt:0, drag:false, raf:0, last:0, W:70, H:54, ok:false, near:-1};
 function dkMeasure(){ const tb = $('#tabs'), t = tb && tb.querySelector('.tab'); if (!t) return false; DK.tb = tb; DK.W = t.offsetWidth + 4; DK.H = tb.clientHeight - 12; return DK.W > 10 && DK.H > 10; }
 function dkTarget(){ const t = DK.tb.querySelector('.tab.on'); return t ? t.offsetLeft + t.offsetWidth / 2 : null; }
@@ -18674,7 +18674,7 @@ function a_flightArrow(now){
     } catch (e) {}
   }
   function buildGame(){
-    const r = N.room; if (!GM[r.game]) { leave(); return; }   // v1.1283: игра убрана (Гольф) — тихо выходим
+    const r = N.room; if (!GM[r.game]) { leave(); return; }   // v1.1284: игра убрана (Гольф) — тихо выходим
     const g = GM[r.game]; N.sg = setupSig(r);
     const d = layer('nt-lobby nt-gm', `<div class="nt-top"><i class="nt-x" data-nt="leave">✕</i><span>${g.title}</span></div><div class="nt-body"></div>`);
     d.style.setProperty('--dl', '.05s'); N.gk = r.game; g.build(d.querySelector('.nt-body')); updGame();
