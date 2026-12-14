@@ -349,6 +349,7 @@ async function routeProStatus(body: any) {
 }
 
 async function routeProInvoice(body: any) {
+  return fail("Покупок в VOOB больше нет — PRO уже у всех бесплатно", 410);   // v1.1285
   const me = await sessionUser(body?.token);
   if (!me) return noSession();
   const plan = String(body?.plan ?? "");
@@ -406,6 +407,7 @@ async function routeShopStatus(body: any) {
   return json({ prices: pr, gifts: true, owned: (data ?? []).map((r: any) => `${r.kind}:${r.item}`) });
 }
 async function routeShopInvoice(body: any) {
+  return fail("Покупок в VOOB больше нет — всё уже открыто бесплатно", 410);   // v1.1285
   const me = await sessionUser(body?.token);
   if (!me) return noSession();
   const kind = String(body?.kind ?? ""); let item = String(body?.item ?? "");
@@ -1299,7 +1301,7 @@ async function routeSetup(req: Request) {
   });
   await tg("setMyCommands", { commands: [
     { command: "start", description: "Открыть VOOB" },
-    { command: "pro", description: "VOOB PRO: статус и покупка" },
+    { command: "pro", description: "VOOB PRO: статус" },
     { command: "paysupport", description: "Помощь с оплатой" },
   ] });
   const me = await tg("getMe", {});
@@ -1322,15 +1324,8 @@ async function routeBot(req: Request) {
 
   if (/^\/pro(@\w+)?$/.test(text)) {
     await upsertUser(msg.from);
-    const st = await proStatus(msg.from.id);
-    const head = st.active ? `👑 PRO активен до ${fmtRu(st.until!)} (осталось ${st.days_left} дн.)` : "PRO пока не подключён.";
-    const rows: any[] = [];
-    for (const p of st.plans) {
-      const r = await tg("createInvoiceLink", { title: p.title, description: `PRO на ${p.days} дн.` + (p.bonus_days ? ` + ${p.bonus_days} дн. в подарок` : ""),
-        payload: `pro:${p.plan}:${msg.from.id}`, provider_token: "", currency: "XTR", prices: [{ label: p.title, amount: p.stars }] });
-      if (r?.ok) rows.push([{ text: `${p.plan === "year" ? "Год" : "Месяц"} · ${p.stars}⭐` + (p.bonus_days ? ` (+${p.bonus_days} дн.)` : ""), url: r.result }]);
-    }
-    await tg("sendMessage", { chat_id: msg.chat.id, text: `${head}\n\n${st.active ? "Продлить:" : "Подключить:"}`, reply_markup: { inline_keyboard: rows } });
+    // v1.1285: PRO бесплатно у всех — без тарифов и счетов
+    await tg("sendMessage", { chat_id: msg.chat.id, text: "👑 VOOB PRO теперь бесплатный для всех — у тебя он уже включён навсегда. Ничего покупать не нужно.", reply_markup: openBtn });
     return new Response("ok");
   }
   if (/^\/paysupport(@\w+)?$/.test(text)) {

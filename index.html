@@ -4842,6 +4842,9 @@ html.web .hm .vc-ch,html.web .hm .fticker,html.web #view .hmw .fticker{backgroun
 .ax-bn.hx .ax-bt{grid-row:auto;grid-column:auto;min-height:0;aspect-ratio:1/.92;padding:14px;transition:transform .38s cubic-bezier(.2,.9,.25,1),box-shadow .3s,opacity .3s;will-change:transform;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
 .ax-bn.hx .ax-bt.lift{transition:box-shadow .3s,opacity .3s;z-index:10;box-shadow:0 26px 50px -14px rgba(0,0,0,.65),0 0 0 1.5px rgba(255,255,255,.35);touch-action:none}
 .ax-bn.hx.drag .ax-bt:not(.lift){opacity:.82}
+/* v1.1285: покупок нет — платные кнопки скрыты везде; на телефоне без «Магазина» нечётная последняя карточка «Приложений» тянется на всю ширину */
+[data-act="probuy"],[data-act="proext"],[data-act="gpbuy"],[data-act="gpplan"],[data-act="giftpro"],[data-act="gprolock"],[data-act="gbuy"],[data-act="gbuyall"],[data-act="gbpro"],[data-act="ggift"],[data-act="ggiftto"],[data-act="cardgift"],[data-act="spvbuy"],[data-act="spvgift"],[data-act="spvgiftto"],[data-act="spvgiftx"],[data-act="pvbuy"],[data-act="pzbuy"],[data-act="shopbuy"],[data-act="shopgame"],[data-act="sfzbuy"],[data-act="paysopen"],[data-act="frpro"],[data-act="pzpro"]{display:none!important}
+html:not(.web) .ax-bn.hx .ax-bt:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:2.1/.92}
 .ax-bn.hx .ax-bt.bw .il-wg{right:-6px;top:auto;bottom:8px;width:44px;height:70px;opacity:.55}.ax-bn.hx .ax-bt.bw .z{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-between;height:100%}.ax-bn.hx .ax-bt.bw .big{font-size:30px;margin-top:2px}.ax-bn.hx .ax-bt.bw .pl{padding:8px;border-radius:12px;font-size:13px;width:auto;align-self:flex-start;min-width:96px}
 /* v1.998: Привычки (этап 1) — таймлайн дня */
 .hb-h{display:flex;align-items:flex-end;justify-content:space-between;margin:2px 2px 6px}.hb-h h1{margin:0;font-size:30px;letter-spacing:-.8px;line-height:1.05}.hb-h small{display:block;color:var(--muted);font-size:13.5px;margin-top:3px}
@@ -6219,7 +6222,7 @@ window.UNG = UNG;
 <script>
 'use strict';
 /* ============================================================ основа ==== */
-const APP = 'VOOB (by BGASHEV) Mini App v1.1284';
+const APP = 'VOOB (by BGASHEV) Mini App v1.1285';
 const API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/STEPS';
 const FEED_API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/voob-feed';   // лента друзей и лайки (v1.420)
 /* v1.694: WEB — возврат с 404.html (GitHub Pages) на нужный адрес, например /friends */
@@ -7639,7 +7642,6 @@ function openGiftPickerWeb(f, en, has, pro){
   GW.id = id; GW.has = has; GW.en = en; GW.pro = pro;
   const first = cats[0][1].find(k => !has.has(k)) || cats[0][1][0]; GW.k = first;
   openSheet(`<div class="gw-h"><div><h2>Подарить: ${esc(f.name)}</h2><div class="cap">${en.left ? 'Энергии хватит ещё на ' + npw(en.left, ['подарок','подарка','подарков']) + ' в этом месяце. Метка «есть» — такой подарок у друга уже есть; новый вид даст ему +100 очков.' : 'Энергия кончилась — новые подарки с 1-го числа.'}</div></div>${energyHTML(en)}<button type="button" class="gw-x" data-act="close" aria-label="Закрыть">${IC('close', 18)}</button></div>
-    <button type="button" class="gpx-ban gw-ban" data-act="giftpro" data-id="${id}"><span class="gpx-bi">${IC('crown', 22)}</span><div><b>Подарить VOOB PRO</b><small>Подписка другу · оплата звёздами</small></div>${IC('chev', 18)}</button>
     <div class="gw-body"><div class="gw-grid">${cats.map(c => `<div class="gw-sec">${c[0]}</div>` + c[1].map(card).join('')).join('')}<div class="gw-sec pr">${IC('crown', 13)}Премиум<u>только для PRO · без траты энергии · +200 очков</u></div>${PGIFTS.map(card).join('')}</div>
     <aside class="gw-side" id="gw-side">${gwSide()}</aside></div>`, {type:'gpick', id});
   $('#sheet').classList.add('gw'); const s0 = document.querySelector('.gwc[data-k="' + first + '"]'); if (s0) s0.classList.add('sel');
@@ -7650,7 +7652,6 @@ function openGiftPicker(id){
   if (inWeb && window.innerWidth >= 900) return openGiftPickerWeb(f, en, has, pro);
   openSheet(`<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:6px"><h2 style="margin:0">Подарить: ${esc(f.name)}</h2>${energyHTML(en)}</div>
     <div class="cap" style="margin-bottom:12px">${en.left ? 'Энергии хватит ещё на ' + npw(en.left, ['подарок','подарка','подарков']) + ' в этом месяце. Отмеченные точкой у друга уже есть — новый вид даст ему +100 очков.' : 'Энергия кончилась — новые подарки с 1-го числа.'}</div>
-    <button type="button" class="gpx-ban" data-act="giftpro" data-id="${id}"><span class="gpx-bi">${IC('crown', 22)}</span><div><b>Подарить VOOB PRO</b><small>Подписка другу · оплата звёздами</small></div>${IC('chev', 18)}</button>
     <div class="gpick">` + GIFT_KEYS.filter(k => k !== 'pro').map(k => `<button type="button" class="gp${has.has(k) ? ' has' : ''}" data-act="gsend" data-id="${id}" data-k="${k}"${en.left ? '' : ' disabled'}><span class="gi">${giftArt(k)}</span><i>${GIFT_T[k][1]}</i></button>`).join('') + `</div>
     <div class="gpsec">${IC('crown', 13)}<b>Премиум</b><span>только для PRO · без траты энергии · +200 очков</span></div>
     <div class="gpick prem">` + PGIFTS.map(k => `<button type="button" class="gp gprem${has.has(k) ? ' has' : ''}${pro ? '' : ' plk'}" data-act="${pro ? 'gsend' : 'gprolock'}" data-id="${id}" data-k="${k}"><span class="gi">${giftArt(k)}</span><i>${GIFT_T[k][1]}</i>${pro ? '' : '<u class="prot">PRO</u>'}</button>`).join('') + `</div>`, {type:'gpick', id});
@@ -7968,7 +7969,7 @@ const FRAMES = [['', 'Без рамки'], ['classic', 'Стандартная']
 const FR_LEGACY = {aurora:'crystal', gold:'laurel', neon:'pulse', flame:'flame', ocean:'jelly', cyber:'glitch', emerald:'vine', galaxy:'comet', ice:'crystal', storm:'glitch', pixel:'glitch', plasma:'glitch', atom:'orbit', holo:'crystal', moon:'comet', prism:'crystal'};
 function frNorm(k){ return (k && FR_LEGACY[k]) || k || ''; }
 const asFree = () => { try { return localStorage.getItem('voob_asfree') === '1'; } catch (e) { return false; } };   // только для создателя: смотреть как без PRO
-function isPro(){ { const c = tgUser && BDG.get(tgUser.id); if (c && c.creator && asFree()) return false; } if (typeof INBOX_FRESH !== 'undefined' && INBOX_FRESH) return INBOX_PRO;   /* v1.460: как только сервер ответил — верим только ему (устаревший кэш не держит PRO) */ if (typeof INBOX_PRO !== 'undefined' && INBOX_PRO) return true; const b = tgUser && BDG.get(tgUser.id); return !!(b && (b.pro || b.creator)); }
+function isPro(){ return true; }   // v1.1285: VOOB PRO бесплатно у всех — и у старых, и у новых пользователей
 const SHOP = {owned: new Set(), prices: {frame: 30, bg: 25, game: 19, games: 99}, ok: 0}, FRS = new Map();   // v1.781: купленные рамки/фоны (навсегда); FRS — купленные рамки друзей
 /* v1.883: PRO-игры можно купить навсегда: ⭐ за одну или все сразу */
 function gameOwn(k){ return isPro() || SHOP.owned.has('games:all') || SHOP.owned.has('game:' + k); }
@@ -8591,13 +8592,10 @@ function showSfzMoment(){
 }
 function openSfzSheet(){
   hap.tap();
-  if (!SHOP.ok && !SFZ.shopTry) { SFZ.shopTry = true; loadShop().then(() => { if (sheetCtx && sheetCtx.type === 'sfz') openSfzSheet(); }); }
-  const price = SHOP.prices.sfz || 15, full = SFZ.extra >= 5, can = SHOP.ok && !full;
   openSheet(`<div class="sfzs"><div class="sfzs-i">${IC('snow', 34)}</div><h2>Заморозки серии</h2>
     <div class="cap">Пропустил день — заморозка закроет его сама, и серия не прервётся. Нужна серия от 2 дней.</div>
     <div class="sfzs-r"><div><b>${SFZ.left}</b><small>в этом месяце</small></div><div><b>${SFZ.extra}</b><small>в запасе</small></div></div>
-    <div class="hint" style="margin-bottom:14px">${isPro() ? 'С PRO — 3 бесплатные в месяц' : 'Бесплатно — 1 в месяц, с PRO — 3'}</div>
-    <button type="button" class="btn primary" style="width:100%"${can ? '' : ' disabled'} data-act="sfzbuy">${full ? 'Запас полон' : '<span>Купить заморозку</span> · ⭐ ' + price}</button></div>`, {type:'sfz'});
+    <div class="hint">С PRO — 3 бесплатные в месяц</div></div>`, {type:'sfz'});
 }
 async function sfzBuy(){
   hap.imp();
@@ -9734,7 +9732,7 @@ function viewMeSettings(){
   h += `<div class="prof pc"><div class="pcfx" aria-hidden="true">${myBg() ? bgFx(myBg()) : '<i class="a"></i><i class="b"></i><i class="c"></i>'}</div><i class="pcw" aria-hidden="true"></i><i class="pcw r2" aria-hidden="true"></i><div class="pcs" aria-hidden="true"></div><div class="ava${frameCls((db.settings || {}).frame || '', lv.level)}"><div class="fi">${photo ? `<img src="${esc(photo)}" alt="">` : esc((name[0] || 'S').toUpperCase())}</div><span class="lvb${tierOf(lv.level).idx ? ' tg' : ''}" data-t="${tierOf(lv.level).idx}">${lv.level}</span></div>
     <div class="pcwho" style="min-width:0"><h1 class="nmrow" style="font-size:22px"><span class="nm">${esc(name || 'Гость')}</span>${tgUser ? bdgHTML(tgUser.id, 20) : ''}</h1>${tgUser ? creatorHTML(tgUser.id) : ''}<div class="prof-act">${tgUser ? socialsHTML(tgUser.id, true) : ''}</div></div><button type="button" class="pcr" data-act="persopen" aria-label="Персонализация"><span class="pct">Персонализация<small><span class="n">свой стиль профиля</span><span class="h">вот так это выглядит</span></small></span><span class="pco" aria-hidden="true"><i class="pk"></i><i class="pk b"></i><span class="pcc">${IC('sparkle', 18)}</span></span></button></div>${inTG ? '' : `<div class="prof-sync">${syncHTML()}</div>`}`;
   if (inTG) h += proCardHTML();
-  if (inTG && tgUser && (BDG.get(tgUser.id) || {}).creator) h += `<div class="card"><div class="tgl${asFree() ? ' on' : ''}" data-act="asfree"><span class="sw2"></span><b>Смотреть как без PRO</b></div><div class="cap" style="margin-top:8px">Только для создателя: на этом устройстве приложение ведёт себя как у пользователя без подписки — лимиты и закрытые функции. Выключи, чтобы вернуть всё.</div></div>`;
+  // v1.1285: «Смотреть как без PRO» убрано — PRO у всех
   if (inTG) h += `<div class="card pmc"><div class="pm-top"><span class="pm-ic">${IC('gift', 20)}</span><div><b>Промокод</b><small>PRO или подарок</small></div></div>
     <div class="pm-field"><input id="pm-in" class="inp" placeholder="VOOB-XXXX-XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="16" enterkeyhint="done">
     <button type="button" class="btn primary" id="pm-go" data-act="promo" disabled>Активировать</button></div>
@@ -9780,7 +9778,7 @@ function viewMeSettings(){
     <button type="button" class="ctr" data-act="ctopen" data-u="https://www.tiktok.com/@voobkz"><span class="lg tt">${SOC_LOGO.tt}</span><span class="ctr-t"><b>TikTok</b><small>@voobkz</small></span><span class="ctr-go">${IC('chev', 16)}</span></button>
     <button type="button" class="ctr" data-act="ctopen" data-u="https://www.threads.com/@voob.kz"><span class="lg th">${SOC_LOGO.th}</span><span class="ctr-t"><b>Threads</b><small>@voob.kz</small></span><span class="ctr-go">${IC('chev', 16)}</span></button>
     <button type="button" class="ctr" data-act="ctopen" data-u="https://voob.kz"><span class="lg web"><svg width="64%" viewBox="0 0 100 60" fill="none" stroke="#fff" stroke-width="8.5" aria-hidden="true"><circle cx="37" cy="30" r="20"/><circle cx="63" cy="30" r="20" opacity=".92"/></svg></span><span class="ctr-t"><b>Сайт</b><small>voob.kz</small></span><span class="ctr-go">${IC('chev', 16)}</span></button></div></div>`;
-  if (inTG) h += `<div class="card lrows"><button type="button" class="lrow" data-act="paysopen"><span class="lri">${IC('clock', 18)}</span><span class="lrt"><b>Платежи и возвраты</b><small>История оплат и заявка на возврат</small></span>${IC('chev', 16)}</button><button type="button" class="lrow" data-act="fbopen"><span class="lri">${IC('sparkle', 18)}</span><span class="lrt"><b>Идеи и жалобы</b><small>Сообщение уйдёт разработчику</small></span>${IC('chev', 16)}</button></div>`;
+  if (inTG) h += `<div class="card lrows"><button type="button" class="lrow" data-act="fbopen"><span class="lri">${IC('sparkle', 18)}</span><span class="lrt"><b>Идеи и жалобы</b><small>Сообщение уйдёт разработчику</small></span>${IC('chev', 16)}</button></div>`;
   h += `<div class="card lrows"><button type="button" class="lrow" data-act="copy"><span class="lri">${IC('export', 18)}</span><span class="lrt"><b>Копия данных</b><small>Скопировать резервную копию</small></span>${IC('chev', 16)}</button></div>`;
   if (inWeb) h += hkCardHTML();
   h += '<!--M3-->';
@@ -9811,13 +9809,11 @@ function proCardHTML(){
     <small>${best ? `≈ ${Math.round(p.stars / 12)} ⭐ в месяц` : 'в месяц'}</small>${p.bonus_days ? `<em>+${p.bonus_days} дней в подарок</em>` : ''}${best && save > 0 ? `<u>−${save}%</u>` : ''}</button>` : '';
   const perks = [['stats', 'Статистика+'], ['clock', 'Вся история'], ['sparkle', 'Рамки'], ['palette', 'Фоны и цвета'], ['crown', 'Галочка'], ['gift', 'Особые подарки'], ['pad', 'Игры']];
   const min = !!lsGet('voob_pro_min');            // v1.438: плашку можно свернуть, выбор запоминается
-  const sub = st.frozen ? `заморожен до ${fmtDate(dn(String(st.frozen_until).slice(0, 10)))}` : st.active ? `до ${fmtDate(dn(String(st.until).slice(0, 10)))}` : (m ? `от ${m.stars} ⭐ в месяц` : 'больше возможностей');   // v1.451: коротко — без обрезки
+  const sub = st.frozen ? `заморожен до ${fmtDate(dn(String(st.frozen_until).slice(0, 10)))}`  : 'бесплатно и навсегда';   // v1.1285: PRO у всех
   const plansH = (st.plans || []).length ? `<div class="prox-plans">${plan(m)}${plan(y, true)}</div>` : '<div class="cap">Загружаю тарифы…</div>', noteH = '<div class="prox-note">Оплата звёздами Telegram · без автопродления</div>';
-  const have = st.active && !st.frozen, bodyH = st.frozen ? fzBlockHTML(st)
-    : have ? proHaveHTML(st) + fzBlockHTML(st) + (proForever(st) ? '' : (PROM.ext ? plansH + noteH : '') + `<button type="button" class="prox-ext" data-act="proext">${PROM.ext ? 'Скрыть тарифы' : 'Продлить подписку'}</button>`)
-    : plansH + noteH;
-  return `<div class="prox${min ? ' min' : ''}"><div class="prox-top" data-act="promin" role="button" aria-expanded="${!min}"><div class="prox-em">${IC('crown', 22)}</div><div style="min-width:0"><div class="prox-t">VOOB PRO</div><div class="prox-s${PROM.st ? '' : ' ld'}"><span>${sub}</span></div></div>
-    <span class="prox-pill${st.frozen ? ' ice' : st.active ? ' on' : ''}${PROM.st ? '' : ' ld'}">${st.frozen ? 'ЗАМОРОЖЕН' : st.active ? 'АКТИВЕН' : 'ОФОРМИТЬ'}</span><span class="prox-tg">${IC('chev', 16)}</span></div>
+  const bodyH = st.frozen ? fzBlockHTML(st) : proHaveHTML(st) + fzBlockHTML(st);   // v1.1285: тарифов и оплаты больше нет
+  return `<div class="prox${min ? ' min' : ''}"><div class="prox-top" data-act="promin" role="button" aria-expanded="${!min}"><div class="prox-em">${IC('crown', 22)}</div><div style="min-width:0"><div class="prox-t">VOOB PRO</div><div class="prox-s"><span>${sub}</span></div></div>
+    <span class="prox-pill${st.frozen ? ' ice' : ' on'}">${st.frozen ? 'ЗАМОРОЖЕН' : 'АКТИВЕН'}</span><span class="prox-tg">${IC('chev', 16)}</span></div>
     <div class="prox-body"><div>
     <div class="prox-perks">${perks.map(([i, t]) => `<span>${IC(i, 13)}${t}</span>`).join('')}</div>
     ${bodyH}</div></div></div>`;
@@ -9848,16 +9844,15 @@ function proSheetHTML(back){
   const perks = [['stats', 'Статистика+'], ['clock', 'Вся история'], ['sparkle', 'Рамки'], ['palette', 'Фоны и цвета'], ['crown', 'Галочка'], ['gift', 'Особые подарки'], ['pad', 'Игры'], ['bolt', 'До 5 закреплённых']];
   return (back && !(inTG && ver('6.1')) ? `<button type="button" class="fp-back" data-act="sback" aria-label="Назад">${IC('chev', 20)}</button>` : '')
     + `<div class="prosh"><div class="prox-em">${IC('crown', 26)}</div><h2>VOOB PRO</h2>
-    <div class="cap">${st.frozen ? `Заморожена до ${fmtDate(dn(String(st.frozen_until).slice(0, 10)))}` : st.active ? `Подписка активна до ${fmtDate(dn(String(st.until).slice(0, 10)))}` : 'Больше возможностей для твоих тренировок'}</div>
+    <div class="cap">${st.frozen ? `Заморожена до ${fmtDate(dn(String(st.frozen_until).slice(0, 10)))}`  : 'Бесплатно и навсегда — у всех в VOOB'}</div>
     <div class="prox-perks" style="justify-content:center">${perks.map(([i, t]) => `<span>${IC(i, 13)}${t}</span>`).join('')}</div>
-    <div id="pro-pl">${proPlansHTML()}</div>${fzBlockHTML(st)}
-    <div class="prox-note">Оплата звёздами Telegram · без автопродления</div></div>`;
+    <div id="pro-pl">${proPlansHTML()}</div>${fzBlockHTML(st)}</div>`;
 }
 // блок тарифов: пока цены грузятся — «скелет» того же размера, потом цены проявляются из размытия (без скачка высоты)
 function proPlansHTML(){
   const st = PROM.st || {};
   if (st.frozen) return '';
-  if (st.active) return proHaveHTML(st);
+  return proHaveHTML(st);   // v1.1285: PRO у всех — тарифов нет
   const by = Object.fromEntries((st.plans || []).map(p => [p.plan, p])), m = by.month, y = by.year;
   if (!(st.plans || []).length) return `<div class="prox-plans pl-sk"><div class="prox-plan"><i>&nbsp;</i><b>&nbsp;</b><small>&nbsp;</small><em>&nbsp;</em></div><div class="prox-plan best"><i>&nbsp;</i><b>&nbsp;</b><small>&nbsp;</small><em>&nbsp;</em></div></div>`;
   const save = m && y ? Math.round(100 - y.stars * 100 / (m.stars * 12)) : 0;
@@ -9875,6 +9870,7 @@ function openPro(back){
 }
 
 /* ============ М6: заморозка PRO (код из бота) ============ */
+const PAID_ACT = new Set(['probuy','proext','gpbuy','gpplan','giftpro','gprolock','gbuy','gbuyall','gbpro','ggift','ggiftto','cardgift','spvbuy','spvgift','spvgiftto','spvgiftx','pvbuy','pzbuy','shopbuy','shopgame','shopview','sfzbuy','paysopen','frpro','pzpro']);   // v1.1285
 const PEND_ACT = new Set(['frreq','frresp','fradd','frdel','frpoke','gsend','gdo','gclaim','gno','fbsend','gift','giftpro','gpbuy','probuy','pshare2','frcode']);
 const FZ_BLOCK = new Set(['add','sladd','sldel','slcp','slstep','wedit','wsave','repeat','pladd','plskip','plnew','plact','pledit','plsave','pldel','stsave','socedit','socsave','socdel','goaled','goaldone','gsend','gdo','gclaim','gno','fbsend','frdel','fradd','frreq','frresp','frpoke','frcode','hidefeed','privacy','ksave','kadd','kedit','kgoal','gdel','feel','sex','hsave','import','badgeset','frame','accent','flike','actfav','gift','giftpro','gpbuy','probuy','creator']);
 const isFrozen = () => !!(PROM.st && (PROM.st.frozen || PROM.st.del_at));
@@ -10234,7 +10230,7 @@ function dkBind(){
   tb.addEventListener('pointerup', end); tb.addEventListener('pointercancel', end);
   if (window.ResizeObserver) new ResizeObserver(() => { if (!DK.drag) dkSync(true); }).observe(tb);
 }
-const TABS = inWeb ? [['friends','Друзья','friends'],['stats','Итоги','stats'],['apps','Приложения','apps'],['shop','Магазин','shop'],['me','Я','user']] : [['stats','Итоги','stats'],['apps','Приложения','apps'],['home','Главная','home'],['friends','Друзья','friends'],['me','Я','user']];
+const TABS = inWeb ? [['friends','Друзья','friends'],['stats','Итоги','stats'],['apps','Приложения','apps'],['me','Я','user']] : [['stats','Итоги','stats'],['apps','Приложения','apps'],['home','Главная','home'],['friends','Друзья','friends'],['me','Я','user']];
 const VIEWS = {home:(inWeb && inTG ? viewHomeWeb : viewHome), weight:viewWeight, stats:viewStats, friends:viewFriends, me:viewMe, shop:viewShop, apps:() => AX.hub()};
 // плавающая кнопка внизу по центру: на «Главной» — тренировка, во «Весе» — взвеситься
 const FAB = {home:['add', 'Тренировка'], weight:['kadd', 'Взвеситься']};
@@ -10449,6 +10445,7 @@ function segSlide(instant){
   });
 }
 function render(){
+  if (S.tab === 'shop') S.tab = 'home';   // v1.1285: раздела «Магазин» больше нет
   if (inWeb && inTG && S.tab === 'me' && !S.meSet && !S.pers && !S.fprof) S.tab = 'home';   // v1.637 WEB: «Я» и «Главная» — одна страница
   const html = S.fprof ? viewFProf() : S.app ? AX.view() : VIEWS[S.tab](), v = $('#view'), rkey = S.fprof ? 'fp' : S.app ? 'app' : S.tab;
   shpSkySync();
@@ -10825,11 +10822,8 @@ const REST = (function(){
       const sv = svOk(); gameLoad();
       h += `<div class="rt-h">Сыграть до гонга</div><div class="rt-p">Игра закончится вместе с отдыхом. Осталось <b data-rt="t"></b></div>`
         + (sv ? `<div class="rt-rs" style="--h:${GH[GAMES[sv.i].k]}"><span class="ic">${TH(GAMES[sv.i].k)}</span><span class="tx"><i>Прерванная игра</i><b>${GAMES[sv.i].n}</b><small>Счёт ${sv.sc} · продолжим с того же места</small></span><span class="bt"><button type="button" class="rt-b pr sm" data-r="resume">Продолжить</button><button type="button" class="rt-b sm" data-r="fresh">Заново</button></span></div>` : '')
-        + `<div class="rt-pg"><div class="ds">${GAMES.map((g, i) => `<i${(!g.pro || own(i) || i === di) ? ' class="on"' : ''}></i>`).join('')}</div><span>открыто <b>${nOpen}</b> из ${GAMES.length}</span></div>`
         + (own(di) ? '' : `<button type="button" class="rt-hero" data-gi="${di}" style="--h:${GH[GAMES[di].k]}"><span class="hb"></span><span class="hi">${TH(GAMES[di].k)}</span><span class="ht"><i class="tg">★ Игра дня · бесплатно</i><b>${GAMES[di].n}</b><small>${GAMES[di].d}</small><span class="go">Сыграть сегодня</span><u>обновится через ${Math.floor(mm / 60)} ч ${mm % 60} мин</u></span></button>`)
-        + `<div class="rt-sep">Всегда бесплатно</div>` + GAMES.map((g, i) => g.pro ? '' : cardH(g, i)).join('')
-        + `<div class="rt-sep">PRO${pr ? '' : '<small>каждый день одна — бесплатно</small>'}</div>`
-        + pi.filter(own).map(i => cardH(GAMES[i], i)).join('') + (pr ? '' : `<div class="rt-gl">${pi.filter(i => i !== di && !own(i)).map(i => `<button type="button" class="rt-mini" data-gi="${i}" style="--h:${GH[GAMES[i].k]}"><i class="lkb">${IC('lock', 11)}</i><span class="ic">${TH(GAMES[i].k)}</span><b>${GAMES[i].n}</b><em class="pc">⭐ ${SHOP.prices.game || 19}</em></button>`).join('')}</div>`)
+        + GAMES.map((g, i) => cardH(g, i)).join('')   /* v1.1285: все игры открыты — один список без «PRO» */ + (pr ? '' : `<div class="rt-gl">${pi.filter(i => i !== di && !own(i)).map(i => `<button type="button" class="rt-mini" data-gi="${i}" style="--h:${GH[GAMES[i].k]}"><i class="lkb">${IC('lock', 11)}</i><span class="ic">${TH(GAMES[i].k)}</span><b>${GAMES[i].n}</b><em class="pc">⭐ ${SHOP.prices.game || 19}</em></button>`).join('')}</div>`)
         + `<button type="button" class="rt-b gh" data-r="back">Нет, просто отдыхаю</button>`;
     } else {
       h += `<div class="rt-nx">Отдых${act ? ' · <b>' + esc(nameOf(act)) + '</b>' : ''}</div>
@@ -15093,7 +15087,7 @@ const AX = (function(){
       h += `<div class="ax-rc"><div class="ax-rtp" data-act="appweight"><span class="ax-ti a-wt">${IC('scale', 20)}</span></div><div data-act="appweight"><b>Вес</b><small>${wl ? f1(wl.kg) + ' кг · последнее' : 'добавь первый замер'}</small></div><div class="ax-rq"><button type="button" data-act="appweight">${wl ? 'Взвеситься' : 'Добавить'}</button></div></div>`; }
     if (a.ph === 1) { let hn = 0, hd = 0; try { const D = hbList().filter(x => x.k !== 'quit'); hn = D.length; hd = D.filter(x => hbDone(x)).length; } catch (e) {}
       h += `<div class="ax-rc"><div class="ax-rtp" data-act="appopen" data-s="hab"><span class="ax-ti a-h">${AI('hab', 20)}</span>${hn ? ring(hd / hn, '#7d5cf0') : ''}</div><div data-act="appopen" data-s="hab"><b>Привычки</b><small>${hn ? hd + ' из ' + hn + ' сегодня' : 'заведи первую'}</small></div><div class="ax-rq"><button type="button" data-act="appopen" data-s="hab">Открыть</button></div></div>`; }
-    if (a.pm === 1 && !inWeb) h += `<div class="ax-rc"><div class="ax-rtp" data-act="appopen" data-s="shop"><span class="ax-ti a-s">${AI('shop', 20)}</span></div><div data-act="appopen" data-s="shop"><b>Магазин</b><small>рамки, фоны, комплекты</small></div><div class="ax-rq"><button type="button" data-act="appopen" data-s="shop">Открыть</button></div></div>`;
+    // v1.1285: плитка «Магазин» убрана
     if (!h) return '';
     return `<div class="ax-rb"><span class="ax-rt"><span class="ax-gi"><i></i><i></i><i></i><i></i></span>Приложения</span><button type="button" class="ax-ra" data-act="appsheet">все ›</button></div>${h ? `<div class="ax-rr${wide ? ' w' : ''}${(h.match(/class="ax-rc"/g) || []).length === 1 ? ' one' : ''}">${h}</div>` : ''}`;
   }
@@ -15235,7 +15229,7 @@ const AX = (function(){
     ${hubTiles()}
     </div>
     
-    <div class="ax-lab" style="margin:20px 6px 8px">На главной</div><div class="ax-grp"><div class="ax-li"><span class="ax-mi a-w">${AI('drop', 21)}</span><span class="tx"><b>Вода</b><small>быстрый +250 с главной</small></span>${sw('w', a.pw !== 0)}</div><div class="ax-li"><span class="ax-mi a-c">${AI('cal', 21)}</span><span class="tx"><b>Калории</b><small>сколько осталось на день</small></span>${sw('c', a.pc !== 0)}</div><div class="ax-li"><span class="ax-mi a-wt">${IC('scale', 21)}</span><span class="tx"><b>Вес</b><small>последнее взвешивание</small></span>${sw('wt', a.pwt === 1)}</div><div class="ax-li"><span class="ax-mi a-h">${AI('hab', 21)}</span><span class="tx"><b>Привычки</b><small>сколько сделано сегодня</small></span>${sw('h', a.ph === 1)}</div><div class="ax-li"><span class="ax-mi a-g">${AI('pad', 21)}</span><span class="tx"><b>Игры</b><small>игра дня и быстрый старт</small></span>${sw('g', a.pg !== 0)}</div>${inWeb ? '' : `<div class="ax-li"><span class="ax-mi a-s">${AI('shop', 21)}</span><span class="tx"><b>Магазин</b><small>рамки и фоны под рукой</small></span>${sw('m', a.pm === 1)}</div>`}</div>
+    <div class="ax-lab" style="margin:20px 6px 8px">На главной</div><div class="ax-grp"><div class="ax-li"><span class="ax-mi a-w">${AI('drop', 21)}</span><span class="tx"><b>Вода</b><small>быстрый +250 с главной</small></span>${sw('w', a.pw !== 0)}</div><div class="ax-li"><span class="ax-mi a-c">${AI('cal', 21)}</span><span class="tx"><b>Калории</b><small>сколько осталось на день</small></span>${sw('c', a.pc !== 0)}</div><div class="ax-li"><span class="ax-mi a-wt">${IC('scale', 21)}</span><span class="tx"><b>Вес</b><small>последнее взвешивание</small></span>${sw('wt', a.pwt === 1)}</div><div class="ax-li"><span class="ax-mi a-h">${AI('hab', 21)}</span><span class="tx"><b>Привычки</b><small>сколько сделано сегодня</small></span>${sw('h', a.ph === 1)}</div><div class="ax-li"><span class="ax-mi a-g">${AI('pad', 21)}</span><span class="tx"><b>Игры</b><small>игра дня и быстрый старт</small></span>${sw('g', a.pg !== 0)}</div></div>
     <button type="button" class="ax-sg" data-act="appsug"><span class="ax-mi a-g">${AI('bulb', 21)}</span><span class="tx"><b>Предложить</b><small>что добавить или улучшить в VOOB</small></span><i>›</i></button></div>`;
   }
   function pcls(c){ return c; }
@@ -16093,7 +16087,7 @@ const NETP = Array.from({length: 14}, (_, i) => `<i class="pt" style="--x:${(i *
   function hbTick(){ if (HBTM) return; HBTM = setInterval(() => { document.querySelectorAll('[data-hdc]').forEach(el => { const h = hbGet(el.dataset.hdc); if (!h) return; const ms = Math.max(0, Date.now() - (h.s || Date.now())), p2 = n => String(n).padStart(2, '0'), d1 = el.querySelector('.hd-d'), t1 = el.querySelector('.hd-tm'); if (d1) d1.textContent = Math.floor(ms / 864e5); if (t1) t1.textContent = p2(Math.floor(ms % 864e5 / 36e5)) + ':' + p2(Math.floor(ms % 36e5 / 6e4)) + ':' + p2(Math.floor(ms % 6e4 / 1e3)); }); document.querySelectorAll('[data-hclock]').forEach(el => { const h = hbGet(el.dataset.hclock); if (h) el.textContent = hbClock(h); }); document.querySelectorAll('[data-duclk]').forEach(el => { const a = el.dataset.duclk.split(','); el.textContent = duFmt((+a[1] || Date.now()) - +a[0]); }); }, 1000); }
 
   /* ---------- v1.1002: «Приложения» — 6 равных карточек, перестановка зажатием ---------- */
-  const HUBK = 'voob_hubord_' + UK, HUBD = ['w', 'k', 'wt', 'h', 'g', 's'];
+  const HUBK = 'voob_hubord_' + UK, HUBD = ['w', 'k', 'wt', 'h', 'g'];   // v1.1285: без «Магазина»
   function hubOrder(){
     let o = null; try { o = JSON.parse(localStorage.getItem(HUBK) || 'null'); } catch (e) {}
     o = Array.isArray(o) ? o.filter(k => HUBD.includes(k)) : [];
@@ -16144,7 +16138,7 @@ const NETP = Array.from({length: 14}, (_, i) => `<i class="pt" style="--x:${(i *
   document.addEventListener('touchmove', e => { if (HD && HD.on) e.preventDefault(); }, {passive:false});
   document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.ax-bn.hx')) e.preventDefault(); });
   document.addEventListener('click', e => { if (Date.now() - HSUP < 450 && e.target.closest && e.target.closest('.ax-bn.hx')) { e.stopPropagation(); e.preventDefault(); } }, true);
-  function view(){ const s = ST.s; return `<div class="ax-pg">${s === 'hab' ? (hbTick(), viewHab()) : s === 'cal' ? viewCal() : s === 'water' ? viewWater() : s === 'games' ? viewGames() : s === 'shop' ? back() + viewShop() : s === 'add' ? viewAdd() : s === 'found' ? viewFound() : s === 'new' ? viewNew() : s === 'goal' ? viewGoal() : ''}</div>`; }
+  function view(){ const s = ST.s; return `<div class="ax-pg">${s === 'hab' ? (hbTick(), viewHab()) : s === 'cal' ? viewCal() : s === 'water' ? viewWater() : s === 'games' ? viewGames() : s === 'add' ? viewAdd() : s === 'found' ? viewFound() : s === 'new' ? viewNew() : s === 'goal' ? viewGoal() : ''}</div>`; }
 
   /* ---------- навигация ---------- */
   function go(s, replace){ if (ST.s && !replace) ST.stack.push(ST.s); ST.s = s; S.app = true; hap.tap(); render(); window.scrollTo(0, 0); }
@@ -16712,6 +16706,7 @@ Object.assign(ACT, CX.acts);
 
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
+  if (el && PAID_ACT.has(el.dataset.act)) return;   // v1.1285: покупок больше нет — старые платные кнопки ничего не делают
   if (el && ACT[el.dataset.act]) { if (isFrozen() && FZ_BLOCK.has(el.dataset.act)) { fzDeny(); return; }
     const an = el.dataset.act, pend = PEND_ACT.has(an) && el.tagName === 'BUTTON';
     if (pend && el.classList.contains('pend')) return;
@@ -17090,7 +17085,7 @@ function showWebLogin(){
 
 /* ============================================================ запуск ==== */
 /* v1.694 WEB: у вкладок свои адреса (app.voob.kz/friends, /settings …). В Telegram адрес не трогаем */
-const ROUTES = {'/':{t:'home', n:''}, '/stats':{t:'stats', n:'Итоги'}, '/weight':{t:'weight', n:'Вес'}, '/friends':{t:'friends', n:'Друзья'}, '/shop':{t:'shop', n:'Магазин'}, '/apps':{t:'apps', n:'Приложения'}, '/games':{t:'apps', games:1, n:'Игры'}, '/water':{t:'apps', sec:'water', n:'Вода'}, '/habits':{t:'apps', sec:'hab', n:'Привычки'}, '/calories':{t:'apps', sec:'cal', n:'Калории'}, '/settings':{t:'me', set:1, n:'Настройки'}, '/personalization':{t:'me', set:1, pers:1, n:'Персонализация'}};
+const ROUTES = {'/':{t:'home', n:''}, '/stats':{t:'stats', n:'Итоги'}, '/weight':{t:'weight', n:'Вес'}, '/friends':{t:'friends', n:'Друзья'}, '/shop':{t:'home', n:''}, '/apps':{t:'apps', n:'Приложения'}, '/games':{t:'apps', games:1, n:'Игры'}, '/water':{t:'apps', sec:'water', n:'Вода'}, '/habits':{t:'apps', sec:'hab', n:'Привычки'}, '/calories':{t:'apps', sec:'cal', n:'Калории'}, '/settings':{t:'me', set:1, n:'Настройки'}, '/personalization':{t:'me', set:1, pers:1, n:'Персонализация'}};
 let pendHandle = null, PUBH = null, pendGame = null, pendSec = null;   // v1.762: ссылка на профиль app.voob.kz/@ник
 const HRX = /^\/@([A-Za-z][A-Za-z0-9_]{2,19})$/;
 const frHandle = f => f && (f.handle || f.username) || '';
