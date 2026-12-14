@@ -12008,19 +12008,43 @@ k:'<path d="M20.500 3.500h4v3h3v4h-3v3h-4v-3h-3v-4h3z"/><path d="M11.500 38.500h
     return g; }
 
   /* ============ БИЛЬЯРД ============ */
-  const BIL_TW = 300, BIL_TH = 540, BIL_R = 10.5, BIL_FR = 24;
-  const BIL_PK = [[0, 0, 18, -11.7, -11.7, 9.5], [BIL_TW, 0, 18, BIL_TW + 11.7, -11.7, 9.5], [0, BIL_TH, 18, -11.7, BIL_TH + 11.7, 9.5], [BIL_TW, BIL_TH, 18, BIL_TW + 11.7, BIL_TH + 11.7, 9.5], [0, BIL_TH / 2, 15, -11.2, BIL_TH / 2, 9], [BIL_TW, BIL_TH / 2, 15, BIL_TW + 11.2, BIL_TH / 2, 9]];
+  const BIL_TW = 300, BIL_TH = 540, BIL_R = 10.5, BIL_FR = 30;
+  /* v1.1283: стол «Клуб». Одна геометрия для рисунка и физики: лузы врезаны в борт, губки срезаны, горло открыто к сукну */
+  const BIL_V = {mc: 27, ms: 18, pc: 16, ps: 14.5, lip: 3, cap: 2.5, rr: 14};
+  function bilGeo(v){
+    const S2 = Math.SQRT2, cd = (v.pc - v.lip) / S2, sd = v.ps - v.lip, TW = BIL_TW, TH = BIL_TH;
+    const corner = (sx, sy) => { const ox = sx ? 1 : -1, oy = sy ? 1 : -1, cx = sx ? TW : 0, cy = sy ? TH : 0;
+      const p = {x: cx + ox * cd, y: cy + oy * cd, r: v.pc, ax: ox / S2, ay: oy / S2, k: 'c'};
+      const h = {x: cx - ox * v.mc, y: cy}, vv = {x: cx, y: cy - oy * v.mc}, px = -p.ay, py = p.ax;
+      const e1 = {x: p.x + px * p.r, y: p.y + py * p.r}, e2 = {x: p.x - px * p.r, y: p.y - py * p.r};
+      const near = Math.hypot(e1.x - h.x, e1.y - h.y) < Math.hypot(e2.x - h.x, e2.y - h.y);
+      p.h = h; p.v = vv; p.eh = near ? e1 : e2; p.ev = near ? e2 : e1; p.aim = {x: cx, y: cy}; return p; };
+    const side = sx => { const ox = sx ? 1 : -1, cx = sx ? TW : 0, p = {x: cx + ox * sd, y: TH / 2, r: v.ps, ax: ox, ay: 0, k: 's'};
+      p.t = {x: cx, y: TH / 2 - v.ms}; p.b = {x: cx, y: TH / 2 + v.ms}; p.et = {x: p.x, y: TH / 2 - p.r}; p.eb = {x: p.x, y: TH / 2 + p.r}; p.aim = {x: cx + ox * 2, y: TH / 2}; return p; };
+    const TL = corner(0, 0), TR = corner(1, 0), BR = corner(1, 1), BL = corner(0, 1), LS = side(0), RS = side(1);
+    /* обход по часовой: [луза, точка борта до неё, конец губки, конец губки, точка борта после] */
+    const L = [[TL, TL.v, TL.ev, TL.eh, TL.h], [TR, TR.h, TR.eh, TR.ev, TR.v], [RS, RS.t, RS.et, RS.eb, RS.b], [BR, BR.v, BR.ev, BR.eh, BR.h], [BL, BL.h, BL.eh, BL.ev, BL.v], [LS, LS.b, LS.eb, LS.et, LS.t]];
+    const S = [], cush = [];
+    L.forEach((q, i) => { const n = L[(i + 1) % 6]; S.push([q[1], q[2]], [q[3], q[4]], [q[4], n[1]]); cush.push({a: q[4], b: n[1], ja: q[3], jb: n[2]}); });
+    return {P: [TL, TR, RS, BR, BL, LS], L, S, cush, cap: v.cap};
+  }
+  const BIL_GEO = bilGeo(BIL_V);
   const bilRack = () => { const B = [], R = BIL_R, cx = BIL_TW / 2, cy = BIL_TH * .2, ids = [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15].sort(() => Math.random() - .5); let k = 0;
     B[0] = {id: 0, x: cx, y: BIL_TH * .76, vx: 0, vy: 0, a: true};
     for (let r = 0; r < 5; r++) for (let q = 0; q <= 4 - r; q++) { const id = (r === 2 && q === 1) ? 8 : ids[k++]; B[id] = {id, x: cx + (q - (4 - r) / 2) * (2 * R + .3), y: cy + r * R * 1.76, vx: 0, vy: 0, a: true}; } return B; };
   const bilClone = B => B.map(b => b && ({id: b.id, x: b.x, y: b.y, vx: b.vx, vy: b.vy, a: b.a}));
   const bilMoving = B => B.some(b => b && b.a && (b.vx || b.vy));
   function bilStep(B, dt, pots){
-    const R = BIL_R;
-    for (const b of B) { if (!b || !b.a) continue; let sp = Math.hypot(b.vx, b.vy); if (!sp) continue; const ns = Math.max(0, sp - (60 + .4 * sp) * dt); if (ns < 5) { b.vx = b.vy = 0; continue; } b.vx *= ns / sp; b.vy *= ns / sp; b.x += b.vx * dt; b.y += b.vy * dt;
-      for (const p of BIL_PK) if (Math.hypot(b.x - p[0], b.y - p[1]) < p[2]) { b.a = false; b.px = p[3]; b.py = p[4]; b.vx = b.vy = 0; pots.push(b.id); break; }
-      if (!b.a) continue; const e = .86;
-      if (b.x < R) { b.x = R; b.vx = Math.abs(b.vx) * e; } else if (b.x > BIL_TW - R) { b.x = BIL_TW - R; b.vx = -Math.abs(b.vx) * e; } if (b.y < R) { b.y = R; b.vy = Math.abs(b.vy) * e; } else if (b.y > BIL_TH - R) { b.y = BIL_TH - R; b.vy = -Math.abs(b.vy) * e; } }
+    const R = BIL_R, G = BIL_GEO, TW = BIL_TW, TH = BIL_TH, e = .86;
+    for (const b of B) { if (!b || !b.a) continue; let sp = Math.hypot(b.vx, b.vy); if (!sp) continue; const ns = Math.max(0, sp - (60 + .4 * sp) * dt), rest = ns < 5;
+      if (rest) { b.vx = b.vy = 0; } else { b.vx *= ns / sp; b.vy *= ns / sp; b.x += b.vx * dt; b.y += b.vy * dt; }
+      let hit = null; for (const p of G.P) if (Math.hypot(b.x - p.x, b.y - p.y) < p.r - G.cap) { hit = p; break; }
+      const out = rest ? .01 : R * .4; if (!hit && (b.x < -out || b.x > TW + out || b.y < -out || b.y > TH + out)) { let bd = 1e9; for (const p of G.P) { const d = Math.hypot(b.x - p.x, b.y - p.y); if (d < bd) { bd = d; hit = p; } } }
+      if (hit) { b.a = false; b.pk = hit; b.px = hit.x; b.py = hit.y; b.vx = b.vy = 0; pots.push(b.id); continue; }
+      if (rest) continue;
+      for (const s of G.S) { const ax = s[0].x, ay = s[0].y, dx = s[1].x - ax, dy = s[1].y - ay, L2 = dx * dx + dy * dy; let t = ((b.x - ax) * dx + (b.y - ay) * dy) / L2; t = t < 0 ? 0 : t > 1 ? 1 : t;
+        const qx = ax + dx * t, qy = ay + dy * t, ex = b.x - qx, ey = b.y - qy, d = Math.hypot(ex, ey); if (d >= R || d < 1e-9) continue;
+        const nx = ex / d, ny = ey / d; b.x = qx + nx * R; b.y = qy + ny * R; const vn = b.vx * nx + b.vy * ny; if (vn < 0) { b.vx -= (1 + e) * vn * nx; b.vy -= (1 + e) * vn * ny; } } }
     for (let i = 0; i < B.length; i++) { const a = B[i]; if (!a || !a.a) continue; for (let j = i + 1; j < B.length; j++) { const b = B[j]; if (!b || !b.a) continue; const dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy; if (d2 >= 4 * R * R || d2 < 1e-9) continue;
       const d = Math.sqrt(d2), nx = dx / d, ny = dy / d, ov = (2 * R - d) / 2; a.x += nx * ov; a.y += ny * ov; b.x -= nx * ov; b.y -= ny * ov; const vn = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny; if (vn < 0) { const j2 = -(1 + .95) / 2 * vn; a.vx += j2 * nx; a.vy += j2 * ny; b.vx -= j2 * nx; b.vy -= j2 * ny; if (pots.hit == null && (a.id === 0 || b.id === 0)) pots.hit = a.id === 0 ? b.id : a.id; } } }
   }
@@ -12032,7 +12056,7 @@ k:'<path d="M20.500 3.500h4v3h3v4h-3v3h-4v-3h-3v-4h3z"/><path d="M11.500 38.500h
   }
   function bilBot(B, lvl){
     const who = 'b', own = BIL_G.b, tg = own.filter(i => B[i].a); if (!tg.length) tg.push(8); const cue = B[0], R = BIL_R, cands = [];
-    tg.forEach(id => { const t = B[id]; BIL_PK.forEach(p => { const ux = p[0] - t.x, uy = p[1] - t.y, L = Math.hypot(ux, uy); if (L < 1) return; const nx = ux / L, ny = uy / L, gx = t.x - nx * 2 * R, gy = t.y - ny * 2 * R, dx = gx - cue.x, dy = gy - cue.y, D = Math.hypot(dx, dy); if (D < 2) return; if ((dx * nx + dy * ny) / D < .12) return;
+    tg.forEach(id => { const t = B[id]; BIL_GEO.P.forEach(p => { const ux = p.aim.x - t.x, uy = p.aim.y - t.y, L = Math.hypot(ux, uy); if (L < 1) return; const nx = ux / L, ny = uy / L, gx = t.x - nx * 2 * R, gy = t.y - ny * 2 * R, dx = gx - cue.x, dy = gy - cue.y, D = Math.hypot(dx, dy); if (D < 2) return; if ((dx * nx + dy * ny) / D < .12) return;
       const ang = Math.atan2(dy, dx), v0 = Math.max(230, Math.min(900, 170 + .85 * (D + L))); cands.push({ang, v: v0}); cands.push({ang, v: Math.min(900, v0 * 1.3)}); }); });
     if (lvl >= 3) { const n0 = cands.length; for (let i = 0; i < n0; i += 2) { cands.push({ang: cands[i].ang, v: cands[i].v * .7}); if (lvl === 4) cands.push({ang: cands[i].ang, v: Math.min(900, cands[i].v * 1.6)}); } }
     for (let i = 0; i < [10, 6, 4, 3, 2][lvl]; i++) cands.push({ang: Math.random() * 6.283, v: 350 + Math.random() * 450});
@@ -12056,6 +12080,48 @@ k:'<path d="M20.500 3.500h4v3h3v4h-3v3h-4v-3h-3v-4h3z"/><path d="M11.500 38.500h
     const rm = c.createRadialGradient(b.x + r * .45, b.y + r * .55, r * .2, b.x + r * .45, b.y + r * .55, r * .9); rm.addColorStop(0, 'rgba(255,255,255,.12)'); rm.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = rm; c.fillRect(b.x - r, b.y - r, r * 2, r * 2);
     c.restore();
     c.fillStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.ellipse(b.x - r * .38, b.y - r * .45, r * .24, r * .14, -.7, 0, 7); c.fill(); c.restore(); }
+  /* ---------- v1.1283: рисунок стола «Клуб» ---------- */
+  const bilNorm = a => ((a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+  function bilPlay(c){ const G = BIL_GEO; c.beginPath(); G.L.forEach((q, i) => { const p = q[0]; if (!i) c.moveTo(q[1].x, q[1].y); else c.lineTo(q[1].x, q[1].y); c.lineTo(q[2].x, q[2].y);
+    const a0 = Math.atan2(q[2].y - p.y, q[2].x - p.x), a1 = Math.atan2(q[3].y - p.y, q[3].x - p.x), ao = Math.atan2(p.ay, p.ax); c.arc(p.x, p.y, p.r, a0, a1, !(bilNorm(ao - a0) < bilNorm(a1 - a0))); c.lineTo(q[4].x, q[4].y); }); c.closePath(); }
+  const bilRim = (c, p, w) => { const ao = Math.atan2(p.ay, p.ax); c.beginPath(); c.arc(p.x, p.y, p.r + w, ao - Math.PI / 2, ao + Math.PI / 2); };
+  let bilNZ = null, bilLay = null;
+  const bilNoise = () => { if (bilNZ) return bilNZ; const o = document.createElement('canvas'); o.width = o.height = 128; const x = o.getContext('2d'), d = x.createImageData(128, 128); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = Math.random() * 40; } x.putImageData(d, 0, 0); return (bilNZ = o); };
+  function bilCushion(c, q, k, nz){ const dx = q.b.x - q.a.x, dy = q.b.y - q.a.y, ln = Math.hypot(dx, dy), n = {x: dy / ln, y: -dx / ln};
+    const along = (S, E) => { const ex = E.x - S.x, ey = E.y - S.y, t = k / (ex * n.x + ey * n.y); return {x: S.x + ex * t, y: S.y + ey * t}; }, a2 = along(q.a, q.ja), b2 = along(q.b, q.jb);
+    const ln2 = (A, B, col, w) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(A.x, A.y); c.lineTo(B.x, B.y); c.stroke(); };
+    c.save(); c.beginPath(); c.moveTo(q.a.x, q.a.y); c.lineTo(q.b.x, q.b.y); c.lineTo(b2.x, b2.y); c.lineTo(a2.x, a2.y); c.closePath();
+    const g = c.createLinearGradient(q.a.x, q.a.y, q.a.x + n.x * k, q.a.y + n.y * k); g.addColorStop(0, '#118c5b'); g.addColorStop(.35, '#1aa86f'); g.addColorStop(.6, '#22b97b'); g.addColorStop(1, '#159a64'); c.fillStyle = g; c.fill();
+    c.clip(); c.fillStyle = c.createPattern(nz, 'repeat'); c.globalAlpha = .55; c.fill(); c.restore();
+    c.save(); c.lineCap = 'round'; const m = .55, mid = (A, B) => ({x: A.x + (B.x - A.x) * m, y: A.y + (B.y - A.y) * m});
+    ln2(mid(q.a, a2), mid(q.b, b2), 'rgba(255,255,255,.13)', .8); ln2(q.a, q.b, 'rgba(0,25,15,.28)', .8); ln2(a2, b2, 'rgba(20,8,2,.75)', 1.3);
+    ln2({x: a2.x + n.x * 1.3, y: a2.y + n.y * 1.3}, {x: b2.x + n.x * 1.3, y: b2.y + n.y * 1.3}, 'rgba(255,205,150,.28)', .8); ln2(q.a, a2, 'rgba(0,25,15,.35)', .8); ln2(q.b, b2, 'rgba(0,25,15,.35)', .8); c.restore(); }
+  function bilTableDraw(c){ const G = BIL_GEO, TW = BIL_TW, TH = BIL_TH, fr = BIL_FR, v = BIL_V, nz = bilNoise(), rd = (a, b) => a + Math.random() * (b - a);
+    c.save(); c.shadowColor = 'rgba(0,0,0,.65)'; c.shadowBlur = 30; c.shadowOffsetY = 10; rr(c, -fr, -fr, TW + 2 * fr, TH + 2 * fr, v.rr); const wg = c.createLinearGradient(-fr, 0, TW + fr, 0); wg.addColorStop(0, '#5a3015'); wg.addColorStop(.5, '#7b4420'); wg.addColorStop(1, '#4e2812'); c.fillStyle = wg; c.fill(); c.restore();
+    c.save(); rr(c, -fr, -fr, TW + 2 * fr, TH + 2 * fr, v.rr); c.clip();
+    for (let i = 0; i < 70; i++) { const y = -fr + Math.random() * (TH + 2 * fr), x = -fr + Math.random() * (TW + 2 * fr); c.strokeStyle = Math.random() < .5 ? 'rgba(30,12,3,.35)' : 'rgba(255,200,140,.08)'; c.lineWidth = .6 + Math.random() * 1.2; c.beginPath();
+      if (Math.random() < .5) { c.moveTo(x, -fr); c.bezierCurveTo(x + rd(-8, 8), TH * .3, x + rd(-8, 8), TH * .7, x + rd(-6, 6), TH + fr); } else { c.moveTo(-fr, y); c.bezierCurveTo(TW * .3, y + rd(-6, 6), TW * .7, y + rd(-6, 6), TW + fr, y + rd(-4, 4)); } c.stroke(); }
+    c.restore();
+    rr(c, -fr + 1.5, -fr + 1.5, TW + 2 * fr - 3, TH + 2 * fr - 3, v.rr - 1.5); c.strokeStyle = 'rgba(255,214,160,.35)'; c.lineWidth = 1.2; c.stroke();
+    rr(c, -fr + 5, -fr + 5, TW + 2 * fr - 10, TH + 2 * fr - 10, v.rr - 5); c.strokeStyle = 'rgba(0,0,0,.28)'; c.lineWidth = 1; c.stroke();
+    const dm = (x, y) => { const g = c.createRadialGradient(x - .8, y - .8, .2, x, y, 3.2); g.addColorStop(0, '#fff'); g.addColorStop(.6, '#e6dccb'); g.addColorStop(1, '#a89a86'); c.fillStyle = g; c.beginPath(); c.moveTo(x, y - 3.4); c.lineTo(x + 2.2, y); c.lineTo(x, y + 3.4); c.lineTo(x - 2.2, y); c.closePath(); c.fill(); };
+    const off = fr * .55; [1, 2, 3].forEach(k => { dm(TW / 4 * k, -off); dm(TW / 4 * k, TH + off); }); [1, 2, 3, 5, 6, 7].forEach(k => { dm(-off, TH / 8 * k); dm(TW + off, TH / 8 * k); });
+    G.P.forEach(p => { const w = p.k === 'c' ? 4.5 : 4; c.save(); const g = c.createRadialGradient(p.x, p.y, p.r, p.x, p.y, p.r + w); g.addColorStop(0, '#1a0c05'); g.addColorStop(.55, '#3b1f0e'); g.addColorStop(1, '#2a1407'); c.fillStyle = g; c.beginPath(); c.arc(p.x, p.y, p.r + w, 0, 7); c.fill();
+      c.setLineDash([2.2, 2]); c.strokeStyle = 'rgba(230,190,130,.55)'; c.lineWidth = .8; bilRim(c, p, w - 2.4); c.stroke(); c.setLineDash([]); c.restore(); });
+    G.cush.forEach(q => bilCushion(c, q, 7.5, nz));
+    c.save(); bilPlay(c); const fg = c.createRadialGradient(TW / 2, TH / 2, 30, TW / 2, TH / 2, TH * .72); fg.addColorStop(0, '#1aa36f'); fg.addColorStop(1, '#128a5c'); c.fillStyle = fg; c.fill(); c.clip(); c.fillStyle = c.createPattern(nz, 'repeat'); c.globalAlpha = .55; c.fillRect(-fr, -fr, TW + 2 * fr, TH + 2 * fr); c.globalAlpha = 1;
+    G.cush.forEach(q => { const dx = q.b.x - q.a.x, dy = q.b.y - q.a.y, ln = Math.hypot(dx, dy), nx = dy / ln, ny = -dx / ln, k = 3, g = c.createLinearGradient(q.a.x, q.a.y, q.a.x - nx * k, q.a.y - ny * k); g.addColorStop(0, 'rgba(0,30,18,.16)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(q.a.x, q.a.y); c.lineTo(q.b.x, q.b.y); c.lineTo(q.b.x - nx * k, q.b.y - ny * k); c.lineTo(q.a.x - nx * k, q.a.y - ny * k); c.closePath(); c.fill(); });
+    c.strokeStyle = 'rgba(255,255,255,.13)'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(0, TH * .74); c.lineTo(TW, TH * .74); c.stroke(); c.fillStyle = 'rgba(255,255,255,.3)'; c.beginPath(); c.arc(TW / 2, TH * .74, 2.2, 0, 7); c.arc(TW / 2, TH * .27, 2.2, 0, 7); c.fill(); c.restore();
+    G.P.forEach(p => { const g = c.createRadialGradient(p.x - p.ax * 3, p.y - p.ay * 3, 1, p.x, p.y, p.r); g.addColorStop(0, '#000'); g.addColorStop(.8, '#000'); g.addColorStop(1, '#120a05'); c.fillStyle = g; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 7); c.fill(); }); }
+  /* статичный стол рисуется один раз в отдельный холст под текущий масштаб */
+  function bilSoloTable(c, sc){ const fr = BIL_FR, pad = 50, k = sc * DPR, w = BIL_TW + 2 * (fr + pad), h = BIL_TH + 2 * (fr + pad);
+    if (!bilLay || bilLay.k !== k) { const o = document.createElement('canvas'); o.width = Math.ceil(w * k); o.height = Math.ceil(h * k); const x = o.getContext('2d'); x.scale(k, k); x.translate(fr + pad, fr + pad); bilTableDraw(x); bilLay = {o, k}; }
+    c.drawImage(bilLay.o, -fr - pad, -fr - pad, w, h); }
+  function bilHoleOver(c){ BIL_GEO.P.forEach(p => { c.save(); c.beginPath(); c.arc(p.x, p.y, p.r, 0, 7); c.clip();
+    const g = c.createRadialGradient(p.x - p.ax * p.r * .55, p.y - p.ay * p.r * .55, p.r * .3, p.x - p.ax * p.r * .2, p.y - p.ay * p.r * .2, p.r * 1.25); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.7, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,.95)'); c.fillStyle = g; c.fillRect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); c.restore();
+    c.save(); bilRim(c, p, .6); c.strokeStyle = 'rgba(0,0,0,.7)'; c.lineWidth = 1.6; c.stroke(); bilRim(c, p, 2); c.strokeStyle = 'rgba(255,215,160,.18)'; c.lineWidth = 1; c.stroke(); c.restore(); }); }
+  /* сила удара: до 85% шкалы как раньше (до 765), красная зона разгоняется до 990 — «со всей силы» на 10% мощнее */
+  const bilPow = k => { k = Math.min(1, k); return Math.max(160, k <= .85 ? k * 900 : 765 + (k - .85) / .15 * 225); };
   function mkBil(){ const g = {}, K = 'bil';
     const lay = () => { const sc = Math.min((W - 24) / (BIL_TW + 2 * BIL_FR), (H - 150) / (BIL_TH + 2 * BIL_FR)); return {sc, ox: (W - (BIL_TW + 2 * BIL_FR) * sc) / 2 + BIL_FR * sc, oy: 72 + BIL_FR * sc}; };
     const toL = (x, y) => { const L = lay(); return {x: (x - L.ox) / L.sc, y: (y - L.oy) / L.sc}; };
@@ -12074,10 +12140,10 @@ k:'<path d="M20.500 3.500h4v3h3v4h-3v3h-4v-3h-3v-4h3z"/><path d="M11.500 38.500h
     g.tap = () => {};
     g.down = (x, y) => { if (g.dead) return; if (g.ph === 'menu') { if (soloMenuDown(g, K, x, y)) begin(); return; } if (g.ph === 'over') { hap.tap(); begin(); return; } if (g.ph !== 'play' || g.turn !== 'p' || g.mv || g.res || g.bw > 0) return; g.aim = {x0: x, y0: y, x, y}; };
     g.move = (x, y) => { if (g.aim) { g.aim.x = x; g.aim.y = y; } };
-    g.up = () => { const a = g.aim; if (!a) return; g.aim = null; const dx = a.x0 - a.x, dy = a.y0 - a.y, L = Math.hypot(dx, dy), sc = lay().sc; if (L / sc < 10) return; shoot('p', Math.atan2(dy, dx), Math.max(160, Math.min(1, L / sc / 110) * 900)); };
+    g.up = () => { const a = g.aim; if (!a) return; g.aim = null; const dx = a.x0 - a.x, dy = a.y0 - a.y, L = Math.hypot(dx, dy), sc = lay().sc; if (L / sc < 10) return; shoot('p', Math.atan2(dy, dx), bilPow(L / sc / 110)); };
     g.update = dt => { g.t += dt; stepFx(g, dt); g.sh = Math.max(0, g.sh - dt * 2.4); g.mt = Math.max(0, g.mt - dt); if (g.ph === 'menu') soloMenuUpd(g, dt); if (g.dead || g.ph !== 'play') return; if (soloFin(g, K, dt, 'Бот выиграл партию')) return;
-      g.fall = g.fall.filter(f => (f.t += dt) < .5); g.pf = (g.pf || []).filter(f => (f.t += dt) < .85);
-      if (g.mv) { const pp = g.B.map(b => b && [b.x, b.y]); const n = Math.max(1, Math.min(8, Math.ceil(dt * 240))); for (let i = 0; i < n; i++) { const before = g.pots.length; bilStep(g.B, dt / n, g.pots); for (let k = before; k < g.pots.length; k++) { const b = g.B[g.pots[k]]; g.fall.push({id: b.id, x: b.x, y: b.y, px: b.px, py: b.py, o: b.o, t: 0}); const pc = b.id === 0 ? '#ffffff' : b.id === 8 ? '#b9a3ff' : BIL_G.p.includes(b.id) ? '#5aa2ff' : '#ff6b80'; g.pf.push({x: b.px, y: b.py, t: 0, col: pc, a: Math.random() * 6.28}); sfx('spark', 2); if (b.id === 0 || b.id === 8) hap.warn(); else hap.med(); g.sh = Math.max(g.sh, .22); } if (g.pots.hit != null && !g.hitDone) { g.hitDone = 1; } } g.B.forEach((b, k) => { if (!b || !b.a || !pp[k]) return; const dx = b.x - pp[k][0], dy = b.y - pp[k][1], d = Math.hypot(dx, dy); if (d > 1e-4) b.o = bilRot(b.o || bilO0(), -dy / d, dx / d, d / BIL_R); }); if (!bilMoving(g.B)) { g.hitDone = 0; settle(); } return; }
+      g.fall = g.fall.filter(f => (f.t += dt) < .55); g.pf = (g.pf || []).filter(f => (f.t += dt) < .85);
+      if (g.mv) { const pp = g.B.map(b => b && [b.x, b.y]); const n = Math.max(1, Math.min(8, Math.ceil(dt * 240))); for (let i = 0; i < n; i++) { const before = g.pots.length; bilStep(g.B, dt / n, g.pots); for (let k = before; k < g.pots.length; k++) { const b = g.B[g.pots[k]]; g.fall.push({id: b.id, x: b.x, y: b.y, px: b.px, py: b.py, o: b.o, t: 0, pk: b.pk}); const pc = b.id === 0 ? '#ffffff' : b.id === 8 ? '#b9a3ff' : BIL_G.p.includes(b.id) ? '#5aa2ff' : '#ff6b80'; g.pf.push({x: b.px, y: b.py, r: b.pk ? b.pk.r : 16, t: 0, col: pc, a: Math.random() * 6.28}); sfx('spark', 2); if (b.id === 0 || b.id === 8) hap.warn(); else hap.med(); g.sh = Math.max(g.sh, .22); } if (g.pots.hit != null && !g.hitDone) { g.hitDone = 1; } } g.B.forEach((b, k) => { if (!b || !b.a || !pp[k]) return; const dx = b.x - pp[k][0], dy = b.y - pp[k][1], d = Math.hypot(dx, dy); if (d > 1e-4) b.o = bilRot(b.o || bilO0(), -dy / d, dx / d, d / BIL_R); }); if (!bilMoving(g.B)) { g.hitDone = 0; settle(); } return; }
       if (g.res) return; g.bw = Math.max(0, g.bw - dt);
       if (g.turn === 'b' && g.bw <= 0) { if (!g.bp && g.bth == null) g.bth = .8 + Math.random() * .6; if (g.bth != null) { g.bth -= dt; if (g.bth <= 0) { g.bth = null; const sh = bilBot(g.B, g.lvl); g.bp = {ang: sh.ang, v: sh.v, t: 0}; } } else if (g.bp) { g.bp.t += dt; if (g.bp.t >= 1.1) { shoot('b', g.bp.ang, g.bp.v); } } } };
     const ray = (c0, ang) => { const dx = Math.cos(ang), dy = Math.sin(ang), R = BIL_R; let best = {t: 1e9, id: -1};
@@ -12093,17 +12159,11 @@ k:'<path d="M20.500 3.500h4v3h3v4h-3v3h-4v-3h-3v-4h3z"/><path d="M11.500 38.500h
       const left = who => BIL_G[who].filter(i => g.B[i].a).length; ['p', 'b'].forEach((w, k) => { const x0 = 0; c.textAlign = 'left'; c.fillStyle = C.tx; c.font = '800 13px ' + C.ff; if (k) c.textAlign = 'right'; c.fillText(k ? 'Бот' : 'Ты', k ? W - 24 : 24, 54); BIL_G[w].forEach((id, q) => { const on = g.B[id].a, xx = k ? W - 24 - 40 - (6 - q) * 15 : 24 + 38 + q * 15; c.globalAlpha = on ? 1 : .22; bilBall(c, {id, x: xx, y: 50}, 6.4, 1); c.globalAlpha = 1; }); }); c.textAlign = 'center';
       if (g.turn === (g.who === 'p' ? 'p' : 'b') || true) { const t0 = g.turn === 'p' ? 'p' : 'b'; c.fillStyle = g.turn === 'p' ? GD : '#ff8a6a'; c.beginPath(); c.arc(g.turn === 'p' ? 24 + 10 : W - 24 - 10, 63, 3, 0, 7); c.fill(); }
       c.save(); c.translate(L.ox, L.oy); c.scale(L.sc, L.sc);
-      c.save(); c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 24; rr(c, -fr, -fr, BIL_TW + 2 * fr, BIL_TH + 2 * fr, 32); const wg = c.createLinearGradient(0, -fr, 0, BIL_TH + fr); wg.addColorStop(0, '#7a4a28'); wg.addColorStop(1, '#4a2a14'); c.fillStyle = wg; c.fill(); c.restore(); rr(c, -fr + 2, -fr + 2, BIL_TW + 2 * fr - 4, BIL_TH + 2 * fr - 4, 30); c.strokeStyle = 'rgba(255,220,170,.28)'; c.lineWidth = 1.5; c.stroke();
-      c.save(); rr(c, -4, -4, BIL_TW + 8, BIL_TH + 8, 10); c.clip(); const fg = c.createRadialGradient(BIL_TW / 2, BIL_TH / 2, 40, BIL_TW / 2, BIL_TH / 2, BIL_TH * .7); fg.addColorStop(0, '#17a371'); fg.addColorStop(1, '#0b6648'); c.fillStyle = fg; c.fillRect(-4, -4, BIL_TW + 8, BIL_TH + 8); c.strokeStyle = 'rgba(0,30,20,.4)'; c.lineWidth = 26; rr(c, 0, 0, BIL_TW, BIL_TH, 4); c.stroke(); c.strokeStyle = 'rgba(0,30,20,.3)'; c.lineWidth = 12; rr(c, 0, 0, BIL_TW, BIL_TH, 4); c.stroke();
-      c.strokeStyle = 'rgba(255,255,255,.13)'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(0, BIL_TH * .74 + 0); c.lineTo(BIL_TW, BIL_TH * .74); c.stroke(); c.fillStyle = 'rgba(255,255,255,.25)'; c.beginPath(); c.arc(BIL_TW / 2, BIL_TH * .74, 2.2, 0, 7); c.arc(BIL_TW / 2, BIL_TH * .27, 2.2, 0, 7); c.fill(); c.restore();
-      c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = 5; rr(c, -2.5, -2.5, BIL_TW + 5, BIL_TH + 5, 8); c.stroke();
-      BIL_PK.forEach(p => { const x = p[3], y = p[4], q = p[5];
-        c.save(); const rg = c.createRadialGradient(x, y, q - 1, x, y, q + 2.2); rg.addColorStop(0, '#1c1008'); rg.addColorStop(.45, '#d7b27a'); rg.addColorStop(1, '#6a4422'); c.fillStyle = rg; c.beginPath(); c.arc(x, y, q + 2.2, 0, 7); c.fill();
-        const hg = c.createRadialGradient(x, y - q * .25, q * .1, x, y, q); hg.addColorStop(0, '#000'); hg.addColorStop(.75, '#05050a'); hg.addColorStop(1, '#1a1410'); c.fillStyle = hg; c.beginPath(); c.arc(x, y, q, 0, 7); c.fill();
-        c.strokeStyle = 'rgba(0,0,0,.55)'; c.lineWidth = 2; c.beginPath(); c.arc(x, y, q, 0, 7); c.stroke(); c.strokeStyle = 'rgba(255,235,200,.22)'; c.lineWidth = 1; c.beginPath(); c.arc(x, y, q + 1.6, 0, 7); c.stroke(); c.restore(); });
+      bilSoloTable(c, L.sc);
       g.B.forEach(b => { if (b && b.a) bilBall(c, b, BIL_R); });
-      g.fall.forEach(f => { const k = f.t / .5, kk = 1 - Math.pow(1 - k, 2), e = 1 - k * k; bilBall(c, {id: f.id, o: f.o, x: f.x + (f.px - f.x) * kk, y: f.y + (f.py - f.y) * kk}, BIL_R * (.25 + .75 * e), Math.min(1, e * 1.6)); });
-      (g.pf || []).forEach(f => { const k = f.t / .85, e = 1 - k, r0 = BIL_PK.find(q => q[0] === f.x && q[1] === f.y), q0 = r0 ? r0[2] : 20; c.save(); c.globalCompositeOperation = 'lighter';
+      g.fall.forEach(f => { const k = Math.min(1, f.t / .55), kk = 1 - Math.pow(1 - k, 2), x = f.x + (f.px - f.x) * kk, y = f.y + (f.py - f.y) * kk, r = BIL_R * (1 - .45 * kk); c.save(); bilPlay(c); c.clip(); bilBall(c, {id: f.id, o: f.o, x, y}, r, 1); c.fillStyle = 'rgba(0,0,0,' + (kk * .85) + ')'; c.beginPath(); c.arc(x, y, r + .5, 0, 7); c.fill(); c.restore(); });
+      bilHoleOver(c);
+      (g.pf || []).forEach(f => { const k = f.t / .85, e = 1 - k, q0 = f.r || 16; c.save(); c.globalCompositeOperation = 'lighter';
         const gl = c.createRadialGradient(f.x, f.y, 0, f.x, f.y, q0 * (1 + k * 1.2)); gl.addColorStop(0, f.col); gl.addColorStop(1, 'rgba(0,0,0,0)'); c.globalAlpha = .55 * e * e; c.fillStyle = gl; c.beginPath(); c.arc(f.x, f.y, q0 * (1 + k * 1.2), 0, 7); c.fill();
         c.globalAlpha = e; c.strokeStyle = f.col; c.lineWidth = 2.4 * e + .4; c.beginPath(); c.arc(f.x, f.y, q0 * (.6 + k * 1.5), 0, 7); c.stroke(); c.lineWidth = 1.2; c.globalAlpha = e * .6; c.beginPath(); c.arc(f.x, f.y, q0 * (.4 + k * 2.3), 0, 7); c.stroke();
         c.globalAlpha = e; c.fillStyle = '#fff'; for (let i = 0; i < 9; i++) { const an = f.a + i * .698, d = q0 * (.5 + k * 1.9) * (.7 + (i % 3) * .2); c.beginPath(); c.arc(f.x + Math.cos(an) * d, f.y + Math.sin(an) * d, 1.8 * e + .3, 0, 7); c.fill(); } c.restore(); });
