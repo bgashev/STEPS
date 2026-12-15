@@ -5234,6 +5234,12 @@ html.web .gw-soon{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}html
 .ax-bn.hx .ax-bt.bwt{background:radial-gradient(75% 75% at 82% 52%,#5ff0c088,transparent 72%),radial-gradient(120% 90% at 0 0,#ffffff2a,transparent 55%),radial-gradient(100% 80% at 0 100%,#00000050,transparent 60%),linear-gradient(160deg,#2fc4a2,#16877a 55%,#0b4850);--sh:#24a58a}
 .ax-bn.hx .ax-bt.bh{background:radial-gradient(75% 75% at 82% 40%,#9a86ff99,transparent 72%),radial-gradient(120% 90% at 0 0,#ffffff2a,transparent 55%),radial-gradient(100% 80% at 0 100%,#00000050,transparent 60%),linear-gradient(160deg,#7059f2,#4638c4 55%,#26277f);--sh:#6a55e8}
 .ax-bn.hx .ax-bt.bh.gold{background:radial-gradient(75% 75% at 82% 40%,#ffd25a88,transparent 72%),radial-gradient(120% 90% at 0 0,#ffffff2a,transparent 55%),radial-gradient(100% 80% at 0 100%,#00000050,transparent 60%),linear-gradient(160deg,#8a6df0,#6a4fc9 45%,#b97a2c);--sh:#e8a63c}
+.ax-bn.hx .ax-bt.blv{background:radial-gradient(75% 75% at 82% 45%,#ff9ae877,transparent 72%),radial-gradient(120% 90% at 0 0,#ffffff2a,transparent 55%),radial-gradient(100% 80% at 0 100%,#00000050,transparent 60%),linear-gradient(160deg,#e05bd0,#9a36b8 55%,#3a1f78);--sh:#c64fc0;border-color:rgba(255,170,240,.32);color:#fff}
+.ax-bt.blv .z{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-between;height:100%}.ax-bt.blv .big i{color:rgba(255,255,255,.82)}
+.ax-bt.blv .xp{height:6px;border-radius:9px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:9px}.ax-bt.blv .xp i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#fff,#ffd6f6);box-shadow:0 0 10px #ff9ae8;transition:width .9s cubic-bezier(.3,.9,.3,1)}
+.ax-bt.blv .big{display:flex;align-items:baseline;gap:6px;min-width:0}.ax-bt.blv .big i{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ax-bt.blv .lvs{display:block;margin-top:6px;font-size:12px;font-weight:600;color:rgba(255,255,255,.82)}
+.ax-at.a-lv{--gl:rgba(198,79,192,.7);background:linear-gradient(150deg,#ffb0f0,#b04ae0);color:#fff}.ax-at.a-lv .ic{stroke:#fff;stroke-width:2}
 .ax-bn.hx .ax-bt.bs{background:radial-gradient(75% 75% at 82% 40%,#ff8ae088,transparent 72%),radial-gradient(120% 90% at 0 0,#ffffff2a,transparent 55%),radial-gradient(100% 80% at 0 100%,#00000050,transparent 60%),linear-gradient(160deg,#e05bb0,#a03aa0 55%,#4a2a8c);--sh:#c64fa0}
 .ax-bn.hx .ax-bt.bg{background:radial-gradient(75% 75% at 82% 40%,#9a86ff99,transparent 72%),radial-gradient(120% 90% at 0 0,#ffffff2a,transparent 55%),radial-gradient(100% 80% at 0 100%,#00000050,transparent 60%),linear-gradient(160deg,#6f58ee,#4a38bc 55%,#271f7e);--sh:#5a46e0}
 .ax-bn.hx .ax-bt.lift{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.42),inset 0 1.5px 0 #ffffff66,inset 0 -1px 0 #00000040;-webkit-clip-path:inset(0 round 26px);clip-path:inset(0 round 26px)}
@@ -6222,7 +6228,7 @@ window.UNG = UNG;
 <script>
 'use strict';
 /* ============================================================ основа ==== */
-const APP = 'VOOB (by BGASHEV) Mini App v1.1285';
+const APP = 'VOOB (by BGASHEV) Mini App v1.1286';
 const API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/STEPS';
 const FEED_API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/voob-feed';   // лента друзей и лайки (v1.420)
 /* v1.694: WEB — возврат с 404.html (GitHub Pages) на нужный адрес, например /friends */
@@ -15184,6 +15190,7 @@ const AX = (function(){
         const fb = (e, c) => `<svg viewBox="0 0 100 100">${glass('M10 50a40 40 0 1080 0a40 40 0 10-80 0', c || '#9a7dff')}<text x="50" y="66" text-anchor="middle" font-size="46" opacity=".92">${e}</text>${st('M20 36a34 34 0 0122-17', .85, 3)}${sp(86, 22, 4, .2)}</svg>`;
         return (e, c) => A[e] ? A[e]() : (e === '🎮' ? `<svg viewBox="0 0 100 100">${glass('M24 34C14 34 6 60 8 76c2 11 15 11 22 2l8-10h24l8 10c7 9 20 9 22-2 2-16-6-42-16-42z', '#9a7dff')}${mark('M31 46v18M22 55h18', 5.5)}<circle cx="70" cy="48" r="4.6" fill="#fff" opacity=".95"/><circle cx="80" cy="57" r="4.6" fill="#fff" opacity=".95"/>${st('M24 38c7-4 15-4 22-3', .9, 3)}${sp(88, 26, 4, .8)}</svg>` : fb(e, c));
       })(),
+      lvl: f => { const C = 2 * Math.PI * 33, off = C * (1 - clamp(f, 0, 1)); return `<svg viewBox="0 0 100 100">${glass('M8 50a42 42 0 1 0 84 0a42 42 0 1 0-84 0', '#c77dff')}<circle cx="50" cy="50" r="33" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="5"/>${f > 0 ? `<circle cx="50" cy="50" r="33" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 5px #ff9ae8)"/>` : ''}${glass('M56 18L32 54h16l-6 28 26-38H52z', '#ffb0f0')}${st('M24 34c5-9 12-14 20-16', .85, 3.2)}${sp(90, 16, 5, .3)}${sp(10, 88, 3.4, 1.2)}</svg>`; },   // v1.1286: «Уровень» — молния и кольцо XP
       pad: () => `<svg viewBox="0 0 100 100">${glass('M24 34C14 34 6 60 8 76c2 11 15 11 22 2l8-10h24l8 10c7 9 20 9 22-2 2-16-6-42-16-42z', '#9a7dff')}${mark('M31 46v18M22 55h18', 5.5)}<circle cx="70" cy="48" r="4.6" fill="#fff" opacity=".95"/><circle cx="80" cy="57" r="4.6" fill="#fff" opacity=".95"/>${st('M24 38c7-4 15-4 22-3', .9, 3)}${sp(88, 26, 4, .8)}</svg>`
     };
   })();
@@ -15207,6 +15214,8 @@ const AX = (function(){
         <div class="ms">${mb('Б', d.t.p, g.p, '#7cc0ff')}${mb('Ж', d.t.f, g.f, '#ffd36b')}${mb('У', d.t.c, g.c, '#6fcf97')}</div></div>`,
       wt: `<div data-k="wt" class="ax-bt bwt" data-act="appweight">${GA(wspark, 'pv', GLX.chart)}<div class="h"><span class="ax-at sm a-wt">${IC('scale', 18)}</span>Вес</div><div class="big">${wlast ? f1(wlast.kg) : '—'}<i> ${wlast ? 'кг' : 'добавь первый'}</i></div><small class="wsm">${wlast ? 'последнее взвешивание' : 'следи за динамикой'}</small></div>`,
       g: `<div data-k="g" class="ax-bt bg" data-act="appopen" data-s="games">${GA(gtiles, 'pt', GLX.pad)}<div class="h"><span class="ax-at sm a-g">${AI('pad', 18)}</span><span class="n">${GL.length || 12} игр</span></div><div class="gt">Игры<small>играть →</small></div></div>`,
+      lv: (() => { let L = null; try { L = myLevel(); } catch (e) {} if (!L) L = xpLevel(0); const f = clamp(L.into / Math.max(1, L.need), 0, 1), t = tierOf(L.level);   // v1.1286: «Уровень» — тап открывает «Уровни и звания»
+        return `<div data-k="lv" class="ax-bt blv" data-act="lvinfo" data-xp="${L.xp}" data-nm="">${GA('', 'pt', () => GLX.lvl(f))}<div class="z"><div class="h"><span class="ax-at sm a-lv">${IC('bolt', 18)}</span>Уровень</div><div><div class="big">${L.level}<i> ${t.title}</i></div><div class="xp"><i style="width:${Math.max(4, Math.round(f * 100))}%"></i></div><small class="lvs">ещё ${num(L.need - L.into, 0)} XP</small></div></div></div>`; })(),
       s: `<div data-k="s" class="ax-bt bs" data-act="appopen" data-s="shop">${GA(shopArt, 'pt', GLX.bag)}<div class="h"><span class="ax-at sm a-s">${AI('shop', 18)}</span><span class="n">рамки · фоны · комплекты</span></div><div class="gt">Магазин<small>выбрать →</small></div></div>`,
       h: (() => { let nd = 0, n = 0, bs = 0, days = ''; try {
         const D = hbList().filter(x => x.k !== 'quit'); n = D.length; nd = D.filter(x => hbDone(x)).length;
@@ -16087,7 +16096,7 @@ const NETP = Array.from({length: 14}, (_, i) => `<i class="pt" style="--x:${(i *
   function hbTick(){ if (HBTM) return; HBTM = setInterval(() => { document.querySelectorAll('[data-hdc]').forEach(el => { const h = hbGet(el.dataset.hdc); if (!h) return; const ms = Math.max(0, Date.now() - (h.s || Date.now())), p2 = n => String(n).padStart(2, '0'), d1 = el.querySelector('.hd-d'), t1 = el.querySelector('.hd-tm'); if (d1) d1.textContent = Math.floor(ms / 864e5); if (t1) t1.textContent = p2(Math.floor(ms % 864e5 / 36e5)) + ':' + p2(Math.floor(ms % 36e5 / 6e4)) + ':' + p2(Math.floor(ms % 6e4 / 1e3)); }); document.querySelectorAll('[data-hclock]').forEach(el => { const h = hbGet(el.dataset.hclock); if (h) el.textContent = hbClock(h); }); document.querySelectorAll('[data-duclk]').forEach(el => { const a = el.dataset.duclk.split(','); el.textContent = duFmt((+a[1] || Date.now()) - +a[0]); }); }, 1000); }
 
   /* ---------- v1.1002: «Приложения» — 6 равных карточек, перестановка зажатием ---------- */
-  const HUBK = 'voob_hubord_' + UK, HUBD = ['w', 'k', 'wt', 'h', 'g'];   // v1.1285: без «Магазина»
+  const HUBK = 'voob_hubord_' + UK, HUBD = ['w', 'k', 'wt', 'h', 'g', 'lv'];   // v1.1285: без «Магазина»; v1.1286: + «Уровень»
   function hubOrder(){
     let o = null; try { o = JSON.parse(localStorage.getItem(HUBK) || 'null'); } catch (e) {}
     o = Array.isArray(o) ? o.filter(k => HUBD.includes(k)) : [];
@@ -18924,6 +18933,7 @@ Object.assign(I18N.kk, {"Один тап в день — остальное по
 Object.assign(I18N.en, {"Цветные карты": "Colour cards", "Цветные карты на двоих": "Colour cards for two", "В колоде: {0}": "In deck: {0}"});
 Object.assign(I18N.kk, {"Цветные карты": "Түсті карталар", "Цветные карты на двоих": "Екі кісілік түсті карталар", "В колоде: {0}": "Колодада: {0}"});
 Object.assign(I18N.kk, {"Свой срок": "Өз мерзімім", "дней": "күн", "Свой цвет": "Өз түсім", "Отмечай дела,": "Істерді белгіле,", "держи серию": "сериясын сақта", "Заводи ежедневные дела и отмечай их одним касанием — VOOB считает серии и показывает прогресс.": "Күнделікті істерді қосып, бір басумен белгіле — VOOB серияны санап, прогресті көрсетеді.", "Делай": "Істе", "вода, чтение, зарядка: раз или несколько раз в день": "су, оқу, жаттығу: күніне бір немесе бірнеше рет", "Бросай": "Тастай бер", "живой счётчик покажет, сколько ты уже держишься": "тірі санауыш қанша күн шыдағаныңды көрсетеді", "Спорь": "Таласа бер", "вызови друга: кто дольше продержится или чаще выполнит": "досыңды сынға шақыр: кім ұзағырақ шыдайды немесе жиірек орындайды", "Создать привычку": "Әдет жасау", "Удалить": "Жою", "Ещё раз — удалить": "Қайта бас — жойылады", "удалена": "жойылды", "читаем каждую идею": "әр идеяны оқимыз", "увидит только разработчик": "тек әзірлеуші көреді", "Крестики-нолики": "Крестики-нолики", "Против бота": "Ботқа қарсы", "Ты — крестики · первый ход чередуется": "Сен — крестиктерсің · бірінші жүріс кезектеседі", "Бот выиграл": "Бот жеңді", "Почти не ошибается": "Қателесе қоймайды", "Видит угрозы и сам не зевает": "Қауіпті көреді, өзі қателеспейді"});
+Object.assign(I18N.en, {"ещё {0} XP": "{0} XP to go"}); Object.assign(I18N.kk, {"ещё {0} XP": "тағы {0} XP"});   // v1.1286
 Object.assign(I18N.en, {"сегодня": "today", "завтра": "tomorrow", "Старт": "Start", "Финиш": "Finish", "Когда старт?": "When does it start?", "Когда финиш?": "When does it end?", "Готово": "Done", "старт": "starts"});
 Object.assign(I18N.kk, {"сегодня": "бүгін", "завтра": "ертең", "Старт": "Бастау", "Финиш": "Аяқтау", "Когда старт?": "Қашан басталады?", "Когда финиш?": "Қашан аяқталады?", "Готово": "Дайын", "старт": "басталады"});
 delete _lc.en; delete _lc.kk;
