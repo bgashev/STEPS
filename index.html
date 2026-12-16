@@ -812,7 +812,7 @@ html[data-mode="light"] .perst:active .perst-go{background:#fff;color:#17151d}
 #sheet{border-radius:30px 30px 0 0}
 .at{border-radius:22px}
 .chip{border-radius:999px}
-#view{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
+#view{padding-bottom:calc(156px + env(safe-area-inset-bottom))}   /* v1.1288: низ ленты выше плавающей «+ Тренировка» (84 + 56 + 16 px) — кнопка больше не закрывает последнюю карточку */
 /* плавающий док (как в iOS) */
 #tabs{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;padding:6px;border-radius:32px;border:1px solid var(--border);box-shadow:0 14px 40px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06);justify-content:space-between}
 @supports (backdrop-filter:blur(1px)){#tabs{backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6)}}
@@ -6228,7 +6228,7 @@ window.UNG = UNG;
 <script>
 'use strict';
 /* ============================================================ основа ==== */
-const APP = 'VOOB (by BGASHEV) Mini App v1.1286';
+const APP = 'VOOB (by BGASHEV) Mini App v1.1288';
 const API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/STEPS';
 const FEED_API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/voob-feed';   // лента друзей и лайки (v1.420)
 /* v1.694: WEB — возврат с 404.html (GitHub Pages) на нужный адрес, например /friends */
@@ -15215,7 +15215,7 @@ const AX = (function(){
       wt: `<div data-k="wt" class="ax-bt bwt" data-act="appweight">${GA(wspark, 'pv', GLX.chart)}<div class="h"><span class="ax-at sm a-wt">${IC('scale', 18)}</span>Вес</div><div class="big">${wlast ? f1(wlast.kg) : '—'}<i> ${wlast ? 'кг' : 'добавь первый'}</i></div><small class="wsm">${wlast ? 'последнее взвешивание' : 'следи за динамикой'}</small></div>`,
       g: `<div data-k="g" class="ax-bt bg" data-act="appopen" data-s="games">${GA(gtiles, 'pt', GLX.pad)}<div class="h"><span class="ax-at sm a-g">${AI('pad', 18)}</span><span class="n">${GL.length || 12} игр</span></div><div class="gt">Игры<small>играть →</small></div></div>`,
       lv: (() => { let L = null; try { L = myLevel(); } catch (e) {} if (!L) L = xpLevel(0); const f = clamp(L.into / Math.max(1, L.need), 0, 1), t = tierOf(L.level);   // v1.1286: «Уровень» — тап открывает «Уровни и звания»
-        return `<div data-k="lv" class="ax-bt blv" data-act="lvinfo" data-xp="${L.xp}" data-nm="">${GA('', 'pt', () => GLX.lvl(f))}<div class="z"><div class="h"><span class="ax-at sm a-lv">${IC('bolt', 18)}</span>Уровень</div><div><div class="big">${L.level}<i> ${t.title}</i></div><div class="xp"><i style="width:${Math.max(4, Math.round(f * 100))}%"></i></div><small class="lvs">ещё ${num(L.need - L.into, 0)} XP</small></div></div></div>`; })(),
+        return `<div data-k="lv" class="ax-bt blv" data-act="lvinfo" data-xp="${L.xp}" data-nm="">${GA('', 'pt', () => GLX.lvl(f))}<div class="z"><div class="h"><span class="ax-at sm a-lv">${IC('bolt', 18)}</span>Уровень</div><div><div class="big">${L.level}<i> ${t.title}</i></div><div class="xp"><i style="width:${Math.max(4, Math.round(f * 100))}%"></i></div><small class="lvs">ещё ${numSep(L.need - L.into)} XP</small></div></div></div>`; })(),
       s: `<div data-k="s" class="ax-bt bs" data-act="appopen" data-s="shop">${GA(shopArt, 'pt', GLX.bag)}<div class="h"><span class="ax-at sm a-s">${AI('shop', 18)}</span><span class="n">рамки · фоны · комплекты</span></div><div class="gt">Магазин<small>выбрать →</small></div></div>`,
       h: (() => { let nd = 0, n = 0, bs = 0, days = ''; try {
         const D = hbList().filter(x => x.k !== 'quit'); n = D.length; nd = D.filter(x => hbDone(x)).length;
