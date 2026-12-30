@@ -282,7 +282,7 @@ async function doUnfreeze(tgId: number, row: any, auto: boolean) {
   const upd = { until, frozen_at: null, frozen_until: null, frozen_left_ms: null, updated_at: new Date().toISOString() };
   await db.from("pro_subs").update(upd).eq("tg_id", tgId).not("frozen_at", "is", null);
   if (auto) tg("sendMessage", { chat_id: tgId, parse_mode: "HTML", reply_markup: openBtnMk(),
-    text: `☀️ Заморозка закончилась — VOOB PRO снова активен до <b>${fmtRu(until)}</b>. С возвращением!` }).catch(() => {});
+    text: `☀️ Пауза закончилась — всё в VOOB снова открыто. С возвращением!` }).catch(() => {});
   return { ...row, ...upd };
 }
 async function doFreeze(tgId: number, row: any) {
@@ -349,7 +349,7 @@ async function routeProStatus(body: any) {
 }
 
 async function routeProInvoice(body: any) {
-  return fail("Покупок в VOOB больше нет — PRO уже у всех бесплатно", 410);   // v1.1285
+  return fail("Покупок в VOOB больше нет — всё открыто бесплатно", 410);   // v1.1285
   const me = await sessionUser(body?.token);
   if (!me) return noSession();
   const plan = String(body?.plan ?? "");
@@ -1301,7 +1301,7 @@ async function routeSetup(req: Request) {
   });
   await tg("setMyCommands", { commands: [
     { command: "start", description: "Открыть VOOB" },
-    { command: "pro", description: "VOOB PRO: статус" },
+    { command: "pro", description: "Что открыто в VOOB" },
     { command: "paysupport", description: "Помощь с оплатой" },
   ] });
   const me = await tg("getMe", {});
@@ -1325,11 +1325,11 @@ async function routeBot(req: Request) {
   if (/^\/pro(@\w+)?$/.test(text)) {
     await upsertUser(msg.from);
     // v1.1285: PRO бесплатно у всех — без тарифов и счетов
-    await tg("sendMessage", { chat_id: msg.chat.id, text: "👑 VOOB PRO теперь бесплатный для всех — у тебя он уже включён навсегда. Ничего покупать не нужно.", reply_markup: openBtn });
+    await tg("sendMessage", { chat_id: msg.chat.id, text: "В VOOB всё открыто для всех, бесплатно и навсегда. Ничего покупать не нужно.", reply_markup: openBtn });
     return new Response("ok");
   }
   if (/^\/paysupport(@\w+)?$/.test(text)) {
-    await tg("sendMessage", { chat_id: msg.chat.id, text: "Помощь с оплатой VOOB PRO.\n\nОпиши проблему одним сообщением через «Идеи и жалобы» в программе (Профиль → Ник и профиль) или напиши разработчику. Если PRO не включился после оплаты — он включится вручную или звёзды вернутся.\n\nУсловия: PRO продлевает доступ к дополнительным функциям на оплаченный срок; автопродления нет." });
+    await tg("sendMessage", { chat_id: msg.chat.id, text: "Помощь с оплатой VOOB.\n\nОпиши проблему одним сообщением через «Идеи и жалобы» в программе (Профиль → Ник и профиль) или напиши разработчику. Если PRO не включился после оплаты — он включится вручную или звёзды вернутся.\n\nУсловия: PRO продлевает доступ к дополнительным функциям на оплаченный срок; автопродления нет." });
     return new Response("ok");
   }
   const rf = text.match(/^\/refund\s+(\S+)$/);
@@ -1719,8 +1719,8 @@ async function routeFreezeStart(body: any) {
   const text = action === "delete"
     ? `🗑 Код для удаления аккаунта VOOB: <b>${code}</b>\n\nАккаунт сразу отключится, а через ${DELETE_GRACE_DAYS} дней все тренировки, друзья, подарки и настройки будут удалены безвозвратно. До этого можно передумать и отменить удаление в приложении. Оплаченные звёзды не возвращаются автоматически.\n\nДействует ${ACT_TTL_MIN} минут. Если это не ты — не называй код никому и проигнорируй сообщение.`
     : action === "freeze"
-    ? `❄️ Код для заморозки VOOB PRO: <b>${code}</b>\n\nПодписка встанет на паузу на ${st.freeze_days} дн., оставшиеся дни сохранятся. Пока идёт заморозка, данные в приложении можно только смотреть. Заморозка доступна один раз.\n\nДействует ${ACT_TTL_MIN} минут. Если это не ты — проигнорируй сообщение.`
-    : `☀️ Код для разморозки VOOB PRO: <b>${code}</b>\n\nПодписка продолжится с того места, где остановилась.\n\nДействует ${ACT_TTL_MIN} минут. Если это не ты — проигнорируй сообщение.`;
+    ? `❄️ Код для паузы VOOB: <b>${code}</b>\n\nПодписка встанет на паузу на ${st.freeze_days} дн., оставшиеся дни сохранятся. Пока идёт заморозка, данные в приложении можно только смотреть. Заморозка доступна один раз.\n\nДействует ${ACT_TTL_MIN} минут. Если это не ты — проигнорируй сообщение.`
+    : `☀️ Код, чтобы снять паузу в VOOB: <b>${code}</b>\n\nПодписка продолжится с того места, где остановилась.\n\nДействует ${ACT_TTL_MIN} минут. Если это не ты — проигнорируй сообщение.`;
   const r = await tg("sendMessage", { chat_id: me, parse_mode: "HTML", text }).catch(() => null);
   return json({ status: r?.ok ? "sent" : "undelivered", ttl: ACT_TTL_MIN * 60 });
 }
@@ -1752,12 +1752,12 @@ async function routeFreezeVerify(body: any) {
     if (!row || !st.can_freeze) return fail("Заморозка недоступна", 409);
     const to = await doFreeze(me, row);
     tg("sendMessage", { chat_id: me, parse_mode: "HTML", reply_markup: openBtnMk(),
-      text: `❄️ VOOB PRO заморожен до <b>${fmtRu(to)}</b>. Оставшиеся дни сохранены. Разморозить раньше можно в приложении.` }).catch(() => {});
+      text: `❄️ VOOB на паузе до <b>${fmtRu(to)}</b>. Оставшиеся дни сохранены. Разморозить раньше можно в приложении.` }).catch(() => {});
   } else {
     if (!row?.frozen_at) return fail("Подписка не заморожена", 409);
     const u = await doUnfreeze(me, row, false);
     tg("sendMessage", { chat_id: me, parse_mode: "HTML", reply_markup: openBtnMk(),
-      text: `☀️ VOOB PRO снова активен до <b>${fmtRu(u.until)}</b>.` }).catch(() => {});
+      text: `☀️ Пауза снята — всё в VOOB снова открыто.` }).catch(() => {});
   }
   return json({ status: "ok", pro: await proStatus(me) });
 }
