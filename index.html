@@ -638,8 +638,17 @@ html:not(.web) #sw.open.pre #sheet:not(.top){transform:translateY(105%)}html:not
 .gen.tap{background:none;border:0;padding:6px 8px;margin:-6px -8px;border-radius:12px;cursor:pointer;font:inherit;font-size:12px;transition:background .2s,transform .2s}.gen.tap:hover{background:var(--surface2)}.gen.tap:active{transform:scale(.95)}
 .gei{padding:6px 4px 4px}.gei-h{display:flex;align-items:center;gap:14px;margin-bottom:14px}.gei-h h2{margin:0}.gei-h .cap{margin-top:2px}
 .gei-ic{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--on-accent,#fff);background:var(--accent);box-shadow:0 8px 22px -8px var(--accent)}
-.gei-r{display:flex;flex-direction:column;gap:3px;padding:11px 14px;margin-bottom:8px;border-radius:16px;background:var(--surface2);border:1px solid var(--border)}.gei-r b{font-size:13.5px}.gei-r span{font-size:13.5px;color:var(--muted);line-height:1.4}
-.gei-ok{width:100%;margin-top:6px}
+.gei-bolts{display:flex;gap:6px;margin-bottom:12px}
+.gei-bolts i{flex:1;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--surface2);color:var(--muted);opacity:.55}
+.gei-bolts i.on{opacity:1;background:color-mix(in srgb,var(--accent) 16%,var(--surface2));color:var(--accent);animation:geib .4s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:calc(var(--i)*60ms + 120ms)}
+@keyframes geib{from{opacity:0;transform:scale(.6)}}
+.gei-l{list-style:none;margin:0;padding:4px 14px;border-radius:16px;background:var(--surface2);border:1px solid var(--border)}
+.gei-l li{display:flex;gap:12px;align-items:flex-start;padding:10px 0}
+.gei-l li+li{border-top:1px solid var(--border)}
+.gei-l li>span{flex:none;color:var(--accent);margin-top:1px}
+.gei-l b{display:block;font-size:13.5px}
+.gei-l p{margin:1px 0 0;font-size:12.5px;line-height:1.35;color:var(--muted)}
+.gei-ok{display:block;width:auto;min-width:160px;margin:14px auto 0}
 .gen i{display:inline-flex;color:var(--border)}.gen i.on{color:var(--accent)}.gen b{margin-left:4px;color:var(--text)}
 .gpick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .gp{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border-radius:16px;border:1px solid var(--border);background:var(--surface2);color:var(--text);transition:transform .12s}
@@ -6300,7 +6309,7 @@ window.UNG = UNG;
 <script>
 'use strict';
 /* ============================================================ основа ==== */
-const APP = 'VOOB (by BGASHEV) Mini App v1.1304';
+const APP = 'VOOB (by BGASHEV) Mini App v1.1305';
 const API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/STEPS';
 const FEED_API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/voob-feed';   // лента друзей и лайки (v1.420)
 /* v1.694: WEB — возврат с 404.html (GitHub Pages) на нужный адрес, например /friends */
@@ -9507,6 +9516,8 @@ for (const [k, v] of Object.entries({"Изменить": "Edit", "Мой про�
 for (const [k, v] of Object.entries({"Изменить": "Өзгерту", "Мой профиль": "Менің профилім", "То, что видят друзья, и данные о тебе": "Достарың көретіні және сен туралы деректер", "Таймер отдыха": "Демалыс таймері", "Звук, вибрация, время": "Дыбыс, діріл, уақыт", "Сообщение уйдёт разработчику": "Хабарлама әзірлеушіге кетеді", "Telegram, Instagram и другие": "Telegram, Instagram және басқалары", "О VOOB": "VOOB туралы", "Кто и как его делает": "Кім және қалай жасайды", "Копия данных": "Деректер көшірмесі", "Скопировать резервную копию": "Сақтық көшірмені көшіру", "Аккаунт": "Аккаунт", "Ждёт удаления, можно отменить": "Жойылуды күтіп тұр, бас тартуға болады", "Удалить аккаунт": "Аккаунтты жою", "С отсрочкой 7 дней": "7 күндік мерзіммен", "Настройки приложения": "Қолданба баптаулары", "Твой профиль закрыт — друзья видят только основное. Открыть можно через «Изменить».": "Профилің жабық — достарың тек негізгісін көреді. «Өзгерту» арқылы ашуға болады."})) if (!I18N.kk[k]) I18N.kk[k] = v;
 for (const [k, v] of Object.entries({"Я хотел простую штуку, чтобы записать пробежку и не мучиться. Ну и меня понесло.": "I wanted a simple thing to log a run without the hassle. Then I got carried away.", "Бег, железо, турник. Нет твоей? Добавь свою.": "Running, weights, pull-up bar. Yours is missing? Add your own.", "Отдых с игрой": "Rest with a game", "Пока тикает таймер, можно порубиться в мини-игру. Да, между подходами.": "While the timer ticks you can play a mini-game. Yes, between sets.", "Вода, еда, вес, привычки": "Water, food, weight, habits", "Еду можно сканировать по штрихкоду. Пять приложений ставить не надо.": "You can scan food by its barcode. No need for five apps.", "Лента, подарки, споры по привычкам и игры по сети.": "A feed, gifts, habit duels and online games.", "Свой стиль": "Your style", "Уровни, рамки и фоны профиля. Мелочь, а приятно.": "Levels, frames and profile backgrounds. A small thing, but nice.", "Всё бесплатно, без подписок и рекламы. Сломалось что-то или есть идея? Жми «Идеи и жалобы», читаю сам.": "Everything is free, no subscriptions, no ads. Something broke or got an idea? Tap “Ideas and complaints”, I read them myself.", "Версия": "Version"})) if (!I18N.en[k]) I18N.en[k] = v;
 for (const [k, v] of Object.entries({"Я хотел простую штуку, чтобы записать пробежку и не мучиться. Ну и меня понесло.": "Жүгірісті қиналмай жазып қоятын қарапайым бірдеңе керек еді. Сосын қызып кеттім.", "Бег, железо, турник. Нет твоей? Добавь свою.": "Жүгіру, темір, турник. Сенікі жоқ па? Өзіңдікін қос.", "Отдых с игрой": "Ойынмен демалыс", "Пока тикает таймер, можно порубиться в мини-игру. Да, между подходами.": "Таймер санап тұрғанда мини-ойын ойнауға болады. Иә, жаттығу арасында.", "Вода, еда, вес, привычки": "Су, тамақ, салмақ, әдеттер", "Еду можно сканировать по штрихкоду. Пять приложений ставить не надо.": "Тамақты штрихкод арқылы сканерлеуге болады. Бес қолданба орнатудың қажеті жоқ.", "Лента, подарки, споры по привычкам и игры по сети.": "Лента, сыйлықтар, әдет бойынша бәстер және желідегі ойындар.", "Свой стиль": "Өз стилің", "Уровни, рамки и фоны профиля. Мелочь, а приятно.": "Деңгейлер, профиль жиектері мен фондары. Ұсақ-түйек, бірақ жағымды.", "Всё бесплатно, без подписок и рекламы. Сломалось что-то или есть идея? Жми «Идеи и жалобы», читаю сам.": "Бәрі тегін, жазылымсыз және жарнамасыз. Бірдеңе бұзылды ма, әлде идея бар ма? «Идеялар мен шағымдар» батырмасын бас, өзім оқимын.", "Версия": "Нұсқа"})) if (!I18N.kk[k]) I18N.kk[k] = v;
+for (const [k, v] of Object.entries({"1 молния = 1 подарок": "1 bolt = 1 gift", "Премиум-подарки молнии не тратят.": "Premium gifts don't use bolts.", "5 в месяц": "5 a month", "Запас полный снова 1-го числа.": "Full again on the 1st.", "Другу +100 очков": "+100 points for your friend", "За премиум +200. Если такого подарка у него ещё не было.": "Premium: +200. If they didn't have that gift yet."})) if (!I18N.en[k]) I18N.en[k] = v;
+for (const [k, v] of Object.entries({"1 молния = 1 подарок": "1 найзағай = 1 сыйлық", "Премиум-подарки молнии не тратят.": "Премиум сыйлықтар найзағай жұмсамайды.", "5 в месяц": "Айына 5", "Запас полный снова 1-го числа.": "Қор айдың 1-інде қайта толады.", "Другу +100 очков": "Досыңа +100 ұпай", "За премиум +200. Если такого подарка у него ещё не было.": "Премиум үшін +200. Егер ондай сыйлық оған бұрын берілмесе."})) if (!I18N.kk[k]) I18N.kk[k] = v;
 const tgLang = () => { const c = String((tgUser && tgUser.language_code) || (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code) || 'ru').slice(0, 2).toLowerCase(); return c === 'kk' || c === 'en' ? c : 'ru'; };
 const langSync = () => { try { return localStorage.getItem(LTK) === '1'; } catch (e) { return false; } };
 const curLang = () => { if (langSync()) return tgLang(); try { const v = localStorage.getItem(LK); return LANGS.some(l => l[0] === v) ? v : 'ru'; } catch (e) { return 'ru'; } };
@@ -14836,12 +14847,10 @@ const ACT = {
   persopen: () => { hap.tap(); S.pers = true; S.pzp = null; S.pzH = null; meNav('nav-in'); },
   persback: () => { hap.tap(); S.pers = false; S.pzp = null; S.pzH = null; meNav('nav-out'); },
   geninfo: () => { hap.tap(); const en = (FR.data && FR.data.gift_energy) || {left: 0, total: isPro() ? 5 : 3}, pro = isPro();
-    openSheet(`<div class="gei"><div class="gei-h"><span class="gei-ic">${IC('bolt', 22)}</span><div><h2>Энергия подарков</h2><div class="cap">Сейчас: ${en.left} из ${en.total}</div></div></div>
-      <div class="gei-r"><b>Что это</b><span>Твой запас подарков на месяц. Каждая молния — один подарок другу.</span></div>
-      <div class="gei-r"><b>Сколько</b><span>5 в месяц.</span></div>
-      <div class="gei-r"><b>Откуда берётся</b><span>Возвращается сама: все молнии наполняются заново 1-го числа каждого месяца.</span></div>
-      <div class="gei-r"><b>На что тратится</b><span>Один обычный подарок — минус одна молния. Премиум-подарки энергию не тратят.</span></div>
-      <div class="gei-r"><b>Что получает друг</b><span>Если такого подарка у него ещё не было — +100 очков (за премиум +200).</span></div>
+    const row = (ic, t, d) => `<li><span>${IC(ic, 16)}</span><div><b>${t}</b><p>${d}</p></div></li>`;
+    openSheet(`<div class="gei"><div class="gei-h"><span class="gei-ic">${IC('bolt', 20)}</span><div><h2>Энергия подарков</h2><div class="cap">Сейчас: ${en.left} из ${en.total}</div></div></div>
+      <div class="gei-bolts" aria-hidden="true">${Array.from({length: en.total}, (_, i) => `<i class="${i < en.left ? 'on' : ''}" style="--i:${i}">${IC('bolt', 16)}</i>`).join('')}</div>
+      <ul class="gei-l">${row('gift', '1 молния = 1 подарок', 'Премиум-подарки молнии не тратят.')}${row('clock', '5 в месяц', 'Запас полный снова 1-го числа.')}${row('sparkle', 'Другу +100 очков', 'За премиум +200. Если такого подарка у него ещё не было.')}</ul>
       <button type="button" class="btn primary gei-ok" data-act="close">Понятно</button></div>`); },
   gexp: el => { const w = el.closest('.gwrap'); if (!w) return; hap.tap(); w.classList.toggle('open');
     el.setAttribute('aria-label', w.classList.contains('open') ? 'Свернуть' : 'Показать все подарки'); },
