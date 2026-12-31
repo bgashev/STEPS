@@ -2940,10 +2940,12 @@ body.frozen .stp .sb{opacity:.45}
 /* v1.1293: фон профиля раскрывается кругом от аватара — сразу во весь экран, без сдвига и полупрозрачной мути.
    Прежде вся шапка въезжала сбоку: её кадры «hbin» совпали по имени с кадрами «Привычек». */
 #view .hero.hbg:not(.bgpv){--iris:calc(116px + var(--tg-content-safe-area-inset-top,0px) + var(--tg-safe-area-inset-top,0px))}
-#view .hero.hbg:not(.bgpv)>.hbgfx,#view .hero.hbg:not(.bgpv)::before{animation:heroIris .95s cubic-bezier(.62,.02,.2,1) backwards}
-#view .hero.hbg:not(.bgpv)::after{-webkit-backdrop-filter:none;backdrop-filter:none;animation:hbfade .95s cubic-bezier(.4,0,.2,1) backwards}   /* v1.1294: без размытия — iOS включал его рывком в конце */
+/* v1.1295: один круг на всё — фон, подложка под карточками и сама шапка открываются разом; отдельных проявлений нет, поэтому нечему выскакивать следом */
+#view .hero.hbg:not(.bgpv){animation:heroIris .95s cubic-bezier(.62,.02,.2,1) backwards}
+#view .hero.hbg:not(.bgpv)>.hbgfx,#view .hero.hbg:not(.bgpv)::before{animation:none}
+#view .hero.hbg:not(.bgpv)::after{-webkit-backdrop-filter:none;backdrop-filter:none;animation:none}
 #view .hero.hbg:not(.bgpv)>.hero-av{animation:heroAv .9s cubic-bezier(.2,.9,.25,1.25) backwards!important}
-@keyframes heroIris{from{clip-path:circle(0% at 50% var(--iris))}to{clip-path:circle(125% at 50% var(--iris))}}
+@keyframes heroIris{from{clip-path:circle(0px at 50% var(--iris))}to{clip-path:circle(125vmax at 50% var(--iris))}}
 @keyframes heroAv{from{transform:scale(.62)}}
 /* переходы страницы не трогают шапку с фоном: иначе она сжимается, мутнеет и открывает края */
 #view:is(.nav-in,.nav-out)>.me-prof,#view:is(.nav-in,.nav-out)>.hero.hbg{animation:none!important;will-change:auto}
@@ -2960,7 +2962,7 @@ html:not(.web) .mset-top::before,html:not(.web) .mset-top>b,html:not(.web) .mset
 html.hbg-top:not(.web) #view>.mset-top::before{opacity:0}
 html.hbg-top:not(.web) #view>.mset-top>b{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.45)}
 html.hbg-top:not(.web) #view>.mset-top .ib.round{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.2)!important;box-shadow:none!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-@media (prefers-reduced-motion:reduce){#view .hero.hbg:not(.bgpv)>.hbgfx,#view .hero.hbg:not(.bgpv)::before,#view .hero.hbg:not(.bgpv)::after,#view .hero.hbg:not(.bgpv)>.hero-av,#view:is(.nav-in,.nav-out)>.me-prof>.card{animation:none!important}}
+@media (prefers-reduced-motion:reduce){#view .hero.hbg:not(.bgpv),#view .hero.hbg:not(.bgpv)>.hero-av,#view:is(.nav-in,.nav-out)>.me-prof>.card{animation:none!important}}
 #lgo{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;opacity:0;pointer-events:all;background:color-mix(in srgb,var(--bg) 95%,transparent);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px)}
 .lgo-cols{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent)}
 .lgo-col{height:100%;overflow:visible;flex:0 0 20%;min-width:0}   /* v1.622: пять равных столбцов — центральный всегда ровно по центру экрана, на любой ширине */
@@ -6324,7 +6326,7 @@ window.UNG = UNG;
 <script>
 'use strict';
 /* ============================================================ основа ==== */
-const APP = 'VOOB (by BGASHEV) Mini App v1.1294';
+const APP = 'VOOB (by BGASHEV) Mini App v1.1295';
 const API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/STEPS';
 const FEED_API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/voob-feed';   // лента друзей и лайки (v1.420)
 /* v1.694: WEB — возврат с 404.html (GitHub Pages) на нужный адрес, например /friends */
