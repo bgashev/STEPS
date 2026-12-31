@@ -26,10 +26,11 @@ const POKE_HOURS = 12;
 const GIFT_ENERGY = 3;        // подарков в месяц на одного отправителя (без PRO)
 const GIFT_ENERGY_PRO = 5;    // М1: с PRO — 5 в месяц, не безлимит
 const GIFT_XP = 100;          // за первый подарок каждого вида
-// v1.462: премиум-подарки — дарить может только PRO, получатель берёт +200 вместо +100
+// v1.1309: премиум-подарки доступны всем и стоят 2 энергии; получатель берёт +200 вместо +100
 const GIFT_XP_PRO = 200;
 const PRO_GIFTS = new Set(["pr_diamond", "pr_goldbar", "pr_champagne", "pr_watch", "pr_perfume", "pr_orb", "pr_ring", "pr_plasma", "pr_hourglass", "pr_belt"]);
 const giftXp = (kind: string) => (PRO_GIFTS.has(kind) ? GIFT_XP_PRO : GIFT_XP);
+const giftCost = (kind: string) => (PRO_GIFTS.has(kind) ? 2 : 1);
 const FEEDBACK_PER_DAY = 5;
 // Виды подарков лежат в таблице gift_types (kind → эмодзи, название): новые добавляются без передеплоя
 let _gt: Record<string, [string, string]> = {};
@@ -924,11 +925,12 @@ async function giftStats(ids: number[]) {
 const giftBonus = (s?: { kinds: string[] }) => (s?.kinds ?? []).reduce((a, k) => a + giftXp(k), 0);
 const monthStartIso = () => { const t = new Date(); return new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), 1)).toISOString(); };
 async function giftEnergy(me: number) {
-  const { count } = await db.from("gifts").select("id", { count: "exact", head: true }).eq("from_id", me).neq("kind", "pro").not("kind", "in", `(${[...PRO_GIFTS].join(",")})`).gte("created_at", monthStartIso());   // v1.483: премиум-подарки энергию не тратят
+  const { data: sent } = await db.from("gifts").select("kind").eq("from_id", me).neq("kind", "pro").gte("created_at", monthStartIso());
+  const spent = (sent ?? []).reduce((a: number, g: any) => a + giftCost(g.kind), 0);
   const t = new Date();
   const reset = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 1)).toISOString().slice(0, 10);
   const total = (me === ADMIN_TG_ID || (await proStatus(me)).active) ? GIFT_ENERGY_PRO : GIFT_ENERGY;
-  return { left: Math.max(0, total - (count ?? 0)), total, reset };
+  return { left: Math.max(0, total - spent), total, reset };
 }
 async function myGifts(me: number) {
   const GIFTS = await giftTypes();
@@ -1170,9 +1172,8 @@ async function routeGiftSend(body: any) {
   if (kind === "pro") return fail("PRO дарится через оплату звёздами", 400);
   if (!other || other === me || !(await areFriends(me, other))) return fail("Дарить можно только друзьям", 403);
   if ((await deactivatedSet([other])).size) return fail("Пользователь недоступен", 404);
-  if (PRO_GIFTS.has(kind) && me !== ADMIN_TG_ID && !(await proStatus(me)).active) return json({ status: "pro" });
   const en = await giftEnergy(me);
-  if (en.left <= 0 && !PRO_GIFTS.has(kind)) return json({ status: "energy", energy: en });
+  if (en.left < giftCost(kind)) return json({ status: "energy", energy: en });
   const { error } = await db.from("gifts").insert({ from_id: me, to_id: other, kind });
   if (error) return fail("Ошибка записи: " + error.message, 500);
   const { data: had } = await db.from("gifts").select("id").eq("to_id", other).eq("kind", kind).not("claimed_at", "is", null).limit(1);
