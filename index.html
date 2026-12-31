@@ -493,6 +493,19 @@ html:not(.web) #sw.open.pre #sheet:not(.top){transform:translateY(105%)}html:not
 .mss>h2{margin-bottom:12px}
 .mss .ms-s>.card{margin-bottom:0}
 .mss .ms-s>.card>h3{display:none}
+.mss .ms-s>.card+.card{margin-top:10px}
+.mss .abt .abe{display:none}
+.mss .abt .abx p{line-height:1.38}
+.story p{margin:0}
+.story-in{font-size:16px;font-weight:700;line-height:1.45}
+.story ul{list-style:none;margin:16px 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.story li{display:flex;gap:12px;align-items:flex-start;animation:meUp .4s cubic-bezier(.2,.9,.25,1) backwards;animation-delay:calc(var(--i)*50ms + 120ms)}
+.story li>span{flex:none;width:36px;height:36px;border-radius:12px;background:var(--surface2);color:var(--accent);display:grid;place-items:center}
+.story li b{display:block;font-size:14px}
+.story li p{font-size:13px;line-height:1.45;color:var(--muted)}
+.story-out{font-size:13px;line-height:1.5;color:var(--muted)}
+.story-v{display:table;margin:14px auto 0;padding:6px 14px;border-radius:999px;border:1px solid var(--border);background:none;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}
+.story-v b{color:var(--text)}
 #view.me-up>*{animation:meUp .4s cubic-bezier(.2,.9,.25,1) backwards}
 #view.me-up>*:nth-child(3){animation-delay:40ms}#view.me-up>*:nth-child(4){animation-delay:80ms}#view.me-up>*:nth-child(n+5){animation-delay:120ms}
 @keyframes meUp{from{opacity:0;transform:translateY(26px) scale(.98)}}
@@ -6286,7 +6299,7 @@ window.UNG = UNG;
 <script>
 'use strict';
 /* ============================================================ основа ==== */
-const APP = 'VOOB (by BGASHEV) Mini App v1.1302';
+const APP = 'VOOB (by BGASHEV) Mini App v1.1303';
 const API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/STEPS';
 const FEED_API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/voob-feed';   // лента друзей и лайки (v1.420)
 /* v1.694: WEB — возврат с 404.html (GitHub Pages) на нужный адрес, например /friends */
@@ -8519,12 +8532,13 @@ function friendSheetHTML(f, j, loading, self){
   const nfr = loading ? 0 : (j.friends || []).length;
   const frBtn = loading ? `<button type="button" class="fpb frb" disabled><em class="stk3"><span class="fav skl"></span><span class="fav skl"></span></em><b>Друзья</b></button>`
     : `<button type="button" class="fpb frb" ${nfr ? `data-act="frall" data-id="${f.tg_id}"` : 'disabled'}><em class="stk3">${nfr ? j.friends.slice(0, 3).map(x => favHTML(x, false, true)).join('') : `<span class="fe">${IC('friends', 18)}</span>`}</em><b>Друзья · ${j.friends_count}</b></button>`;
-  const acts = self ? '' : `<div class="fp-bar fp3">`
+  const acts = self || !inWeb ? '' : `<div class="fp-bar fp3">`
     + frBtn
     + `<button class="fpb gift" data-act="gift" data-id="${f.tg_id}"><span>${IC('gift', 20)}</span><b>Подарок</b></button></div>`;
-  if (self) h += `<div class="hero-row">` + (loading ? `<button type="button" class="fchipb" disabled><span class="stk"><span class="fav skl"></span><span class="fav skl"></span></span>Друзья · <span class="fcn skl"></span></button>`
+  if (self || !inWeb) h += `<div class="hero-row">` + (loading ? `<button type="button" class="fchipb" disabled><span class="stk"><span class="fav skl"></span><span class="fav skl"></span></span>Друзья · <span class="fcn skl"></span></button>`
     : `<button type="button" class="fchipb ld" ${(j.friends || []).length ? `data-act="frall" data-id="${f.tg_id}"` : 'disabled'}>${(j.friends || []).length ? `<span class="stk">${j.friends.slice(0, 3).map(x => favHTML(x, false)).join('')}</span>` : IC('friends', 16)}Друзья · <span class="fcn">${j.friends_count}</span>${(j.friends || []).length ? IC('chev', 14) : ''}</button>`)
-    + (inWeb ? `<button type="button" class="fchipb hset" data-act="meset" aria-label="Настройки профиля и приложения">${IC('gear', 16)}Настройки</button>`
+    + (!self ? `<button type="button" class="fchipb hset" data-act="gift" data-id="${f.tg_id}">${IC('gift', 16)}Подарок</button>`   // v1.1303
+      : inWeb ? `<button type="button" class="fchipb hset" data-act="meset" aria-label="Настройки профиля и приложения">${IC('gear', 16)}Настройки</button>`
       : `<button type="button" class="fchipb hset" data-act="meedit">${IC('edit', 16)}Изменить</button>`)
     + `</div>`;
   if (self && !inWeb) h += `<button type="button" class="hgear" data-act="meset" aria-label="Настройки приложения">${IC('gear', 18)}</button>`;   // v1.1301: настройки приложения — отдельно, в углу
@@ -9490,6 +9504,8 @@ Object.assign(I18N.en, {"Сезонное оформление": "Seasonal look"
 Object.assign(I18N.kk, {"Сезонное оформление": "Маусымдық безендіру", "Зима": "Қыс", "Идёт снег, сугробы набираются": "Қар жауып, күртік жиналып жатыр", "Вместе тренироваться веселее": "Бірге жаттығу көңілдірек", "У друзей за последние две недели тихо.": "Достарда соңғы екі аптада тыныш."});
 for (const [k, v] of Object.entries({"Изменить": "Edit", "Мой профиль": "My profile", "То, что видят друзья, и данные о тебе": "What friends see, and your details", "Таймер отдыха": "Rest timer", "Звук, вибрация, время": "Sound, vibration, time", "Сообщение уйдёт разработчику": "The message goes to the developer", "Telegram, Instagram и другие": "Telegram, Instagram and more", "О VOOB": "About VOOB", "Кто и как его делает": "Who makes it and how", "Копия данных": "Data backup", "Скопировать резервную копию": "Copy a backup", "Аккаунт": "Account", "Ждёт удаления, можно отменить": "Scheduled for deletion, can be cancelled", "Удалить аккаунт": "Delete account", "С отсрочкой 7 дней": "With a 7-day grace period", "Настройки приложения": "App settings", "Твой профиль закрыт — друзья видят только основное. Открыть можно через «Изменить».": "Your profile is private: friends see only the basics. Open it via “Edit”."})) if (!I18N.en[k]) I18N.en[k] = v;
 for (const [k, v] of Object.entries({"Изменить": "Өзгерту", "Мой профиль": "Менің профилім", "То, что видят друзья, и данные о тебе": "Достарың көретіні және сен туралы деректер", "Таймер отдыха": "Демалыс таймері", "Звук, вибрация, время": "Дыбыс, діріл, уақыт", "Сообщение уйдёт разработчику": "Хабарлама әзірлеушіге кетеді", "Telegram, Instagram и другие": "Telegram, Instagram және басқалары", "О VOOB": "VOOB туралы", "Кто и как его делает": "Кім және қалай жасайды", "Копия данных": "Деректер көшірмесі", "Скопировать резервную копию": "Сақтық көшірмені көшіру", "Аккаунт": "Аккаунт", "Ждёт удаления, можно отменить": "Жойылуды күтіп тұр, бас тартуға болады", "Удалить аккаунт": "Аккаунтты жою", "С отсрочкой 7 дней": "7 күндік мерзіммен", "Настройки приложения": "Қолданба баптаулары", "Твой профиль закрыт — друзья видят только основное. Открыть можно через «Изменить».": "Профилің жабық — достарың тек негізгісін көреді. «Өзгерту» арқылы ашуға болады."})) if (!I18N.kk[k]) I18N.kk[k] = v;
+for (const [k, v] of Object.entries({"Я хотел простую штуку, чтобы записать пробежку и не мучиться. Ну и меня понесло.": "I wanted a simple thing to log a run without the hassle. Then I got carried away.", "Бег, железо, турник. Нет твоей? Добавь свою.": "Running, weights, pull-up bar. Yours is missing? Add your own.", "Отдых с игрой": "Rest with a game", "Пока тикает таймер, можно порубиться в мини-игру. Да, между подходами.": "While the timer ticks you can play a mini-game. Yes, between sets.", "Вода, еда, вес, привычки": "Water, food, weight, habits", "Еду можно сканировать по штрихкоду. Пять приложений ставить не надо.": "You can scan food by its barcode. No need for five apps.", "Лента, подарки, споры по привычкам и игры по сети.": "A feed, gifts, habit duels and online games.", "Свой стиль": "Your style", "Уровни, рамки и фоны профиля. Мелочь, а приятно.": "Levels, frames and profile backgrounds. A small thing, but nice.", "Всё бесплатно, без подписок и рекламы. Сломалось что-то или есть идея? Жми «Идеи и жалобы», читаю сам.": "Everything is free, no subscriptions, no ads. Something broke or got an idea? Tap “Ideas and complaints”, I read them myself.", "Версия": "Version"})) if (!I18N.en[k]) I18N.en[k] = v;
+for (const [k, v] of Object.entries({"Я хотел простую штуку, чтобы записать пробежку и не мучиться. Ну и меня понесло.": "Жүгірісті қиналмай жазып қоятын қарапайым бірдеңе керек еді. Сосын қызып кеттім.", "Бег, железо, турник. Нет твоей? Добавь свою.": "Жүгіру, темір, турник. Сенікі жоқ па? Өзіңдікін қос.", "Отдых с игрой": "Ойынмен демалыс", "Пока тикает таймер, можно порубиться в мини-игру. Да, между подходами.": "Таймер санап тұрғанда мини-ойын ойнауға болады. Иә, жаттығу арасында.", "Вода, еда, вес, привычки": "Су, тамақ, салмақ, әдеттер", "Еду можно сканировать по штрихкоду. Пять приложений ставить не надо.": "Тамақты штрихкод арқылы сканерлеуге болады. Бес қолданба орнатудың қажеті жоқ.", "Лента, подарки, споры по привычкам и игры по сети.": "Лента, сыйлықтар, әдет бойынша бәстер және желідегі ойындар.", "Свой стиль": "Өз стилің", "Уровни, рамки и фоны профиля. Мелочь, а приятно.": "Деңгейлер, профиль жиектері мен фондары. Ұсақ-түйек, бірақ жағымды.", "Всё бесплатно, без подписок и рекламы. Сломалось что-то или есть идея? Жми «Идеи и жалобы», читаю сам.": "Бәрі тегін, жазылымсыз және жарнамасыз. Бірдеңе бұзылды ма, әлде идея бар ма? «Идеялар мен шағымдар» батырмасын бас, өзім оқимын.", "Версия": "Нұсқа"})) if (!I18N.kk[k]) I18N.kk[k] = v;
 const tgLang = () => { const c = String((tgUser && tgUser.language_code) || (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code) || 'ru').slice(0, 2).toLowerCase(); return c === 'kk' || c === 'en' ? c : 'ru'; };
 const langSync = () => { try { return localStorage.getItem(LTK) === '1'; } catch (e) { return false; } };
 const curLang = () => { if (langSync()) return tgLang(); try { const v = localStorage.getItem(LK); return LANGS.some(l => l[0] === v) ? v : 'ru'; } catch (e) { return 'ru'; } };
@@ -9870,7 +9886,19 @@ function viewMeEdit(){
     + msPerstHTML(lv, name, photo) + handleCard() + msAboutMeHTML() + socEditHTML() + msPrivHTML();
 }
 const MS_T = {look:'Оформление', lang:'Язык', rest:'Таймер отдыха', contacts:'Контакты', about:'О VOOB', del:'Аккаунт'};
-const msBody = k => k === 'look' ? msLookHTML() : k === 'lang' ? langCardHTML() : k === 'rest' ? REST.card() : k === 'contacts' ? msContactsHTML() : k === 'about' ? msAbtHTML() : msDelHTML();
+const msBody = k => k === 'look' ? msLookHTML() : k === 'lang' ? langCardHTML() : k === 'rest' ? REST.card() : k === 'contacts' ? msContactsHTML() : k === 'about' ? msAbtHTML() + msStoryHTML() : msDelHTML();
+/* v1.1303: «О VOOB» — своими словами и с версией */
+function msStoryHTML(){
+  const it = (ic, t, d, i) => `<li style="--i:${i}"><span>${IC(ic, 18)}</span><div><b>${t}</b><p>${d}</p></div></li>`;
+  return `<div class="card story"><p class="story-in">Я хотел простую штуку, чтобы записать пробежку и не мучиться. Ну и меня понесло.</p><ul>`
+    + it('dumbbell', 'Тренировки', 'Бег, железо, турник. Нет твоей? Добавь свою.', 0)
+    + it('clock', 'Отдых с игрой', 'Пока тикает таймер, можно порубиться в мини-игру. Да, между подходами.', 1)
+    + it('drop', 'Вода, еда, вес, привычки', 'Еду можно сканировать по штрихкоду. Пять приложений ставить не надо.', 2)
+    + it('friends', 'Друзья', 'Лента, подарки, споры по привычкам и игры по сети.', 3)
+    + it('sparkle', 'Свой стиль', 'Уровни, рамки и фоны профиля. Мелочь, а приятно.', 4)
+    + `</ul><p class="story-out">Всё бесплатно, без подписок и рекламы. Сломалось что-то или есть идея? Жми «Идеи и жалобы», читаю сам.</p>
+    <button type="button" class="story-v" data-act="copyver"><span>Версия</span> <b>${APP.split(' ').pop()}</b></button></div>`;
+}
 function viewMeApp(){
   const th = {auto:'Как Telegram', light:'Светлая', dark:'Тёмная'}[db.settings.theme] || 'Как Telegram';
   const ac = (ACCENTS.find(a => a[0] === db.settings.accent) || ACCENTS[5])[1];
@@ -15022,7 +15050,7 @@ const ACT = {
   frshare: () => { if (!FR.data) return; hap.imp();
     const url = 'https://t.me/share/url?url=' + encodeURIComponent(FR.data.link) + '&text=' + encodeURIComponent('Давай вместе тренироваться в VOOB 👟 Добавь меня в друзья:');
     try { tg.openTelegramLink(url); } catch (e) { copyStr(FR.data.link).then(ok => toast(ok ? 'Ссылка скопирована' : 'Не получилось')); } },
-  copyver: async el => { const t = (el.textContent || '').trim(); if (t && await copyStr(t)) { hap.ok(); toast('Версия скопирована: ' + t); } },
+  copyver: async el => { const t = (el.textContent || '').replace(/\s+/g, ' ').trim(); if (t && await copyStr(t)) { hap.ok(); toast('Версия скопирована: ' + t); } },
   frcode: async () => { if (FR.data && await copyStr(FR.data.code)) { hap.ok(); toast('Код скопирован — продиктуй его другу'); } },
   fradd: async () => {
     const code = ($('#fr-code').value || '').trim(); if (!code) return;
