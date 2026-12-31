@@ -2981,6 +2981,7 @@ html.hbg-top:not(.web) #view>.mset-top .ib.round{background:rgba(255,255,255,.14
 html.web:root.thz-fin .mset-top::before{animation:msgIn 1.1s cubic-bezier(.22,.7,.2,1) both}
 @keyframes thzBlurT{from{-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}to{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}}
 /* v1.493: статус синхронизации — справа в шапке настроек, напротив «Назад»; «VOOB» в плашке PRO читается на светлой теме */
+.mset-top .ib.round.mset-del{margin-left:auto}
 .mset-top .sync2{margin-left:auto;height:36px;padding:0 10px;border-radius:18px;flex:none}
 .mset-top .sync2.open{padding:0 13px 0 10px}
 /* v1.757: раскрытая плашка синхронизации не выталкивается за экран: заголовок плавно уступает ей место */
@@ -6299,7 +6300,7 @@ window.UNG = UNG;
 <script>
 'use strict';
 /* ============================================================ основа ==== */
-const APP = 'VOOB (by BGASHEV) Mini App v1.1303';
+const APP = 'VOOB (by BGASHEV) Mini App v1.1304';
 const API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/STEPS';
 const FEED_API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/voob-feed';   // лента друзей и лайки (v1.420)
 /* v1.694: WEB — возврат с 404.html (GitHub Pages) на нужный адрес, например /friends */
@@ -8472,7 +8473,7 @@ function viewFProf(){
   if (!f && PUBP.has(S.fprof)) return `<div class="mset-top"><button class="ib round" data-act="fpback" aria-label="Назад">${IC('back', 20)}</button><b>Профиль</b></div><div class="me-prof${inWeb ? ' pubpg' : ''}">${pubHTML(PUBP.get(S.fprof))}</div>`;
   if (!f) { S.fprof = null; return VIEWS[S.tab](); }
   const c = FPC.get(S.fprof), j = c && c.j;
-  const body = friendSheetHTML(f, j || null, !j), top = `<div class="mset-top"><button class="ib round" data-act="fpback" aria-label="Назад">${IC('back', 20)}</button><b>Профиль</b></div>`;
+  const body = friendSheetHTML(f, j || null, !j), top = `<div class="mset-top"><button class="ib round" data-act="fpback" aria-label="Назад">${IC('back', 20)}</button><b>Профиль</b>${inWeb ? '' : `<button type="button" class="ib round mset-del" data-act="frdel" data-id="${f.tg_id}" aria-label="Убрать из друзей">${IC('trash', 20)}</button>`}</div>`;   // v1.1304: удаление — напротив «назад»
   if (inWeb) {   // v1.688 WEB: чужой профиль — как «Главная»: слева шапка, подарки и достижения, справа статистика
     const cut = body.indexOf('<!--hs-->'); let left = body.slice(0, cut > 0 ? cut : 0);
     const right = body.slice(cut + 9).replace(/<!--L-->([\s\S]*?)<!--\/L-->/g, (m, x) => { left += x; return ''; });
@@ -8522,7 +8523,7 @@ function friendSheetHTML(f, j, loading, self){
   const hb = self ? myBg() : (BGS.get(+f.tg_id) || '');
   if (!self) { loadBgs.asked = loadBgs.asked || new Map(); const t = loadBgs.asked.get(+f.tg_id) || 0;
     if (Date.now() - t > 300000) { loadBgs.asked.set(+f.tg_id, Date.now()); loadBgs([+f.tg_id]); } }
-  let h = `<div class="hero${self ? ' me' : ''}${hb ? ' hbg' : ''}" data-hid="${+f.tg_id || 0}" style="--tc:${tc}${hb && bgTint(hb) ? ';--bgt:' + bgTint(hb) : ''}">${bgFx(hb)}${self ? '' : `<button class="fp-del" data-act="frdel" data-id="${f.tg_id}" aria-label="Убрать из друзей">${IC('trash', 18)}</button>`}
+  let h = `<div class="hero${self ? ' me' : ''}${hb ? ' hbg' : ''}" data-hid="${+f.tg_id || 0}" style="--tc:${tc}${hb && bgTint(hb) ? ';--bgt:' + bgTint(hb) : ''}">${bgFx(hb)}${self || !inWeb ? '' : `<button class="fp-del" data-act="frdel" data-id="${f.tg_id}" aria-label="Убрать из друзей">${IC('trash', 18)}</button>`}
     <span class="hero-av" data-act="frzoom" data-id="${f.tg_id}">${favHTML(f)}</span>
     <h2 class="nmrow hero-nm"><span class="nm">${esc(f.name)}</span>${bdgHTML(f.tg_id, 20)}</h2>
     ${f.handle || f.username ? `<div class="hero-at">@${esc(f.handle || f.username)}</div>` : ''}${creatorHTML(f.tg_id)}
