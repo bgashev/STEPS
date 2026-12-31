@@ -305,6 +305,16 @@ html[data-mode=light] .fpk .fpw b{color:color-mix(in srgb,var(--c) 58%,#000)}
 .fbd .go{position:absolute;right:10px;bottom:10px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);transition:.2s;padding:0}.fbd .go.dis{background:var(--off);color:var(--muted);pointer-events:none}.fbd .go svg{transition:transform .25s}.fbd .go:active svg{transform:translate(3px,-3px)}
 .fbd .ring{position:absolute;right:6px;bottom:6px;width:50px;height:50px;transform:rotate(-90deg);pointer-events:none}.fbd .ring circle{fill:none;stroke-width:2.5}
 .fbd .meta{display:flex;justify-content:flex-end;margin-top:7px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+/* v1.1307: «Идеи и жалобы» на телефоне — «Переписка» */
+.fbx .who{display:flex;align-items:center;gap:11px;margin:2px 0 14px}.fbx .av{width:44px;height:44px;border-radius:50%;background:var(--surface2);border:1px solid var(--border);display:grid;place-items:center;flex:none}.fbx .av i{font-style:normal;display:grid}
+.fbx .who b{display:block;font-size:15px}.fbx .who small{color:var(--green);font-size:12px}
+.fbx .msg{max-width:84%;width:fit-content;background:var(--surface2);border-radius:18px 18px 18px 6px;padding:10px 14px;margin-bottom:6px;font-size:14.5px;animation:fbdIn .35s backwards}.fbx .msg+.msg{animation-delay:.15s;border-radius:6px 18px 18px 6px}
+.fbx .chips{display:flex;justify-content:flex-end;gap:6px;margin:14px 0 0}.fbx .chips button{display:flex;align-items:center;gap:6px;padding:8px 13px;border-radius:18px 18px 6px 18px;border:1px solid var(--border);background:none;color:var(--muted);font-weight:700;font-size:13px;transition:.2s}.fbx .chips button.on{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.fbx .cmp{display:flex;align-items:flex-end;gap:8px;margin-top:10px}.fbx .in{flex:1;min-width:0;display:flex;border:1px solid var(--border);background:var(--surface2);border-radius:22px;padding:9px 16px}
+.fbx textarea::-webkit-scrollbar{display:none}.fbx textarea{scrollbar-width:none;width:100%;height:48px;max-height:120px;padding:0;background:none;border:0;outline:0;resize:none;color:var(--text);font:inherit;font-size:16px;line-height:24px}
+.fbx .go{width:44px;height:44px;flex:none;border-radius:50%;border:0;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);padding:0;transition:.2s}.fbx .go.dis{opacity:.35;pointer-events:none}
+.fbx .meta{display:flex;justify-content:flex-end;margin-top:6px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.fbx.sent .cmp,.fbx.sent .chips{animation:fbxFly .55s forwards}@keyframes fbxFly{to{opacity:0;transform:translateY(-70px) scale(.85) rotate(-4deg)}}
 .preview{font-size:14px;color:var(--muted);font-weight:650;margin:2px 0 16px}
 .sheet-btns{display:flex;gap:8px}
 .sheet-btns .primary{flex:1}
@@ -6319,7 +6329,7 @@ window.UNG = UNG;
 <script>
 'use strict';
 /* ============================================================ основа ==== */
-const APP = 'VOOB (by BGASHEV) Mini App v1.1306';
+const APP = 'VOOB (by BGASHEV) Mini App v1.1307';
 const API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/STEPS';
 const FEED_API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/voob-feed';   // лента друзей и лайки (v1.420)
 /* v1.694: WEB — возврат с 404.html (GitHub Pages) на нужный адрес, например /friends */
@@ -7881,15 +7891,22 @@ function openFeedback(type, target, sug){
   S.fbType = sug ? 'idea' : (type || 'idea'); S.fbGame = sug === 'game';
   const q0 = target ? 'Что случилось' + (f ? ' с ' + esc(f.name) : '') + '? Жалобу увидит только разработчик.' : sug === 'game' ? 'Какую игру добавить в VOOB? Опиши механику или назови игру-образец.' : sug ? 'Что добавить, что улучшить, чего не хватает? Лучшие идеи попадают в следующие версии.' : FB_Q[S.fbType],
     ph = target ? 'Что не так?' : sug === 'game' ? 'Например: бильярд, где шары — гантели, или онлайн-дуэль на выносливость' : sug ? 'Например: хочу трекер сна, или чтобы в играх была таблица лидеров' : FB_PH[S.fbType];
-  openSheet(`<div class="fbd"><div class="who"><div class="av"><i>${LOGO_SVG(26)}</i></div><div><b>${target ? 'Пожаловаться' + (f ? ': ' + esc(f.name) : '') : sug === 'game' ? 'Предложить игру' : sug ? 'Предложить в VOOB' : 'Влад · разработчик VOOB'}</b><small>● ${target ? 'увидит только разработчик' : sug ? 'читаем каждую идею' : 'читает сам'}</small></div></div>
+  const who = `<div class="av"><i>${LOGO_SVG(26)}</i></div><div><b>${target ? 'Пожаловаться' + (f ? ': ' + esc(f.name) : '') : sug === 'game' ? 'Предложить игру' : sug ? 'Предложить в VOOB' : 'Влад · разработчик VOOB'}</b><small>● ${target ? 'увидит только разработчик' : sug ? 'читаем каждую идею' : 'читает сам'}</small></div>`,
+    chips = target || sug ? '' : `<div class="chips" id="fb-type">${FB_TYPES.map(([v, l]) => `<button type="button" class="${S.fbType === v ? 'on' : ''}" data-act="fbtype" data-v="${v}">${fbIc(v, 15)}${l}</button>`).join('')}</div>`,
+    go = `<button type="button" class="go dis" id="fb-go" data-act="fbsend"${target ? ` data-target="${target}"` : ''} aria-label="Отправить"><svg class="ic" width="20" height="20" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>`;
+  if (!inWeb) openSheet(`<div class="fbx"><div class="who">${who}</div>
+    ${target || sug ? `<div class="msg">${q0}</div>` : '<div class="msg">Привет! Это VOOB делаю я.</div><div class="msg">Что добавить, что сломалось, что бесит?</div>'}
+    ${chips}<div class="cmp"><div class="in"><textarea id="fb-text" rows="2" maxlength="1000" placeholder="${ph}"></textarea></div>${go}</div>
+    <div class="meta"><span id="fb-cnt">0 / 1000</span></div></div>`, {type:'feedback'});
+  else openSheet(`<div class="fbd"><div class="who">${who}</div>
     <div class="bub" id="fb-q" style="display:${target || sug ? 'block' : 'none'}">${q0}</div><div class="bub t" id="fb-t" style="display:${target || sug ? 'none' : 'inline-flex'}"><i></i><i></i><i></i></div>
-    ${target || sug ? '' : `<div class="chips" id="fb-type">${FB_TYPES.map(([v, l]) => `<button type="button" class="${S.fbType === v ? 'on' : ''}" data-act="fbtype" data-v="${v}">${fbIc(v, 15)}${l}</button>`).join('')}</div>`}
+    ${chips}
     <div class="me"><textarea id="fb-text" maxlength="1000" placeholder="${ph}"></textarea>
       <svg class="ring" viewBox="0 0 50 50"><circle cx="25" cy="25" r="22" stroke="var(--off)"/><circle id="fb-arc" cx="25" cy="25" r="22" stroke="var(--accent)" stroke-dasharray="138.2" stroke-dashoffset="138.2" stroke-linecap="round" style="transition:stroke-dashoffset .2s"/></svg>
-      <button type="button" class="go dis" id="fb-go" data-act="fbsend"${target ? ` data-target="${target}"` : ''} aria-label="Отправить"><svg class="ic" width="20" height="20" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
+      ${go}</div>
     <div class="meta"><span id="fb-cnt">0 / 1000</span></div></div>`, {type:'feedback'});
-  if (!target && !sug) fbAsk(q0, true);
-  const ta = $('#fb-text'); if (ta) ta.addEventListener('input', () => { const l = ta.value.length; $('#fb-cnt').textContent = l + ' / 1000'; $('#fb-arc').style.strokeDashoffset = 138.2 * (1 - l / 1000); $('#fb-go').classList.toggle('dis', ta.value.trim().length < 3); });
+  if (inWeb && !target && !sug) fbAsk(q0, true);
+  const ta = $('#fb-text'); if (ta) ta.addEventListener('input', () => { const l = ta.value.length; $('#fb-cnt').textContent = l + ' / 1000'; const arc = $('#fb-arc'); if (arc) arc.style.strokeDashoffset = 138.2 * (1 - l / 1000); else { ta.style.height = 'auto'; ta.style.height = Math.min(120, ta.scrollHeight) + 'px'; } $('#fb-go').classList.toggle('dis', ta.value.trim().length < 3); });
 }
 function pubHTML(j){
     const lv = j.level, btn = j.state === 'me' ? `<div class="cap" style="text-align:center">Это твой профиль 🙂</div>`
@@ -9530,6 +9547,8 @@ for (const [k, v] of Object.entries({"1 молния = 1 подарок": "1 bol
 for (const [k, v] of Object.entries({"1 молния = 1 подарок": "1 найзағай = 1 сыйлық", "Премиум-подарки молнии не тратят.": "Премиум сыйлықтар найзағай жұмсамайды.", "5 в месяц": "Айына 5", "Запас полный снова 1-го числа.": "Қор айдың 1-інде қайта толады.", "Другу +100 очков": "Досыңа +100 ұпай", "За премиум +200. Если такого подарка у него ещё не было.": "Премиум үшін +200. Егер ондай сыйлық оған бұрын берілмесе."})) if (!I18N.kk[k]) I18N.kk[k] = v;
 for (const [k, v] of Object.entries({"Вибрация": "Vibration", "в конце отдыха": "when rest ends", "Автостарт": "Auto start", "по «Ещё подход»": "on “One more set”", "Мини-игры": "Mini-games", "пока идёт отдых": "while you rest", "по умолчанию": "by default", "Звук": "Sound"})) if (!I18N.en[k]) I18N.en[k] = v;
 for (const [k, v] of Object.entries({"Вибрация": "Діріл", "в конце отдыха": "демалыс соңында", "Автостарт": "Авто қосу", "по «Ещё подход»": "«Тағы бір жаттығу» кезінде", "Мини-игры": "Мини-ойындар", "пока идёт отдых": "демалыс кезінде", "по умолчанию": "әдепкі", "Звук": "Дыбыс"})) if (!I18N.kk[k]) I18N.kk[k] = v;
+for (const [k, v] of Object.entries({"Привет! Это VOOB делаю я.":["Hi! I'm the one building VOOB.","Сәлем! VOOB-ты жасап жатқан мен."],"Что добавить, что сломалось, что бесит?":["What should I add, what broke, what annoys you?","Не қосайын, не бұзылды, не ашуыңды келтіреді?"]})) { if (!I18N.en[k]) I18N.en[k] = v[0]; if (!I18N.kk[k]) I18N.kk[k] = v[1]; }
+if (!I18N.en['Отправлено. Спасибо!']) { I18N.en['Отправлено. Спасибо!'] = 'Sent. Thank you!'; I18N.kk['Отправлено. Спасибо!'] = 'Жіберілді. Рахмет!'; }
 const tgLang = () => { const c = String((tgUser && tgUser.language_code) || (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code) || 'ru').slice(0, 2).toLowerCase(); return c === 'kk' || c === 'en' ? c : 'ru'; };
 const langSync = () => { try { return localStorage.getItem(LTK) === '1'; } catch (e) { return false; } };
 const curLang = () => { if (langSync()) return tgLang(); try { const v = localStorage.getItem(LK); return LANGS.some(l => l[0] === v) ? v : 'ru'; } catch (e) { return 'ru'; } };
@@ -15037,7 +15056,8 @@ const ACT = {
     if (S.fbGame && !target) text = ('🎮 Предложение игры: ' + text).slice(0, 1000);
     el.disabled = true;
     try { const j = await apiAuth('/feedback', {type:target ? 'user' : S.fbType, text, target_id:target, app:APP});
-      if (j.status === 'ok') { hap.ok(); closeSheet(); toast(target ? 'Жалоба отправлена. Спасибо!' : 'Отправлено. Спасибо! 💛'); }
+      if (j.status === 'ok') { hap.ok(); const box = el.closest('.fbx'), done = () => { if (!box || (box.isConnected && sheetCtx && sheetCtx.type === 'feedback')) closeSheet(); toast(target ? 'Жалоба отправлена. Спасибо!' : 'Отправлено. Спасибо!'); };
+        if (box) { box.classList.add('sent'); setTimeout(done, 550); } else done(); }
       else { el.disabled = false; toast(j.status === 'limit' ? 'На сегодня хватит — не больше 5 сообщений в день' : 'Слишком коротко'); }
     } catch (e) { el.disabled = false; toast('Нет связи: ' + e.message); } },
   hsave: async () => {
