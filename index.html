@@ -493,6 +493,15 @@ html:not(.web) #sw.open.pre #sheet:not(.top){transform:translateY(105%)}html:not
 .mss>h2{margin-bottom:12px}
 .mss .ms-s>.card{margin-bottom:0}
 .mss .ms-s>.card>h3{display:none}
+.rtc{padding-top:4px}
+.rtc .rtr{padding:9px 0}
+.rtc .rtr+.rtr{border-top:1px solid var(--border)}
+.rtr-ic{flex:none!important;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--surface2);color:var(--muted)}
+.rtr.on .rtr-ic{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface2))}
+.rtr>b{font-size:14px;line-height:1.25}
+.rtr>b small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.rtc .pbstd{margin-top:8px}
+.tgi{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#2AABEE;vertical-align:-4px;margin-right:6px}
 .mss .ms-s>.card+.card{margin-top:10px}
 .mss .abt .abe{display:none}
 .mss .abt .abx p{line-height:1.38}
@@ -532,6 +541,7 @@ html:not(.web) #sw.open.pre #sheet:not(.top){transform:translateY(105%)}html:not
 .pend::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.28) 50%,transparent 80%);transform:translateX(-100%);animation:pendSh 1.15s ease-in-out infinite;pointer-events:none}
 .pend::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:2px solid color-mix(in srgb,var(--pdot,var(--text)) 28%,transparent);border-top-color:var(--pdot,var(--text));animation:pendSp .7s cubic-bezier(.5,.2,.5,.8) infinite;opacity:0;animation-fill-mode:both}
 .pend::after{animation:pendSp .7s cubic-bezier(.5,.2,.5,.8) infinite,pendIn .25s ease .1s forwards}
+.pend::after{box-sizing:border-box}   /* v1.1305: крутилка строго по центру кнопки */
 .btn.primary.pend,.pend.primary{--pdot:var(--on-accent)}
 @keyframes pendSh{to{transform:translateX(100%)}}@keyframes pendSp{to{rotate:360deg}}@keyframes pendIn{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.pend::before{animation:none}.pend{transform:none}}
@@ -7871,7 +7881,7 @@ function openFeedback(type, target, sug){
   S.fbType = sug ? 'idea' : (type || 'idea'); S.fbGame = sug === 'game';
   const q0 = target ? 'Что случилось' + (f ? ' с ' + esc(f.name) : '') + '? Жалобу увидит только разработчик.' : sug === 'game' ? 'Какую игру добавить в VOOB? Опиши механику или назови игру-образец.' : sug ? 'Что добавить, что улучшить, чего не хватает? Лучшие идеи попадают в следующие версии.' : FB_Q[S.fbType],
     ph = target ? 'Что не так?' : sug === 'game' ? 'Например: бильярд, где шары — гантели, или онлайн-дуэль на выносливость' : sug ? 'Например: хочу трекер сна, или чтобы в играх была таблица лидеров' : FB_PH[S.fbType];
-  openSheet(`<div class="fbd"><div class="who"><div class="av"><i>${sug ? LOGO_SVG(26) : 'В'}</i></div><div><b>${target ? 'Пожаловаться' + (f ? ': ' + esc(f.name) : '') : sug === 'game' ? 'Предложить игру' : sug ? 'Предложить в VOOB' : 'Влад · разработчик VOOB'}</b><small>● ${target ? 'увидит только разработчик' : sug ? 'читаем каждую идею' : 'читает сам'}</small></div></div>
+  openSheet(`<div class="fbd"><div class="who"><div class="av"><i>${LOGO_SVG(26)}</i></div><div><b>${target ? 'Пожаловаться' + (f ? ': ' + esc(f.name) : '') : sug === 'game' ? 'Предложить игру' : sug ? 'Предложить в VOOB' : 'Влад · разработчик VOOB'}</b><small>● ${target ? 'увидит только разработчик' : sug ? 'читаем каждую идею' : 'читает сам'}</small></div></div>
     <div class="bub" id="fb-q" style="display:${target || sug ? 'block' : 'none'}">${q0}</div><div class="bub t" id="fb-t" style="display:${target || sug ? 'none' : 'inline-flex'}"><i></i><i></i><i></i></div>
     ${target || sug ? '' : `<div class="chips" id="fb-type">${FB_TYPES.map(([v, l]) => `<button type="button" class="${S.fbType === v ? 'on' : ''}" data-act="fbtype" data-v="${v}">${fbIc(v, 15)}${l}</button>`).join('')}</div>`}
     <div class="me"><textarea id="fb-text" maxlength="1000" placeholder="${ph}"></textarea>
@@ -9518,6 +9528,8 @@ for (const [k, v] of Object.entries({"Я хотел простую штуку, �
 for (const [k, v] of Object.entries({"Я хотел простую штуку, чтобы записать пробежку и не мучиться. Ну и меня понесло.": "Жүгірісті қиналмай жазып қоятын қарапайым бірдеңе керек еді. Сосын қызып кеттім.", "Бег, железо, турник. Нет твоей? Добавь свою.": "Жүгіру, темір, турник. Сенікі жоқ па? Өзіңдікін қос.", "Отдых с игрой": "Ойынмен демалыс", "Пока тикает таймер, можно порубиться в мини-игру. Да, между подходами.": "Таймер санап тұрғанда мини-ойын ойнауға болады. Иә, жаттығу арасында.", "Вода, еда, вес, привычки": "Су, тамақ, салмақ, әдеттер", "Еду можно сканировать по штрихкоду. Пять приложений ставить не надо.": "Тамақты штрихкод арқылы сканерлеуге болады. Бес қолданба орнатудың қажеті жоқ.", "Лента, подарки, споры по привычкам и игры по сети.": "Лента, сыйлықтар, әдет бойынша бәстер және желідегі ойындар.", "Свой стиль": "Өз стилің", "Уровни, рамки и фоны профиля. Мелочь, а приятно.": "Деңгейлер, профиль жиектері мен фондары. Ұсақ-түйек, бірақ жағымды.", "Всё бесплатно, без подписок и рекламы. Сломалось что-то или есть идея? Жми «Идеи и жалобы», читаю сам.": "Бәрі тегін, жазылымсыз және жарнамасыз. Бірдеңе бұзылды ма, әлде идея бар ма? «Идеялар мен шағымдар» батырмасын бас, өзім оқимын.", "Версия": "Нұсқа"})) if (!I18N.kk[k]) I18N.kk[k] = v;
 for (const [k, v] of Object.entries({"1 молния = 1 подарок": "1 bolt = 1 gift", "Премиум-подарки молнии не тратят.": "Premium gifts don't use bolts.", "5 в месяц": "5 a month", "Запас полный снова 1-го числа.": "Full again on the 1st.", "Другу +100 очков": "+100 points for your friend", "За премиум +200. Если такого подарка у него ещё не было.": "Premium: +200. If they didn't have that gift yet."})) if (!I18N.en[k]) I18N.en[k] = v;
 for (const [k, v] of Object.entries({"1 молния = 1 подарок": "1 найзағай = 1 сыйлық", "Премиум-подарки молнии не тратят.": "Премиум сыйлықтар найзағай жұмсамайды.", "5 в месяц": "Айына 5", "Запас полный снова 1-го числа.": "Қор айдың 1-інде қайта толады.", "Другу +100 очков": "Досыңа +100 ұпай", "За премиум +200. Если такого подарка у него ещё не было.": "Премиум үшін +200. Егер ондай сыйлық оған бұрын берілмесе."})) if (!I18N.kk[k]) I18N.kk[k] = v;
+for (const [k, v] of Object.entries({"Вибрация": "Vibration", "в конце отдыха": "when rest ends", "Автостарт": "Auto start", "по «Ещё подход»": "on “One more set”", "Мини-игры": "Mini-games", "пока идёт отдых": "while you rest", "по умолчанию": "by default", "Звук": "Sound"})) if (!I18N.en[k]) I18N.en[k] = v;
+for (const [k, v] of Object.entries({"Вибрация": "Діріл", "в конце отдыха": "демалыс соңында", "Автостарт": "Авто қосу", "по «Ещё подход»": "«Тағы бір жаттығу» кезінде", "Мини-игры": "Мини-ойындар", "пока идёт отдых": "демалыс кезінде", "по умолчанию": "әдепкі", "Звук": "Дыбыс"})) if (!I18N.kk[k]) I18N.kk[k] = v;
 const tgLang = () => { const c = String((tgUser && tgUser.language_code) || (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code) || 'ru').slice(0, 2).toLowerCase(); return c === 'kk' || c === 'en' ? c : 'ru'; };
 const langSync = () => { try { return localStorage.getItem(LTK) === '1'; } catch (e) { return false; } };
 const curLang = () => { if (langSync()) return tgLang(); try { const v = localStorage.getItem(LK); return LANGS.some(l => l[0] === v) ? v : 'ru'; } catch (e) { return 'ru'; } };
@@ -9628,7 +9640,7 @@ function langChanged(){ document.documentElement.lang = curLang(); _rHtml = ''; 
 function langCardHTML(){
   const sync = langSync(), cur = curLang();
   return `<div class="card"><h3>${IC('globe')}Язык</h3><div class="seg fill${sync ? ' dim' : ''}">${LANGS.map(([k, l]) => `<button type="button" class="${cur === k ? 'on' : ''}" data-act="lang" data-v="${k}">${l}</button>`).join('')}</div>
-    ${inTG ? `<div class="tgl${sync ? ' on' : ''}" data-act="langtg" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border)"><span class="sw2"></span><b>Как Telegram</b></div>
+    ${inTG ? `<div class="tgl${sync ? ' on' : ''}" data-act="langtg" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border)"><span class="sw2"></span><b><span class="tgi">${SOC_LOGO.tg}</span>Как Telegram</b></div>
     <div class="cap" style="margin-top:8px">${sync ? 'Язык приложения совпадает с языком Telegram и меняется вместе с ним.' : 'Язык выбран вручную. Включи, чтобы он следовал за Telegram.'}</div>` : ''}
     <div class="cap" style="margin-top:8px">Перевод интерфейса пополняется — часть текстов пока на русском.</div></div>`;
 }
@@ -9849,7 +9861,7 @@ function msAboutMeHTML(){
 }
 function msLookHTML(){
   let h = '';
-  h += `<div class="card"><h3>${IC('palette')}Оформление</h3><div class="f"><span>Тема</span>${seg2('theme', [['auto','Как Telegram'],['light','Светлая'],['dark','Тёмная']], db.settings.theme).replace('class="seg"', 'class="seg fill thm"')}</div>
+  h += `<div class="card"><h3>${IC('palette')}Оформление</h3><div class="f"><span>Тема</span>${seg2('theme', [['auto',`<span class="tgi">${SOC_LOGO.tg}</span>Как Telegram`],['light','Светлая'],['dark','Тёмная']], db.settings.theme).replace('class="seg"', 'class="seg fill thm"')}</div>
     ${themeMode() === 'dark' ? `<div class="f"><span>Оттенок</span><div class="dv2s">${[['graphite','Графит','dark'],['black','Чёрная','black']].map(([k, l, t]) => `<button type="button" class="dv2${dvEff() === k ? ' on' : ''}" data-act="dv" data-v="${k}"><i style="background:linear-gradient(135deg,${THEMES[t].surface2},${THEMES[t].bg})"></i>${l}</button>`).join('')}</div></div>` : ''}
     <div class="f"><span>Акцентный цвет · ${(ACCENTS.find(a => a[0] === db.settings.accent) || ACCENTS[5])[1]}${isPro() ? '' : '<i class="prot inl" data-act="prosheet" role="button">PRO</i>'}</span><div class="sws">${ACCENTS.map(([k, , c]) => `<button type="button" class="swc${db.settings.accent === k ? ' on' : ''}" data-act="accent" data-v="${k}" style="background:${k === 'mono' ? 'linear-gradient(90deg,#26262C 50%,#EDEDF2 50%)' : c}" aria-label="${k}"></button>`).join('')}</div></div>
     <div class="f"><span>Фон · ${(TEX.find(x => x[0] === texKey()) || TEX[0])[1]}</span><div class="texpv" aria-hidden="true"><div class="texpv-in"><i class="pvt${texKey() === 'none' ? '' : ' tex-' + texKey()}" key="${texKey()}"></i><div class="pvs"><span>9:41</span><i class="isl"></i><span class="pvr"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.7" y="5" width="3" height="6" rx="1"/><rect x="9.4" y="2.5" width="3" height="8.5" rx="1"/><rect x="14" y="0" width="3" height="11" rx="1"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><rect x="23" y="4" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".5"/></svg></span></div><div class="pvh"><b></b><u></u></div><div class="pvc"><i></i><i></i></div></div><em>Так выглядит фон на всех экранах приложения: он начинается сверху и растворяется вниз</em></div><div class="texs">${TEX.map(([k, l]) => `<button type="button" class="texb${k === 'none' ? '' : ' tex-' + k}${texKey() === k ? ' on' : ''}" data-act="tex" data-v="${k}" aria-label="${l}" title="${l}"><span>${l}</span></button>`).join('')}</div></div>
@@ -9898,7 +9910,7 @@ function viewMeEdit(){
     + msPerstHTML(lv, name, photo) + handleCard() + msAboutMeHTML() + socEditHTML() + msPrivHTML();
 }
 const MS_T = {look:'Оформление', lang:'Язык', rest:'Таймер отдыха', contacts:'Контакты', about:'О VOOB', del:'Аккаунт'};
-const msBody = k => k === 'look' ? msLookHTML() : k === 'lang' ? langCardHTML() : k === 'rest' ? REST.card() : k === 'contacts' ? msContactsHTML() : k === 'about' ? msAbtHTML() + msStoryHTML() : msDelHTML();
+const msBody = k => k === 'look' ? msLookHTML() : k === 'lang' ? langCardHTML() : k === 'rest' ? REST.card(true) : k === 'contacts' ? msContactsHTML() : k === 'about' ? msAbtHTML() + msStoryHTML() : msDelHTML();
 /* v1.1303: «О VOOB» — своими словами и с версией */
 function msStoryHTML(){
   const it = (ic, t, d, i) => `<li style="--i:${i}"><span>${IC(ic, 18)}</span><div><b>${t}</b><p>${d}</p></div></li>`;
@@ -14407,7 +14419,11 @@ return {HP, BL, BG, sk, load, open, css, icon, tip: () => TX[lang()].tip, label:
   }
 
   /* ---------- настройки ---------- */
-  const card = () => `<div class="card"><h3>${WATCH.replace('class="ic" ', '')}Отдых между подходами</h3>
+  const RT_IC = {snd:'<path d="M5 9.5h3l4-3.5v12l-4-3.500H5Z"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/>', vib:'<rect x="8.500" y="4.500" width="7" height="15" rx="2"/><path d="M4.500 9v6M19.500 9v6"/>', auto:'<path d="M5 12a7 7 0 0 1 12-4.900L19 9M19 4.500V9h-4.500M19 12a7 7 0 0 1-12 4.900L5 15M5 19.500V15h4.500"/>', game:'<rect x="3" y="7.500" width="18" height="10" rx="5"/><path d="M8 10.500v4M6 12.500h4M15.500 11.500h.01M17.500 13.500h.01"/>'};
+  const slim = () => { const row = (k, t, d) => `<div class="tgl rtr${s[k] ? ' on' : ''}" data-act="rtog" data-k="${k}"><span class="rtr-ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RT_IC[k]}</svg></span><b>${t}<small>${d}</small></b><span class="sw2"></span></div>`;
+    return `<div class="card rtc">${row('snd', 'Звук', 'в конце отдыха')}${row('vib', 'Вибрация', 'в конце отдыха')}${row('auto', 'Автостарт', 'по «Ещё подход»')}${row('game', 'Мини-игры', 'пока идёт отдых')}
+    <div class="pbstd"><span class="pbsi">${IC('clock', 18)}</span><div class="pbst"><b>Отдых</b><small>по умолчанию</small></div><div class="pbcap"><button type="button" class="pbb" data-act="rtstd" data-d="-1" aria-label="Меньше">${IC('minus', 14)}</button><span class="pbsv" id="rt-std">${fmtRs(s.std || 90)}</span><button type="button" class="pbb" data-act="rtstd" data-d="1" aria-label="Больше">${IC('plus', 14)}</button></div></div></div>`; };
+  const card = c => c ? slim() : `<div class="card"><h3>${WATCH.replace('class="ic" ', '')}Отдых между подходами</h3>
     <div class="cap" style="margin:-6px 0 12px">Кнопка «Отдых» в форме тренировки запускает таймер. Время запоминается для каждого упражнения отдельно.</div>
     <div class="tgl${s.snd ? ' on' : ''}" data-act="rtog" data-k="snd"><span class="sw2"></span><b>Звук в конце отдыха</b></div>
     <div class="tgl${s.vib ? ' on' : ''}" data-act="rtog" data-k="vib" style="margin-top:12px"><span class="sw2"></span><b>Вибрация в конце отдыха</b></div>
