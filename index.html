@@ -480,6 +480,20 @@ html:not(.web) #sw.open.pre #sheet:not(.top){transform:translateY(105%)}html:not
 .hero-row .fchipb{margin:0;height:38px}
 .hero .fchipb.hset{padding:5px 14px 5px 11px;color:var(--muted)}
 .hero .fchipb.hset svg{color:var(--accent)}
+/* v1.1301: шестерёнка в углу профиля, список настроек и шторки */
+.hgear{position:absolute;right:12px;top:12px;z-index:6;width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--surface2);color:var(--text);display:grid;place-items:center;padding:0;cursor:pointer}
+.hgear svg{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.hgear:active svg{transform:rotate(90deg)}
+.ms-sub{margin:-6px 2px 14px;font-size:13px;color:var(--muted)}
+.msrows .lrow{width:100%}
+.msrows .lrow+.lrow{border-top:1px solid var(--border)}
+.msrows .lrow.red b,.msrows .lrow.red .lri{color:var(--red,#E5636A)}
+.mss>h2{margin-bottom:12px}
+.mss .ms-s>.card{margin-bottom:0}
+.mss .ms-s>.card>h3{display:none}
+#view.me-up>*{animation:meUp .4s cubic-bezier(.2,.9,.25,1) backwards}
+#view.me-up>*:nth-child(3){animation-delay:40ms}#view.me-up>*:nth-child(4){animation-delay:80ms}#view.me-up>*:nth-child(n+5){animation-delay:120ms}
+@keyframes meUp{from{opacity:0;transform:translateY(26px) scale(.98)}}
 .hero .socs.ico{justify-content:center;margin-top:12px}
 .hero .socs.ico:empty{display:none}
 .hero .fp-del{top:10px;right:10px}
@@ -6270,7 +6284,7 @@ window.UNG = UNG;
 <script>
 'use strict';
 /* ============================================================ основа ==== */
-const APP = 'VOOB (by BGASHEV) Mini App v1.1300';
+const APP = 'VOOB (by BGASHEV) Mini App v1.1301';
 const API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/STEPS';
 const FEED_API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/voob-feed';   // лента друзей и лайки (v1.420)
 /* v1.694: WEB — возврат с 404.html (GitHub Pages) на нужный адрес, например /friends */
@@ -8508,15 +8522,17 @@ function friendSheetHTML(f, j, loading, self){
     + `<button class="fpb gift" data-act="gift" data-id="${f.tg_id}"><span>${IC('gift', 20)}</span><b>Подарок</b></button></div>`;
   if (self) h += `<div class="hero-row">` + (loading ? `<button type="button" class="fchipb" disabled><span class="stk"><span class="fav skl"></span><span class="fav skl"></span></span>Друзья · <span class="fcn skl"></span></button>`
     : `<button type="button" class="fchipb ld" ${(j.friends || []).length ? `data-act="frall" data-id="${f.tg_id}"` : 'disabled'}>${(j.friends || []).length ? `<span class="stk">${j.friends.slice(0, 3).map(x => favHTML(x, false)).join('')}</span>` : IC('friends', 16)}Друзья · <span class="fcn">${j.friends_count}</span>${(j.friends || []).length ? IC('chev', 14) : ''}</button>`)
-    + `<button type="button" class="fchipb hset" data-act="meset" aria-label="Настройки профиля и приложения">${IC('gear', 16)}Настройки</button>`
+    + (inWeb ? `<button type="button" class="fchipb hset" data-act="meset" aria-label="Настройки профиля и приложения">${IC('gear', 16)}Настройки</button>`
+      : `<button type="button" class="fchipb hset" data-act="meedit">${IC('edit', 16)}Изменить</button>`)
     + `</div>`;
+  if (self && !inWeb) h += `<button type="button" class="hgear" data-act="meset" aria-label="Настройки приложения">${IC('gear', 18)}</button>`;   // v1.1301: настройки приложения — отдельно, в углу
   h += socialsHTML(f.tg_id, true) + `</div>` + acts;
   h += '<!--hs-->';   // v1.634 WEB: граница «зона профиля | лента карточек» для двух столбцов
   h += weekCard(f, g, ok, shown, j && j.week && j.week.days, loading);
   if ((f.gift_kinds || []).length) h += '<!--L-->' + `<div class="card pfin" style="--pi:${PI++}"><h3>${IC('gift')}Подарки · ${f.gift_kinds.length} из ${GIFT_ALL.length}</h3>${giftShelf(f.gift_kinds, 20, f.name)}</div>` + '<!--/L-->';
   if (!loading && !self) h += `<button class="btn ghost small" style="width:100%;margin-bottom:12px;color:var(--muted)" data-act="frrep" data-id="${f.tg_id}">Пожаловаться</button>`;
   if (loading) return h + `<div id="fp-load">` + [100, 120, 140].map((ht, i) => `<div class="sk" style="height:${ht}px;animation-delay:${i * 90}ms"><i class="c"></i><span class="ln"><i></i><i></i></span></div>`).join('') + `</div>`;
-  if (!j.details) return h + `<div class="card muted pfin" style="--pi:${PI++}">${IC('lock', 16)} ${self ? 'Твой профиль закрыт — друзья видят только основное. Открыть можно в настройках.' : esc(f.name) + ' закрыл(а) профиль — видно только основное.'}</div>`;
+  if (!j.details) return h + `<div class="card muted pfin" style="--pi:${PI++}">${IC('lock', 16)} ${self ? (inWeb ? 'Твой профиль закрыт — друзья видят только основное. Открыть можно в настройках.' : 'Твой профиль закрыт — друзья видят только основное. Открыть можно через «Изменить».') : esc(f.name) + ' закрыл(а) профиль — видно только основное.'}</div>`;
   const d = j.details, t = d.totals, r = d.records; CX.foreign(d.cacts);
   if ((d.ach || []).length) h += self ? `<!--L--><div class="card achlink pfin" style="--pi:${PI++}" data-act="achall"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 style="margin:0">${IC('medal')}Достижения · ${d.ach.filter(k => ACH_INFO[k]).length}</h3>${IC('chev', 16)}</div>${medalStrip(d.ach, 44)}</div><!--/L-->`
     : `<!--L--><div class="card pfin" style="--pi:${PI++}"><h3>${IC('medal')}Достижения · ${d.ach.filter(k => ACH_INFO[k]).length}</h3>${medalStrip(d.ach, 44)}</div><!--/L-->`;
@@ -9470,6 +9486,8 @@ Object.assign(I18N.kk, {"Всё открыто": "Бәрі ашық", "у все
 /* v1.1294 */
 Object.assign(I18N.en, {"Сезонное оформление": "Seasonal look", "Зима": "Winter", "Идёт снег, сугробы набираются": "Snow is falling and piling up", "Вместе тренироваться веселее": "Training together is more fun", "У друзей за последние две недели тихо.": "It's been quiet among your friends for two weeks."});
 Object.assign(I18N.kk, {"Сезонное оформление": "Маусымдық безендіру", "Зима": "Қыс", "Идёт снег, сугробы набираются": "Қар жауып, күртік жиналып жатыр", "Вместе тренироваться веселее": "Бірге жаттығу көңілдірек", "У друзей за последние две недели тихо.": "Достарда соңғы екі аптада тыныш."});
+for (const [k, v] of Object.entries({"Изменить": "Edit", "Мой профиль": "My profile", "То, что видят друзья, и данные о тебе": "What friends see, and your details", "Таймер отдыха": "Rest timer", "Звук, вибрация, время": "Sound, vibration, time", "Сообщение уйдёт разработчику": "The message goes to the developer", "Telegram, Instagram и другие": "Telegram, Instagram and more", "О VOOB": "About VOOB", "Кто и как его делает": "Who makes it and how", "Копия данных": "Data backup", "Скопировать резервную копию": "Copy a backup", "Аккаунт": "Account", "Ждёт удаления, можно отменить": "Scheduled for deletion, can be cancelled", "Удалить аккаунт": "Delete account", "С отсрочкой 7 дней": "With a 7-day grace period", "Настройки приложения": "App settings", "Твой профиль закрыт — друзья видят только основное. Открыть можно через «Изменить».": "Your profile is private: friends see only the basics. Open it via “Edit”."})) if (!I18N.en[k]) I18N.en[k] = v;
+for (const [k, v] of Object.entries({"Изменить": "Өзгерту", "Мой профиль": "Менің профилім", "То, что видят друзья, и данные о тебе": "Достарың көретіні және сен туралы деректер", "Таймер отдыха": "Демалыс таймері", "Звук, вибрация, время": "Дыбыс, діріл, уақыт", "Сообщение уйдёт разработчику": "Хабарлама әзірлеушіге кетеді", "Telegram, Instagram и другие": "Telegram, Instagram және басқалары", "О VOOB": "VOOB туралы", "Кто и как его делает": "Кім және қалай жасайды", "Копия данных": "Деректер көшірмесі", "Скопировать резервную копию": "Сақтық көшірмені көшіру", "Аккаунт": "Аккаунт", "Ждёт удаления, можно отменить": "Жойылуды күтіп тұр, бас тартуға болады", "Удалить аккаунт": "Аккаунтты жою", "С отсрочкой 7 дней": "7 күндік мерзіммен", "Настройки приложения": "Қолданба баптаулары", "Твой профиль закрыт — друзья видят только основное. Открыть можно через «Изменить».": "Профилің жабық — достарың тек негізгісін көреді. «Өзгерту» арқылы ашуға болады."})) if (!I18N.kk[k]) I18N.kk[k] = v;
 const tgLang = () => { const c = String((tgUser && tgUser.language_code) || (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code) || 'ru').slice(0, 2).toLowerCase(); return c === 'kk' || c === 'en' ? c : 'ru'; };
 const langSync = () => { try { return localStorage.getItem(LTK) === '1'; } catch (e) { return false; } };
 const curLang = () => { if (langSync()) return tgLang(); try { const v = localStorage.getItem(LK); return LANGS.some(l => l[0] === v) ? v : 'ru'; } catch (e) { return 'ru'; } };
@@ -9588,6 +9606,7 @@ document.documentElement.lang = curLang();
 function viewMe(){
   if (S.meSet && S.pers && inTG && inWeb) return viewPersWeb();
   if (S.meSet && S.pers && inTG) return `<div class="mset-top"><button class="ib round" data-act="persback" aria-label="Назад к настройкам">${IC('back', 20)}</button><b>Персонализация</b>${syncHTML()}</div>` + viewPersonalization();
+  if (S.meSet && inTG && !inWeb) return S.meSub === 'me' ? viewMeEdit() : viewMeApp();   // v1.1301
   if (S.meSet || !inTG) return (inTG ? (inWeb ? `<div class="mset-top msw">${syncHTML()}</div><div class="head"><div><h1>Настройки</h1><div class="sub">Профиль, оформление и приватность</div></div></div>`
     : `<div class="mset-top"><button class="ib round" data-act="mesback" aria-label="Назад к профилю">${IC('back', 20)}</button><b>Настройки</b>${syncHTML()}</div>`) : '') + viewMeSettings();
   const me = FR.data && FR.data.me;
@@ -9774,22 +9793,16 @@ function viewPersonalization(){
       <div class="bgl${S.bdAll ? '' : ' col'}">${BADGE_LIST.map(([k, l], i) => `<button type="button" class="bgi${cur === k ? ' on' : ''}${(si >= 10 ? (i >= 9 && i !== si) : i >= 10) ? ' more' : ''}" data-act="badgeset" data-v="${k}" aria-label="${l}"><span class="bgp">${badgeHTML(k, 34)}</span><i>${l}</i></button>`).join('')}</div><button type="button" class="frx${S.bdAll ? ' open' : ''}" data-act="smore" data-k="bdAll" data-more="Все значки · ${BADGE_LIST.length}"><span>${S.bdAll ? 'Свернуть' : 'Все значки · ' + BADGE_LIST.length}</span>${IC('chev', 14)}</button></div>`; }
   return h;
 }
-function viewMeSettings(){
-  const p = db.profile, g = G(), name = displayName(), photo = (tgUser && FR.ph.get(+tgUser.id)) || (tgUser && tgUser.photo_url);
-  const age = ageOf(p.birth), kg = currentWeight(), hgt = +p.height || 0, b = bmiOf(kg, hgt), bmr = bmrOf(kg, hgt, age, p.sex);
-  const lv = myLevel();
-  let h = '';                                        // v1.438: PRO — под профилем и промокодом
-  h += '<!--M1-->';
-  h += `<div class="prof pc"><div class="pcfx" aria-hidden="true">${myBg() ? bgFx(myBg()) : '<i class="a"></i><i class="b"></i><i class="c"></i>'}</div><i class="pcw" aria-hidden="true"></i><i class="pcw r2" aria-hidden="true"></i><div class="pcs" aria-hidden="true"></div><div class="ava${frameCls((db.settings || {}).frame || '', lv.level)}"><div class="fi">${photo ? `<img src="${esc(photo)}" alt="">` : esc((name[0] || 'S').toUpperCase())}</div><span class="lvb${tierOf(lv.level).idx ? ' tg' : ''}" data-t="${tierOf(lv.level).idx}">${lv.level}</span></div>
-    <div class="pcwho" style="min-width:0"><h1 class="nmrow" style="font-size:22px"><span class="nm">${esc(name || 'Гость')}</span>${tgUser ? bdgHTML(tgUser.id, 20) : ''}</h1>${tgUser ? creatorHTML(tgUser.id) : ''}<div class="prof-act">${tgUser ? socialsHTML(tgUser.id, true) : ''}</div></div><button type="button" class="pcr" data-act="persopen" aria-label="Персонализация"><span class="pct">Персонализация<small><span class="n">свой стиль профиля</span><span class="h">вот так это выглядит</span></small></span><span class="pco" aria-hidden="true"><i class="pk"></i><i class="pk b"></i><span class="pcc">${IC('sparkle', 18)}</span></span></button></div>${inTG ? '' : `<div class="prof-sync">${syncHTML()}</div>`}`;
-  // v1.1285: «Смотреть как без PRO» убрано — PRO у всех
-  // v1.1299: плашка «Промокод» убрана — всё и так открыто у всех
-  // v1.436 · М2: оформление
+/* v1.1301: карточки настроек по отдельности — их собирают экраны «Мой профиль», «Настройки» и WEB */
+function msPerstHTML(lv, name, photo){
+  let h = '';
   { const fk = frameOf(tgUser ? {tg_id:tgUser.id} : null), bk = myBg();   // v1.540: рамка, фон и значок — на отдельной странице «Персонализация»
     h += `<button type="button" class="card perst" data-act="persopen"><span class="perst-bg${bk ? ' hbg' : ''}" aria-hidden="true">${bgFx(bk)}</span><span class="perst-av">${frAv(fk, 52, lv, photo, name)}</span><div class="perst-t"><small>Твой стиль</small><b>Персонализация</b><div class="perst-ch"><i>${IC('sparkle')}Рамка</i><i>${IC('palette')}Фон</i><i>${IC('crown')}Значок</i></div></div><span class="perst-go">${IC('chev', 16)}</span></button>`; }
-  if (inTG) h += socEditHTML();
-  // v1.447: «Мои подарки» и «Достижения» убраны из настроек — они показываются в самом профиле выше
-  h += handleCard();
+  return h;
+}
+function msAboutMeHTML(){
+  const p = db.profile, age = ageOf(p.birth), kg = currentWeight(), hgt = +p.height || 0, b = bmiOf(kg, hgt), bmr = bmrOf(kg, hgt, age, p.sex);
+  let h = '';
   h += `<div class="card pfc"><h3>${IC('user')}Профиль</h3>
     <div class="psec">О тебе</div>
     <div class="pf2 pfn">
@@ -9802,22 +9815,29 @@ function viewMeSettings(){
     </div>
     <div class="psec">Расчёт · вес берётся из раздела «Вес»</div>
     <div class="bm" id="p-chips">${chips(age, b, bmr)}</div></div>`;
-  h += '<!--M2-->';
+  return h;
+}
+function msLookHTML(){
+  let h = '';
   h += `<div class="card"><h3>${IC('palette')}Оформление</h3><div class="f"><span>Тема</span>${seg2('theme', [['auto','Как Telegram'],['light','Светлая'],['dark','Тёмная']], db.settings.theme).replace('class="seg"', 'class="seg fill thm"')}</div>
     ${themeMode() === 'dark' ? `<div class="f"><span>Оттенок</span><div class="dv2s">${[['graphite','Графит','dark'],['black','Чёрная','black']].map(([k, l, t]) => `<button type="button" class="dv2${dvEff() === k ? ' on' : ''}" data-act="dv" data-v="${k}"><i style="background:linear-gradient(135deg,${THEMES[t].surface2},${THEMES[t].bg})"></i>${l}</button>`).join('')}</div></div>` : ''}
     <div class="f"><span>Акцентный цвет · ${(ACCENTS.find(a => a[0] === db.settings.accent) || ACCENTS[5])[1]}${isPro() ? '' : '<i class="prot inl" data-act="prosheet" role="button">PRO</i>'}</span><div class="sws">${ACCENTS.map(([k, , c]) => `<button type="button" class="swc${db.settings.accent === k ? ' on' : ''}" data-act="accent" data-v="${k}" style="background:${k === 'mono' ? 'linear-gradient(90deg,#26262C 50%,#EDEDF2 50%)' : c}" aria-label="${k}"></button>`).join('')}</div></div>
     <div class="f"><span>Фон · ${(TEX.find(x => x[0] === texKey()) || TEX[0])[1]}</span><div class="texpv" aria-hidden="true"><div class="texpv-in"><i class="pvt${texKey() === 'none' ? '' : ' tex-' + texKey()}" key="${texKey()}"></i><div class="pvs"><span>9:41</span><i class="isl"></i><span class="pvr"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.7" y="5" width="3" height="6" rx="1"/><rect x="9.4" y="2.5" width="3" height="8.5" rx="1"/><rect x="14" y="0" width="3" height="11" rx="1"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><rect x="23" y="4" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".5"/></svg></span></div><div class="pvh"><b></b><u></u></div><div class="pvc"><i></i><i></i></div></div><em>Так выглядит фон на всех экранах приложения: он начинается сверху и растворяется вниз</em></div><div class="texs">${TEX.map(([k, l]) => `<button type="button" class="texb${k === 'none' ? '' : ' tex-' + k}${texKey() === k ? ' on' : ''}" data-act="tex" data-v="${k}" aria-label="${l}" title="${l}"><span>${l}</span></button>`).join('')}</div></div>
     ${inTG ? `<div class="tgl${lookSync() ? ' on' : ''}" data-act="looksync" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border)"><span class="sw2"></span><b>Одинаково на всех устройствах</b></div>
     <div class="cap" style="margin-top:8px">${lookSync() ? 'Тема, оттенок и акцентный цвет будут одинаковыми на всех твоих устройствах.' : 'Оформление хранится только на этом устройстве — на других тема и цвет могут быть другими.'}</div>` : ''}</div>`;
-  h += langCardHTML();
-  h += REST.card();
-  if (inTG) {
+  return h;
+}
+function msPrivHTML(){
+  let h = '';
     if (PRIV.v == null && !PRIV.loading) { PRIV.loading = true; apiAuth('/friends/privacy', {}).then(j => { PRIV.v = !!j.private; PRIV.hf = !!j.hide_feed; if (S.tab === 'me') render(); }).catch(() => {}).finally(() => { PRIV.loading = false; }); }
     h += `<div class="card"><h3>${IC('lock')}Конфиденциальность</h3><div class="tgl${PRIV.v ? ' on' : ''}" data-act="privacy"><span class="sw2"></span><b>Закрытый профиль</b></div>
       <div class="cap" style="margin-top:8px">Друзья увидят только основное: уровень, цель недели и итоги за 7 дней. Подробная статистика, рекорды, история тренировок и список твоих друзей будут скрыты. Вес и заметки друзьям не видны никогда.</div>
       <div class="tgl${PRIV.hf ? ' on' : ''}" data-act="hidefeed" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border)"><span class="sw2"></span><b>Скрывать мои новости в ленте</b></div>
       <div class="cap" style="margin-top:8px">Тренировки, подарки и новые друзья не попадут в ленту твоих друзей. Профиль при этом остаётся доступен.</div></div>`;
-  }
+  return h;
+}
+function msContactsHTML(){
+  let h = '';
   h += `<div class="card"><h3>${IC('link')}Контакты</h3><div class="cap" style="margin:-6px 0 0">Новости, обновления и ответы — здесь.</div><div class="ctc">
     <button type="button" class="ctr" data-act="ctopen" data-tg="1" data-u="https://t.me/voobkz"><span class="lg tg">${SOC_LOGO.tg}</span><span class="ctr-t"><b>Telegram-канал</b><small>t.me/voobkz</small></span><span class="ctr-go">${IC('chev', 16)}</span></button>
     <button type="button" class="ctr" data-act="ctopen" data-u="https://www.instagram.com/voob.kz/"><span class="lg ig">${SOC_LOGO.ig}</span><span class="ctr-t"><b>Instagram</b><small>@voob.kz</small></span><span class="ctr-go">${IC('chev', 16)}</span></button>
@@ -9825,18 +9845,80 @@ function viewMeSettings(){
     <button type="button" class="ctr" data-act="ctopen" data-u="https://www.tiktok.com/@voobkz"><span class="lg tt">${SOC_LOGO.tt}</span><span class="ctr-t"><b>TikTok</b><small>@voobkz</small></span><span class="ctr-go">${IC('chev', 16)}</span></button>
     <button type="button" class="ctr" data-act="ctopen" data-u="https://www.threads.com/@voob.kz"><span class="lg th">${SOC_LOGO.th}</span><span class="ctr-t"><b>Threads</b><small>@voob.kz</small></span><span class="ctr-go">${IC('chev', 16)}</span></button>
     <button type="button" class="ctr" data-act="ctopen" data-u="https://voob.kz"><span class="lg web"><svg width="64%" viewBox="0 0 100 60" fill="none" stroke="#fff" stroke-width="8.5" aria-hidden="true"><circle cx="37" cy="30" r="20"/><circle cx="63" cy="30" r="20" opacity=".92"/></svg></span><span class="ctr-t"><b>Сайт</b><small>voob.kz</small></span><span class="ctr-go">${IC('chev', 16)}</span></button></div></div>`;
+  return h;
+}
+function msAbtHTML(){
+  let h = '';
+  h += `<div class="card abt"><div class="abi"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="abg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient><radialGradient id="abr"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".5"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="190" fill="url(#abr)"/><g transform="rotate(-6 200 200)"><rect x="120" y="50" width="160" height="300" rx="30" fill="var(--bg)" stroke="var(--border)" stroke-width="3"/><rect x="136" y="84" width="128" height="40" rx="12" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-dasharray="6 6" class="ab-ds"/><circle cx="200" cy="205" r="42" fill="none" stroke="url(#abg)" stroke-width="7" stroke-dasharray="190 80" stroke-linecap="round" class="ab-sp"/><text x="200" y="213" text-anchor="middle" fill="var(--text)" font-size="22" font-weight="800" font-family="system-ui">1:30</text><rect x="148" y="272" width="104" height="30" rx="12" fill="var(--accent)" class="ab-pu"/><rect x="148" y="312" width="104" height="14" rx="7" fill="none" stroke="var(--border)" stroke-dasharray="4 5"/></g><g class="ab-bob"><g transform="translate(290 270) rotate(40)"><rect x="-8" y="-70" width="16" height="84" rx="4" fill="var(--text)"/><polygon points="-8,14 8,14 0,34" fill="#f472b6"/><rect x="-8" y="-70" width="16" height="12" rx="4" fill="#8b5cf6"/></g></g><path d="M318 330c-20 6-40 4-58-8" fill="none" stroke="#f472b6" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 7"/></svg></div><div class="abx"><div class="abe">О проекте</div><b>Сделано одним человеком</b><p>Без команды и инвесторов. Идеи, дизайн и каждая мелочь придуманы вручную, код написан вайбкодингом вместе с ИИ.</p></div></div>`;
+  return h;
+}
+function msDelHTML(){
+  let h = '';
+  h += isDeleting() ? `<div class="card dz"><h3>${IC('trash')}Аккаунт</h3><div class="cap" style="margin:-6px 0 12px">Удаление запланировано на ${fmtDate(dn(String(PROM.st.del_at).slice(0, 10)))}. До этого дня его можно отменить.</div>
+    <button type="button" class="btn dz-b ok" data-act="delopen">${IC('sun', 16)}Отменить удаление</button></div>`
+    : `<div class="card dz"><h3>${IC('trash')}Аккаунт</h3><div class="cap" style="margin:-6px 0 12px">Удалить аккаунт и все данные из VOOB. Аккаунт отключится сразу, а удалится через 7 дней — до этого срока удаление можно отменить. Нужен код из Telegram-бота.</div>
+    <button type="button" class="btn dz-b" data-act="fzopen" data-v="delete">${IC('trash', 16)}Удалить аккаунт</button></div>`;
+  return h;
+}
+/* v1.1301: телефон — профиль и настройки приложения разделены */
+const msHead = title => `<div class="mset-top"><button class="ib round" data-act="mesback" aria-label="Назад к профилю">${IC('back', 20)}</button><b>${title}</b>${syncHTML()}</div>`;
+function viewMeEdit(){
+  const lv = myLevel(), name = displayName(), photo = (tgUser && FR.ph.get(+tgUser.id)) || (tgUser && tgUser.photo_url);
+  return msHead('Мой профиль') + '<div class="ms-sub">То, что видят друзья, и данные о тебе</div>'
+    + msPerstHTML(lv, name, photo) + handleCard() + msAboutMeHTML() + socEditHTML() + msPrivHTML();
+}
+const MS_T = {look:'Оформление', lang:'Язык', rest:'Таймер отдыха', contacts:'Контакты', about:'О VOOB', del:'Аккаунт'};
+const msBody = k => k === 'look' ? msLookHTML() : k === 'lang' ? langCardHTML() : k === 'rest' ? REST.card() : k === 'contacts' ? msContactsHTML() : k === 'about' ? msAbtHTML() : msDelHTML();
+function viewMeApp(){
+  const th = {auto:'Как Telegram', light:'Светлая', dark:'Тёмная'}[db.settings.theme] || 'Как Telegram';
+  const ac = (ACCENTS.find(a => a[0] === db.settings.accent) || ACCENTS[5])[1];
+  const lg = (LANGS.find(l => l[0] === curLang()) || LANGS[0])[1];
+  const row = (ic, t, sub, attrs, cls) => `<button type="button" class="lrow${cls || ''}" ${attrs}><span class="lri">${IC(ic, 18)}</span><span class="lrt"><b>${t}</b><small>${sub}</small></span>${IC('chev', 16)}</button>`;
+  const sh = k => `data-act="mssheet" data-k="${k}"`;
+  return msHead('Настройки')
+    + `<div class="card lrows msrows">${row('palette', 'Оформление', `<span>${th}</span> · <span>${ac}</span>`, sh('look'))}${row('globe', 'Язык', `<span>${lg}</span>`, sh('lang'))}${row('clock', 'Таймер отдыха', 'Звук, вибрация, время', sh('rest'))}</div>`
+    + `<div class="card lrows msrows">${row('sparkle', 'Идеи и жалобы', 'Сообщение уйдёт разработчику', 'data-act="fbopen"')}${row('link', 'Контакты', 'Telegram, Instagram и другие', sh('contacts'))}${row('user', 'О VOOB', 'Кто и как его делает', sh('about'))}</div>`
+    + `<div class="card lrows msrows">${row('export', 'Копия данных', 'Скопировать резервную копию', 'data-act="copy"')}${isDeleting() ? row('trash', 'Аккаунт', 'Ждёт удаления, можно отменить', sh('del'), ' red') : row('trash', 'Удалить аккаунт', 'С отсрочкой 7 дней', sh('del'), ' red')}</div>`
+    + `<div class="foot">VOOB <a data-act="creator">by BGASHEV</a> · ${APP.split(' ').pop()}</div>`;
+}
+/* открытая шторка настроек обновляется вместе с приложением (тема, язык, переключатели) */
+function msSync(){
+  if (!sheetCtx || sheetCtx.type !== 'mset') return;
+  const box = $('#sheet .ms-s'); if (!box) return;
+  const html = msBody(sheetCtx.k); if (box._h === html) return;
+  box._h = html; morphSoft(box, html); setTimeout(segSlide, 0);
+}
+function viewMeSettings(){
+  const p = db.profile, g = G(), name = displayName(), photo = (tgUser && FR.ph.get(+tgUser.id)) || (tgUser && tgUser.photo_url);
+  const age = ageOf(p.birth), kg = currentWeight(), hgt = +p.height || 0, b = bmiOf(kg, hgt), bmr = bmrOf(kg, hgt, age, p.sex);
+  const lv = myLevel();
+  let h = '';                                        // v1.438: PRO — под профилем и промокодом
+  h += '<!--M1-->';
+  h += `<div class="prof pc"><div class="pcfx" aria-hidden="true">${myBg() ? bgFx(myBg()) : '<i class="a"></i><i class="b"></i><i class="c"></i>'}</div><i class="pcw" aria-hidden="true"></i><i class="pcw r2" aria-hidden="true"></i><div class="pcs" aria-hidden="true"></div><div class="ava${frameCls((db.settings || {}).frame || '', lv.level)}"><div class="fi">${photo ? `<img src="${esc(photo)}" alt="">` : esc((name[0] || 'S').toUpperCase())}</div><span class="lvb${tierOf(lv.level).idx ? ' tg' : ''}" data-t="${tierOf(lv.level).idx}">${lv.level}</span></div>
+    <div class="pcwho" style="min-width:0"><h1 class="nmrow" style="font-size:22px"><span class="nm">${esc(name || 'Гость')}</span>${tgUser ? bdgHTML(tgUser.id, 20) : ''}</h1>${tgUser ? creatorHTML(tgUser.id) : ''}<div class="prof-act">${tgUser ? socialsHTML(tgUser.id, true) : ''}</div></div><button type="button" class="pcr" data-act="persopen" aria-label="Персонализация"><span class="pct">Персонализация<small><span class="n">свой стиль профиля</span><span class="h">вот так это выглядит</span></small></span><span class="pco" aria-hidden="true"><i class="pk"></i><i class="pk b"></i><span class="pcc">${IC('sparkle', 18)}</span></span></button></div>${inTG ? '' : `<div class="prof-sync">${syncHTML()}</div>`}`;
+  // v1.1285: «Смотреть как без PRO» убрано — PRO у всех
+  // v1.1299: плашка «Промокод» убрана — всё и так открыто у всех
+  // v1.436 · М2: оформление
+  h += msPerstHTML(lv, name, photo);
+  if (inTG) h += socEditHTML();
+  // v1.447: «Мои подарки» и «Достижения» убраны из настроек — они показываются в самом профиле выше
+  h += handleCard();
+  h += msAboutMeHTML();
+  h += '<!--M2-->';
+  h += msLookHTML();
+  h += langCardHTML();
+  h += REST.card();
+  if (inTG) h += msPrivHTML();
+  h += msContactsHTML();
   if (inTG) h += `<div class="card lrows"><button type="button" class="lrow" data-act="fbopen"><span class="lri">${IC('sparkle', 18)}</span><span class="lrt"><b>Идеи и жалобы</b><small>Сообщение уйдёт разработчику</small></span>${IC('chev', 16)}</button></div>`;
   h += `<div class="card lrows"><button type="button" class="lrow" data-act="copy"><span class="lri">${IC('export', 18)}</span><span class="lrt"><b>Копия данных</b><small>Скопировать резервную копию</small></span>${IC('chev', 16)}</button></div>`;
   if (inWeb) h += hkCardHTML();
   h += '<!--M3-->';
   if (inWebApp) { h += `<div class="card gsc" id="gs-card"><span class="gsc-ic"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span><div class="gsc-t" id="gs-state"><b>Вход через Google</b><small>Загрузка…</small></div><div class="gsc-a"><button type="button" class="btn small gsc-b" id="gs-link" data-act="gslink" hidden>Привязать</button><button type="button" class="btn ghost small gsc-b" id="gs-unl" data-act="gsunlink" hidden>Отвязать</button></div></div>`; setTimeout(gsMount, 0); }
   if (inWebApp) { h += `<div class="card gsc psc" id="ps-card"><span class="gsc-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor"/></svg></span><div class="gsc-t" id="ps-state"><b>Вход по паролю</b><small>Загрузка…</small></div><div class="gsc-a ps-a"><button type="button" class="btn small gsc-b" id="ps-set" data-act="psset" hidden>Задать</button><button type="button" class="btn ghost small gsc-b" id="ps-del" data-act="psdel" hidden>Удалить</button></div></div>`; setTimeout(psMount, 0); }
-  h += `<div class="card abt"><div class="abi"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="abg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient><radialGradient id="abr"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".5"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="190" fill="url(#abr)"/><g transform="rotate(-6 200 200)"><rect x="120" y="50" width="160" height="300" rx="30" fill="var(--bg)" stroke="var(--border)" stroke-width="3"/><rect x="136" y="84" width="128" height="40" rx="12" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-dasharray="6 6" class="ab-ds"/><circle cx="200" cy="205" r="42" fill="none" stroke="url(#abg)" stroke-width="7" stroke-dasharray="190 80" stroke-linecap="round" class="ab-sp"/><text x="200" y="213" text-anchor="middle" fill="var(--text)" font-size="22" font-weight="800" font-family="system-ui">1:30</text><rect x="148" y="272" width="104" height="30" rx="12" fill="var(--accent)" class="ab-pu"/><rect x="148" y="312" width="104" height="14" rx="7" fill="none" stroke="var(--border)" stroke-dasharray="4 5"/></g><g class="ab-bob"><g transform="translate(290 270) rotate(40)"><rect x="-8" y="-70" width="16" height="84" rx="4" fill="var(--text)"/><polygon points="-8,14 8,14 0,34" fill="#f472b6"/><rect x="-8" y="-70" width="16" height="12" rx="4" fill="#8b5cf6"/></g></g><path d="M318 330c-20 6-40 4-58-8" fill="none" stroke="#f472b6" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 7"/></svg></div><div class="abx"><div class="abe">О проекте</div><b>Сделано одним человеком</b><p>Без команды и инвесторов. Идеи, дизайн и каждая мелочь придуманы вручную, код написан вайбкодингом вместе с ИИ.</p></div></div>`;
+  h += msAbtHTML();
   if (inWebApp) h += `<button type="button" class="btn ghost web-out" data-act="weblogout">Выйти из этого браузера</button>`;
-  if (inTG) h += isDeleting() ? `<div class="card dz"><h3>${IC('trash')}Аккаунт</h3><div class="cap" style="margin:-6px 0 12px">Удаление запланировано на ${fmtDate(dn(String(PROM.st.del_at).slice(0, 10)))}. До этого дня его можно отменить.</div>
-    <button type="button" class="btn dz-b ok" data-act="delopen">${IC('sun', 16)}Отменить удаление</button></div>`
-    : `<div class="card dz"><h3>${IC('trash')}Аккаунт</h3><div class="cap" style="margin:-6px 0 12px">Удалить аккаунт и все данные из VOOB. Аккаунт отключится сразу, а удалится через 7 дней — до этого срока удаление можно отменить. Нужен код из Telegram-бота.</div>
-    <button type="button" class="btn dz-b" data-act="fzopen" data-v="delete">${IC('trash', 16)}Удалить аккаунт</button></div>`;
+  if (inTG) h += msDelHTML();
   h += `<div class="foot">VOOB <a data-act="creator">by BGASHEV</a> · ${APP.split(' ').pop()}</div>`;
   if (!inWeb) return h.replace(/<!--M\d-->/g, '');
   const q1 = h.split('<!--M1-->'), q2 = q1[1].split('<!--M2-->'), q3 = q2[1].split('<!--M3-->');
@@ -10407,7 +10489,7 @@ function morphEl(o, n){
 }
 function meNav(cls){   // v1.484: плавный «пуш» между профилем и настройками, как в iOS
   window.scrollTo(0, 0); _rTab = null; _navT = performance.now(); render();
-  const v = $('#view'); v.classList.remove('nav-in', 'nav-out'); void v.offsetWidth; v.classList.add(cls);
+  const v = $('#view'); v.classList.remove('nav-in', 'nav-out', 'me-up'); void v.offsetWidth; v.classList.add(cls);
   setTimeout(() => v.classList.remove(cls), 1000);
 }
 /* v1.639: «ползунок» переключателей (7 дней · 30 дней · …) — плавно переезжает на новое место, а не пропадает и появляется */
@@ -10505,6 +10587,7 @@ function hdrSync(){
 }
 window.addEventListener('scroll', () => { if (_hdr || S.fprof || S.tab === 'me') hdrSync(); }, {passive:true});
 function render(){
+  msSync();
   if (S.tab === 'shop') S.tab = 'home';   // v1.1285: раздела «Магазин» больше нет
   if (inWeb && inTG && S.tab === 'me' && !S.meSet && !S.pers && !S.fprof) S.tab = 'home';   // v1.637 WEB: «Я» и «Главная» — одна страница
   const html = S.fprof ? viewFProf() : S.app ? AX.view() : VIEWS[S.tab](), v = $('#view'), rkey = S.fprof ? 'fp' : S.app ? 'app' : S.tab;
@@ -14700,7 +14783,9 @@ const ACT = {
   delopen: () => openRestore(),
   delrestore: () => doRestore(),
   webset: () => { if (S.tab === 'me' && S.meSet) return; S.fprof = null; ACT.meset(); },
-  meset: () => { hap.tap(); if (inWeb && S.tab !== 'me') { S.tab = 'me'; if (S.fprof) S.fprof = null; } S.meSet = true; meNav('nav-in'); },
+  meset: () => { hap.tap(); if (inWeb && S.tab !== 'me') { S.tab = 'me'; if (S.fprof) S.fprof = null; } S.meSet = true; S.meSub = 'app'; meNav('nav-in'); },
+  meedit: () => { hap.tap(); S.meSet = true; S.meSub = 'me'; meNav('me-up'); },
+  mssheet: el => { hap.tap(); const k = el.dataset.k; openSheet(`<div class="mss"><h2>${MS_T[k]}</h2><div class="ms-s"></div></div>`, {type:'mset', k}); const box = $('#sheet .ms-s'); box._h = msBody(k); box.innerHTML = box._h; setTimeout(segSlide, 0); },
   mesback: () => { hap.tap(); S.meSet = false; S.pers = false; meNav('nav-out'); },
   pzpick: el => { const k = el.dataset.k, v = el.dataset.v, cur = pzCur(); S.pzp = S.pzp || {};
     if (k === 'kt') { const was = S.pzp.fr === v && S.pzp.bg === v; delete S.pzp.fr; delete S.pzp.bg; if (!was) { if (cur.fr !== v) S.pzp.fr = v; if (cur.bg !== v) S.pzp.bg = v; } S.pzH = null; hap.tap(); pzUpdate(); return; } if (v === cur[k] && !(k in S.pzp)) { hap.tap(); return; } if (S.pzp[k] === v || v === cur[k]) delete S.pzp[k]; else S.pzp[k] = v; S.pzH = null; hap.tap(); pzUpdate(); },
