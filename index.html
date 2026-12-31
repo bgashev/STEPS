@@ -660,7 +660,7 @@ html:not(.web) #sw.open.pre #sheet:not(.top){transform:translateY(105%)}html:not
 .gei-ic{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--on-accent,#fff);background:var(--accent);box-shadow:0 8px 22px -8px var(--accent)}
 .gei-bolts{display:flex;gap:6px;margin-bottom:12px}
 .gei-bolts i{flex:1;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--surface2);color:var(--muted);opacity:.55}
-.gei-bolts i.on{opacity:1;background:color-mix(in srgb,var(--accent) 16%,var(--surface2));color:var(--accent);animation:geib .4s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:calc(var(--i)*60ms + 120ms)}
+.gei-bolts .ebolt{width:18px;height:18px;fill:currentColor}.gei-bolts i.on{opacity:1;background:color-mix(in srgb,#FFC53D 16%,var(--surface2));color:#F5B21F;animation:geib .4s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:calc(var(--i)*60ms + 120ms)}
 @keyframes geib{from{opacity:0;transform:scale(.6)}}
 .gei-l{list-style:none;margin:0;padding:4px 14px;border-radius:16px;background:var(--surface2);border:1px solid var(--border)}
 .gei-l li{display:flex;gap:12px;align-items:flex-start;padding:10px 0}
@@ -669,7 +669,10 @@ html:not(.web) #sw.open.pre #sheet:not(.top){transform:translateY(105%)}html:not
 .gei-l b{display:block;font-size:13.5px}
 .gei-l p{margin:1px 0 0;font-size:12.5px;line-height:1.35;color:var(--muted)}
 .gei-ok{display:block;width:auto;min-width:160px;margin:14px auto 0}
-.gen i{display:inline-flex;color:var(--border)}.gen i.on{color:var(--accent)}.gen b{margin-left:4px;color:var(--text)}
+.gen i{display:inline-flex}.gen b{margin-left:5px;color:var(--text)}
+.ebolt{width:16px;height:16px;fill:var(--off);stroke:none;display:block}.gen i.on .ebolt{fill:#FFC53D;filter:drop-shadow(0 0 4px rgba(255,188,45,.55))}
+html[data-mode="light"] .gen i.on .ebolt{fill:#F0A000;filter:none}
+.card.ebar{display:flex;align-items:center;gap:12px;width:fit-content;max-width:100%;padding:11px 17px;border-radius:999px}.ebar .gen{gap:3px}.ebar .ebolt{width:21px;height:21px}.ebar .gen b{font-size:15px;margin-left:8px}
 .gpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .gp{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border-radius:16px;border:1px solid var(--border);background:var(--surface2);color:var(--text);transition:transform .12s}
 .gp i{font-style:normal;font-size:12px;color:var(--muted)}
@@ -6339,7 +6342,7 @@ window.UNG = UNG;
 <script>
 'use strict';
 /* ============================================================ основа ==== */
-const APP = 'VOOB (by BGASHEV) Mini App v1.1309';
+const APP = 'VOOB (by BGASHEV) Mini App v1.1310';
 const API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/STEPS';
 const FEED_API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/voob-feed';   // лента друзей и лайки (v1.420)
 /* v1.694: WEB — возврат с 404.html (GitHub Pages) на нужный адрес, например /friends */
@@ -7705,9 +7708,11 @@ function openGiftView(k, who){
     <b class="gvt">${esc(ttl)}</b>${meta ? `<div class="gvm">${meta}</div>` : ''}<div class="gvh">нажми, чтобы закрыть</div>`;
   document.body.appendChild(z); hap.imp();
 }
+// v1.1310: своя «сплошная» молния — читается лучше контурной
+const BOLT = '<svg class="ebolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 2.1 4.5 13.2c-.45.55-.06 1.38.65 1.38h4.9l-1.3 6.700c-.17.86.92 1.37 1.47.68l9.280-11.200c.45-.55.06-1.38-.65-1.38h-5.050l1.270-6.590c.17-.86-.920-1.370-1.470-.690z"/></svg>';
 function energyHTML(en, tap){
   if (!en) return '';
-  return `<${tap ? 'button type="button" data-act="geninfo" aria-label="Что такое энергия"' : 'span'} class="gen${tap ? ' tap' : ''}" title="${tap ? 'Что такое энергия' : 'Подарков в этом месяце'}">${Array.from({length:en.total}, (_, i) => `<i class="${i < en.left ? 'on' : ''}">${IC('bolt', 13)}</i>`).join('')}<b>${en.left}/${en.total}</b></${tap ? 'button' : 'span'}>`;
+  return `<${tap ? 'button type="button" data-act="geninfo" aria-label="Что такое энергия"' : 'span'} class="gen${tap ? ' tap' : ''}" title="${tap ? 'Что такое энергия' : 'Подарков в этом месяце'}">${Array.from({length:en.total}, (_, i) => `<i class="${i < en.left ? 'on' : ''}">${BOLT}</i>`).join('')}<b>${en.left}/${en.total}</b></${tap ? 'button' : 'span'}>`;
 }
 function openGiftInbox(){
   const p = (GIFTS_IN && GIFTS_IN.pending) || []; if (!p.length) return;
@@ -8476,9 +8481,11 @@ function viewFriends(){
   { const en = d.gift_energy, mg = d.my_gifts || {};
     // компактная строка: витрина подарков — только в профиле человека (v1.420)
     const pn = (mg.pending || []).length;
-    h += `<div class="card" style="padding:12px 16px"><div class="row" style="justify-content:space-between;align-items:center;gap:10px">
+    const wait = pn ? `<button class="btn primary small" data-act="ginbox">${IC('gift', 14)}Ждут ${pn}</button>` : '';
+    if (inWeb) h += `<div class="card" style="padding:12px 16px"><div class="row" style="justify-content:space-between;align-items:center;gap:10px">
       <h3 style="margin:0;white-space:nowrap">${IC('gift')}Подарки <span class="cap" style="font-weight:600">${(mg.kinds || []).length}/${GIFT_ALL.length}</span></h3>
-      ${pn ? `<button class="btn primary small" data-act="ginbox">${IC('gift', 14)}Ждут ${pn}</button>` : energyHTML(en, true)}</div></div>`; }
+      ${pn ? `<button class="btn primary small" data-act="ginbox">${IC('gift', 14)}Ждут ${pn}</button>` : energyHTML(en, true)}</div></div>`;
+    else if (en || pn) h += `<div class="card ebar">${energyHTML(en, true)}${wait}</div>`; }
   if (fr.length) {
     const people = fr.map(f => [f, false]).concat([[d.me, true]]).sort((a, b) => (mxp(b[0]) - mxp(a[0])) || (pm(b[0]) - pm(a[0])) || (b[1] - a[1]));
     const mx = Math.max(1, ...people.map(p => mxp(p[0])));
@@ -14774,7 +14781,8 @@ function actsHTML0(){
     + `<span class="ai"${CX.ai(k)}>${IC(k, 24)}</span>${CX.ed(k)}<span class="al"${CX.tn(k)}>${l}</span>${ok ? CX.em(k) : '<em>в разработке</em>'}</button>`).join('');
 }
 const ACT = {
-  tab: el => { if (S.app) { AX.leave(); _rTab = null; } if (S.fprof) { S.fprof = null; _rTab = null; if (!sheetCtx) { try { if (ver('6.1')) tg.BackButton.hide(); } catch (e) {} } } if (S.tab !== el.dataset.tab || _rTab === null) { S.tab = el.dataset.tab; S.meSet = false; S.pers = false; fabMini(false); fabY = 0; render(); window.scrollTo(0, 0); hap.tap(); if (S.tab === 'friends') { FR_TAB_T = performance.now(); if (!FR.data || Date.now() - (FR.at || 0) > 20000) loadFriends(); } } },
+  tab: el => { if (el.dataset.tab === 'me' && S.tab === 'me' && S.meSet && !S.fprof && !S.app) { ACT.mesback(); return; }   // v1.1310: повторный тап по «Я» — шаг назад в профиль
+    if (S.app) { AX.leave(); _rTab = null; } if (S.fprof) { S.fprof = null; _rTab = null; if (!sheetCtx) { try { if (ver('6.1')) tg.BackButton.hide(); } catch (e) {} } } if (S.tab !== el.dataset.tab || _rTab === null) { S.tab = el.dataset.tab; S.meSet = false; S.pers = false; fabMini(false); fabY = 0; render(); window.scrollTo(0, 0); hap.tap(); if (S.tab === 'friends') { FR_TAB_T = performance.now(); if (!FR.data || Date.now() - (FR.at || 0) > 20000) loadFriends(); } } },
   goalq: () => { hap.tap(); gqSheet(); },
   gqskip: () => { hap.tap(); lsSet('gq_skip', '1'); render(); },
   gqpick: el => { hap.tap(); GQ.g = el.dataset.g; gqSheet(); },
@@ -14899,7 +14907,7 @@ const ACT = {
   geninfo: () => { hap.tap(); const en = (FR.data && FR.data.gift_energy) || {left: 0, total: isPro() ? 5 : 3}, pro = isPro();
     const row = (ic, t, d) => `<li><span>${IC(ic, 16)}</span><div><b>${t}</b><p>${d}</p></div></li>`;
     openSheet(`<div class="gei"><div class="gei-h"><span class="gei-ic">${IC('bolt', 20)}</span><div><h2>Энергия подарков</h2><div class="cap">Сейчас: ${en.left} из ${en.total}</div></div></div>
-      <div class="gei-bolts" aria-hidden="true">${Array.from({length: en.total}, (_, i) => `<i class="${i < en.left ? 'on' : ''}" style="--i:${i}">${IC('bolt', 16)}</i>`).join('')}</div>
+      <div class="gei-bolts" aria-hidden="true">${Array.from({length: en.total}, (_, i) => `<i class="${i < en.left ? 'on' : ''}" style="--i:${i}">${BOLT}</i>`).join('')}</div>
       <ul class="gei-l">${row('gift', '1 молния = 1 подарок', 'Премиум-подарок стоит 2 молнии.')}${row('clock', '5 в месяц', 'Запас полный снова 1-го числа.')}${row('sparkle', 'Другу +100 очков', 'За премиум +200. Если такого подарка у него ещё не было.')}</ul>
       <button type="button" class="btn primary gei-ok" data-act="close">Понятно</button></div>`); },
   gexp: el => { const w = el.closest('.gwrap'); if (!w) return; hap.tap(); w.classList.toggle('open');
