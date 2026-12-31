@@ -672,7 +672,8 @@ html:not(.web) #sw.open.pre #sheet:not(.top){transform:translateY(105%)}html:not
 .gen i{display:inline-flex}.gen b{margin-left:5px;color:var(--text)}
 .ebolt{width:16px;height:16px;fill:var(--off);stroke:none;display:block}.gen i.on .ebolt{fill:#FFC53D;filter:drop-shadow(0 0 4px rgba(255,188,45,.55))}
 html[data-mode="light"] .gen i.on .ebolt{fill:#F0A000;filter:none}
-.card.ebar{display:flex;align-items:center;gap:12px;width:fit-content;max-width:100%;padding:11px 17px;border-radius:999px}.ebar .gen{gap:3px}.ebar .ebolt{width:21px;height:21px}.ebar .gen b{font-size:15px;margin-left:8px}
+.ebar{display:inline-flex;flex:none;margin-left:auto;padding:6px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--border)}.ebar .gen{gap:1px}.ebar .ebolt{width:14px;height:14px}.ebar .gen b{margin-left:5px;font-size:12px}
+.ewait{display:flex;margin:0 0 12px}
 .gpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .gp{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border-radius:16px;border:1px solid var(--border);background:var(--surface2);color:var(--text);transition:transform .12s}
 .gp i{font-style:normal;font-size:12px;color:var(--muted)}
@@ -6342,7 +6343,7 @@ window.UNG = UNG;
 <script>
 'use strict';
 /* ============================================================ основа ==== */
-const APP = 'VOOB (by BGASHEV) Mini App v1.1310';
+const APP = 'VOOB (by BGASHEV) Mini App v1.1311';
 const API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/STEPS';
 const FEED_API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/voob-feed';   // лента друзей и лайки (v1.420)
 /* v1.694: WEB — возврат с 404.html (GitHub Pages) на нужный адрес, например /friends */
@@ -7773,7 +7774,7 @@ function openGiftPicker(id){
   if (inWeb && window.innerWidth >= 900) return openGiftPickerWeb(f, en, has, pro);
   // v1.1308: пояснение показываем один раз, дальше — по «i» у заголовка
   let hint = true; try { hint = !localStorage.getItem('voob_ghint'); localStorage.setItem('voob_ghint', '1'); } catch (e) {}
-  openSheet(`<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:10px"><div class="ghh"><h2>Подарить: ${esc(f.name)}</h2><button type="button" class="ghi" data-act="ghint" aria-expanded="${hint}" aria-label="Как это работает">i</button></div>${energyHTML(en)}</div>
+  openSheet(`<div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px"><div class="ghh"><h2>Подарить: ${esc(f.name)}</h2><button type="button" class="ghi" data-act="ghint" aria-expanded="${hint}" aria-label="Как это работает">i</button></div><span class="ebar">${energyHTML(en)}</span></div>
     <div class="ghx${hint ? ' on' : ''}"><div><div class="ght">${IC('bolt', 18)}<b>1 энергия</b><small>обычный · премиум 2</small></div><div class="ght"><s></s><b>Точка</b><small>уже есть у друга</small></div><div class="ght">${IC('sparkle', 18)}<b>+100 очков</b><small>другу за новый вид</small></div></div></div>
     ${en.left ? '' : '<div class="cap" style="margin-bottom:12px">Энергия кончилась — новые подарки с 1-го числа.</div>'}
     <div class="gpick">` + GIFT_KEYS.filter(k => k !== 'pro').map(k => `<button type="button" class="gp${has.has(k) ? ' has' : ''}" data-act="gsend" data-id="${id}" data-k="${k}"${en.left ? '' : ' disabled'}><span class="gi">${giftArt(k)}</span><i>${GIFT_T[k][1]}</i></button>`).join('') + `</div>
@@ -8485,7 +8486,7 @@ function viewFriends(){
     if (inWeb) h += `<div class="card" style="padding:12px 16px"><div class="row" style="justify-content:space-between;align-items:center;gap:10px">
       <h3 style="margin:0;white-space:nowrap">${IC('gift')}Подарки <span class="cap" style="font-weight:600">${(mg.kinds || []).length}/${GIFT_ALL.length}</span></h3>
       ${pn ? `<button class="btn primary small" data-act="ginbox">${IC('gift', 14)}Ждут ${pn}</button>` : energyHTML(en, true)}</div></div>`;
-    else if (en || pn) h += `<div class="card ebar">${energyHTML(en, true)}${wait}</div>`; }
+    else if (pn) h += `<div class="ewait">${wait}</div>`; }
   if (fr.length) {
     const people = fr.map(f => [f, false]).concat([[d.me, true]]).sort((a, b) => (mxp(b[0]) - mxp(a[0])) || (pm(b[0]) - pm(a[0])) || (b[1] - a[1]));
     const mx = Math.max(1, ...people.map(p => mxp(p[0])));
