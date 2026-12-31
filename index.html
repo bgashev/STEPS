@@ -819,7 +819,7 @@ html[data-mode="light"] .perst:active .perst-go{background:#fff;color:#17151d}
 /* v1.454: под док-панелью — плавное «таяние» контента: размытие нарастает к низу, сверху переходит в ничто */
 body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(104px + env(safe-area-inset-bottom));z-index:8;pointer-events:none;
   background:linear-gradient(to bottom,transparent 0,color-mix(in srgb,var(--bg) 55%,transparent) 55%,color-mix(in srgb,var(--bg) 92%,transparent) 100%)}
-@supports (backdrop-filter:blur(1px)){body::after{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+@supports (backdrop-filter:blur(1px)){body::after{
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 70%);mask-image:linear-gradient(to bottom,transparent 0,#000 70%)}}
 #tabs .tbi{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px) / 5);border-radius:26px;background:var(--accent-soft);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);transform:translateX(calc(var(--ti,0) * 100%));transition:transform .42s cubic-bezier(.3,1.4,.5,1)}
 .tab{position:relative;z-index:1;max-width:none;gap:2px;font-size:10.5px;padding:6px 0 4px;border-radius:26px}
@@ -830,7 +830,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(104px 
 .tab.on .ti{transform:scale(1.12)}
 .tab:active .ti{transform:scale(.88)}
 /* v1.822: док «капля» (матовое стекло, пружина, перетаскивание) — только мобильная версия */
-html:not(.web) #tabs{background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 70%,transparent),color-mix(in srgb,var(--surface) 55%,transparent));touch-action:pan-y;
+html:not(.web) #tabs{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 90%,transparent),color-mix(in srgb,var(--surface) 84%,transparent));touch-action:pan-y;
   border-color:transparent;box-shadow:0 14px 40px rgba(0,0,0,.3),inset 1px 1px 1px -.5px rgba(255,255,255,.22),inset -1px -1px 1px -.5px rgba(255,255,255,.08)}
 html[data-mode=light]:not(.web) #tabs{box-shadow:0 12px 34px rgba(30,30,60,.16),inset 1px 1px 1px -.5px rgba(255,255,255,.8),inset -1px -1px 1px -.5px rgba(255,255,255,.4)}
 html:not(.web) #tabs .tbi{left:0;top:0;bottom:auto;right:auto;width:76px;height:54px;transition:none;transform:none;will-change:transform;
@@ -1443,7 +1443,7 @@ html.web #view .fp2 .me-r>.btn{width:auto!important;justify-self:start;display:i
 /* v1.698: WEB · профиль другого человека — плашки с той же прозрачностью и размытием, что у боковой панели */
 html.web #view .fp2 .card,html.web #view .fp2 .wk,html.web #view .fp2 .hero:not(.hbg){background:color-mix(in srgb,var(--surface) 70%,transparent)!important;-webkit-backdrop-filter:blur(34px) saturate(1.4);backdrop-filter:blur(34px) saturate(1.4);border:1px solid var(--border);box-shadow:0 24px 60px -24px rgba(0,0,0,.4),0 2px 10px rgba(0,0,0,.08)}
 /* v1.1256: телефон · недельная плашка профиля — прозрачность и размытие как у боковой панели в WEB */
-html:not(.web) .wk{background:color-mix(in srgb,var(--surface) 70%,transparent);-webkit-backdrop-filter:blur(34px) saturate(1.4);backdrop-filter:blur(34px) saturate(1.4);border:1px solid var(--border);box-shadow:0 24px 60px -24px rgba(0,0,0,.4),0 2px 10px rgba(0,0,0,.08)}
+html:not(.web) .wk{background:color-mix(in srgb,var(--surface) 70%,transparent);border:1px solid var(--border);box-shadow:0 24px 60px -24px rgba(0,0,0,.4),0 2px 10px rgba(0,0,0,.08)}
 /* v1.671: WEB · карточка друга «Неделя в столбиках» */
 html.web .fc4{flex-direction:column;align-items:stretch;gap:12px;padding:14px 16px;border-radius:22px;transition:transform .35s cubic-bezier(.3,1.3,.5,1),box-shadow .35s,border-color .3s}
 html.web .fc4:hover{transform:translateY(-3px);box-shadow:0 18px 34px -18px rgba(0,0,0,.7)}
@@ -2777,6 +2777,9 @@ html.web #view.nav-in,html.web #view.nav-out{animation:navFade .4s ease-out back
   -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
   background:linear-gradient(to bottom,transparent 0,color-mix(in srgb,var(--bgt,var(--bg)) 14%,transparent) 14%,color-mix(in srgb,var(--bgt,var(--bg)) 32%,transparent) 32%,color-mix(in srgb,var(--bgt,var(--bg)) 48%,var(--bg)) 52%,color-mix(in srgb,var(--bgt,var(--bg)) 56%,var(--bg)) 76%,color-mix(in srgb,var(--bgt,var(--bg)) 62%,var(--bg)) 100%);
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.12) 16%,rgba(0,0,0,.4) 38%,rgba(0,0,0,.75) 64%,#000 100%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.12) 16%,rgba(0,0,0,.4) 38%,rgba(0,0,0,.75) 64%,#000 100%)}
+/* v1.1298: на телефоне без размытия под шапкой профиля; рамки и фоны крутятся только пока видны */
+html:not(.web) .hero.hbg::after{-webkit-backdrop-filter:none;backdrop-filter:none}
+.offv,.offv *,.offv::before,.offv::after,.offv *::before,.offv *::after{animation-play-state:paused!important}
 /* карточка друга (шторка): низ растворяется в цвет шторки, а не обрывается */
 #sheet .hero.hbg::after{background:linear-gradient(to bottom,transparent 0,color-mix(in srgb,var(--bgt,var(--bg)) 18%,transparent) 14%,color-mix(in srgb,var(--bgt,var(--bg)) 34%,transparent) 30%,color-mix(in srgb,var(--bgt,var(--bg)) 36%,var(--bg)) 52%,color-mix(in srgb,var(--bgt,var(--bg)) 14%,var(--bg)) 78%,var(--bg) 100%)}
 /* фон профиля продолжается вниз по странице: не цвет темы, а тот же оттенок, плавно растворяющийся */
@@ -2938,11 +2941,8 @@ body.frozen .stp .sb{opacity:.45}
 /* v1.498: верх шапки профиля с фоном — всегда чёрный (и на светлой, и на тёмной теме), плавно переходит в фон */
 #view .hero.hbg>.hbgfx::after{content:"";position:absolute;left:0;right:0;top:0;height:calc(96px + var(--tg-content-safe-area-inset-top,0px) + var(--tg-safe-area-inset-top,0px));pointer-events:none;
   background:linear-gradient(to bottom,#000 0,#000 58%,rgba(0,0,0,.55) 80%,rgba(0,0,0,0) 100%)}
-/* v1.1293: фон профиля раскрывается кругом от аватара — сразу во весь экран, без сдвига и полупрозрачной мути.
-   Прежде вся шапка въезжала сбоку: её кадры «hbin» совпали по имени с кадрами «Привычек». */
-#view .hero.hbg:not(.bgpv){--iris:calc(116px + var(--tg-content-safe-area-inset-top,0px) + var(--tg-safe-area-inset-top,0px))}
-/* v1.1295: один круг на всё — фон, подложка под карточками и сама шапка открываются разом; отдельных проявлений нет, поэтому нечему выскакивать следом */
-#view .hero.hbg:not(.bgpv){animation:heroIris .95s cubic-bezier(.62,.02,.2,1) backwards}
+/* v1.1298: фон профиля просто мягко проявляется — без круга и прыжка аватара */
+#view .hero.hbg:not(.bgpv){animation:heroFade .45s ease backwards}
 #view .hero.hbg:not(.bgpv)>.hbgfx,#view .hero.hbg:not(.bgpv)::before{animation:none}
 #view .hero.hbg:not(.bgpv)::after{-webkit-backdrop-filter:none;backdrop-filter:none;animation:none}
 /* v1.1296: «Друзья» и «Настройки» с первого кадра такие же, как в конце: размытие iOS включала только после круга */
@@ -2950,9 +2950,7 @@ body.frozen .stp .sb{opacity:.45}
 #view .hero.hbg .fchipb.ld::after{content:none}
 /* v1.1296: «глитч» дёргает цветной слой вбок — берём его с запасом, чтобы у краёв не появлялась щель */
 .hbgfx.bg-glitch .c,.hbgfx.bg-corrupt .c{inset:0 -10px}
-#view .hero.hbg:not(.bgpv)>.hero-av{animation:heroAv .9s cubic-bezier(.2,.9,.25,1.25) backwards!important}
-@keyframes heroIris{from{clip-path:circle(0px at 50% var(--iris))}to{clip-path:circle(125vmax at 50% var(--iris))}}
-@keyframes heroAv{from{transform:scale(.62)}}
+@keyframes heroFade{from{opacity:0}}
 /* переходы страницы не трогают шапку с фоном: иначе она сжимается, мутнеет и открывает края */
 #view:is(.nav-in,.nav-out)>.me-prof,#view:is(.nav-in,.nav-out)>.hero.hbg{animation:none!important;will-change:auto}
 #view:is(.nav-in,.nav-out)>.me-prof>.card{animation:navFade .55s ease .15s backwards}
@@ -2961,7 +2959,7 @@ body.frozen .stp .sb{opacity:.45}
 html:not(.web) #view .hero.hbg{--hdc:color-mix(in srgb,var(--bgt,#000) 38%,#07070c)}
 html:not(.web) #view .hero.hbg>.hbgfx::after{background:linear-gradient(to bottom,var(--hdc) 0,color-mix(in srgb,var(--hdc) 82%,transparent) 45%,color-mix(in srgb,var(--hdc) 36%,transparent) 75%,transparent 100%)}
 html:not(.web) #view>.mset-top+.me-prof>.hero.hbg{margin-top:calc(-1 * (var(--tg-content-safe-area-inset-top,0px) + var(--tg-safe-area-inset-top,0px) + 18px) - var(--msh,70px));
-  padding-top:calc(46px + var(--tg-content-safe-area-inset-top,0px) + var(--tg-safe-area-inset-top,0px) + 18px + var(--msh,70px));--iris:calc(116px + var(--tg-content-safe-area-inset-top,0px) + var(--tg-safe-area-inset-top,0px) + var(--msh,70px))}
+  padding-top:calc(46px + var(--tg-content-safe-area-inset-top,0px) + var(--tg-safe-area-inset-top,0px) + 18px + var(--msh,70px))}
 html:not(.web) #view>.mset-top+.me-prof>.hero.hbg>.hbgfx::after{height:calc(96px + var(--tg-content-safe-area-inset-top,0px) + var(--tg-safe-area-inset-top,0px) + var(--msh,70px))}
 html:not(.web) #view>.mset-top+.me-prof>.hero.hbg .fp-del{top:calc(var(--tg-content-safe-area-inset-top,0px) + var(--tg-safe-area-inset-top,0px) + 10px)}
 html:not(.web) .mset-top::before,html:not(.web) .mset-top>b,html:not(.web) .mset-top .ib.round{transition:opacity .25s,color .25s,background-color .25s,border-color .25s}
@@ -2993,11 +2991,9 @@ html.hbg-top:not(.web) #view>.mset-top .ib.round{background:rgba(255,255,255,.14
 #thz.dawn{background:linear-gradient(to bottom,rgba(255,240,196,0) 0,rgba(255,240,196,.8) 3%,rgba(255,176,128,.75) 11%,rgba(120,164,255,.5) 19%,transparent 27%)}
 /* после смены темы размытие у градиентов (шапка настроек сверху, панель вкладок снизу) набирается плавно, а не включается рывком */
 :root.thz-fin .mset-top::before{animation:thzBlurT .8s cubic-bezier(.3,.6,.3,1) both}
-:root.thz-fin body::after{animation:thzBlurB .8s cubic-bezier(.3,.6,.3,1) both}
 /* v1.751 WEB: у верхнего градиента уже есть своя анимация (msgIn). Подмена её на thzBlurT и возврат через 0,9 с перезапускали появление и меняли размытие — градиент моргал; здесь анимация остаётся той же, без перезапуска */
 html.web:root.thz-fin .mset-top::before{animation:msgIn 1.1s cubic-bezier(.22,.7,.2,1) both}
 @keyframes thzBlurT{from{-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}to{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}}
-@keyframes thzBlurB{from{-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}to{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}
 /* v1.493: статус синхронизации — справа в шапке настроек, напротив «Назад»; «VOOB» в плашке PRO читается на светлой теме */
 .mset-top .sync2{margin-left:auto;height:36px;padding:0 10px;border-radius:18px;flex:none}
 .mset-top .sync2.open{padding:0 13px 0 10px}
@@ -6332,7 +6328,7 @@ window.UNG = UNG;
 <script>
 'use strict';
 /* ============================================================ основа ==== */
-const APP = 'VOOB (by BGASHEV) Mini App v1.1297';
+const APP = 'VOOB (by BGASHEV) Mini App v1.1298';
 const API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/STEPS';
 const FEED_API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/voob-feed';   // лента друзей и лайки (v1.420)
 /* v1.694: WEB — возврат с 404.html (GitHub Pages) на нужный адрес, например /friends */
@@ -16912,7 +16908,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) { if (dirty) { clearTimeout(saveTimer); flush(); } if (Object.keys(db.sync.dirty).length) syncNow(); }
   else scheduleSync(200);
 });
-setInterval(() => { if (!document.hidden) syncNow(); }, 15000);   // пока приложение на экране — проверяем облако часто
+setInterval(() => { if (!document.hidden) syncNow(); }, 60000);   // пока приложение на экране — проверяем облако часто
 
 /* ============================================== WEB: вход по QR (v1.550) == */
 /* v1.719: 3D-наклон карточки профиля в сайдбаре */
@@ -17508,7 +17504,9 @@ function fitFrames(root){
   if (!frRO) return;
   (root || document).querySelectorAll('.fav[class*=" fr-"]:not([data-fro]),.ava[class*=" fr-"]:not([data-fro])').forEach(el => { el.dataset.fro = '1'; frRO.observe(el); });
 }
-try { new MutationObserver(() => { if (!fitFrames.t) fitFrames.t = requestAnimationFrame(() => { fitFrames.t = 0; fitFrames(); }); })
+const offIO = window.IntersectionObserver ? new IntersectionObserver(es => { for (const e of es) e.target.classList.toggle('offv', !e.isIntersecting); }, {rootMargin:'120px'}) : null;
+function watchOff(){ if (offIO) document.querySelectorAll('.fav[class*=" fr-"]:not([data-off]),.ava[class*=" fr-"]:not([data-off]),.hbgfx:not([data-off])').forEach(el => { el.dataset.off = '1'; offIO.observe(el); }); }
+try { new MutationObserver(() => { if (!fitFrames.t) fitFrames.t = requestAnimationFrame(() => { fitFrames.t = 0; fitFrames(); watchOff(); }); })
   .observe(document.body, {childList:true, subtree:true}); } catch (e) {}
 /* объявления от команды VOOB: подарок, уведомление, акция */
 let NTC = [], ntcOpen = false;
@@ -19217,7 +19215,7 @@ init();
   const SEL = '#tabs,.card,.hb-sc,.hb-pq.hd,.hb-du,.ax-bt,.ax-gc,.ax-rc,.hero';
   const rm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
   const isOn = () => { try { const v = localStorage.getItem(KEY); return v === null ? !rm : v === '1'; } catch (e) { return !rm; } };
-  let cv = null, cx, W = 0, H = 0, F = [], S = [], raf = 0, last = 0, scanAt = 0, alpha = 0;
+  let cv = null, cx, W = 0, H = 0, F = [], S = [], raf = 0, last = 0, scanAt = 0, alpha = 0, nt = 0, sy = 0;
   const piles = new Map(), PC = new Set(), R = (a, b) => a + Math.random() * (b - a);
   const sprite = (c0, c1) => { const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d'), gr = g.createRadialGradient(16, 16, 0, 16, 16, 15); gr.addColorStop(0, c0); gr.addColorStop(.65, c1); gr.addColorStop(1, 'rgba(220,236,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 32, 32); return c; };
   const DK = sprite('rgba(255,255,255,1)', 'rgba(235,244,255,.75)'), LT = sprite('rgba(128,164,210,1)', 'rgba(150,185,225,.7)');
@@ -19259,11 +19257,12 @@ init();
   function curve(cx, pts){ for (let i = 1; i < pts.length - 1; i++) cx.quadraticCurveTo(pts[i][0], pts[i][1], (pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2); const l = pts[pts.length - 1]; cx.lineTo(l[0], l[1]); }
   function busy(){ try { if (typeof REST !== 'undefined' && REST.cur && REST.cur()) return true; } catch (e) {} return !!document.querySelector('.nt-gm'); }
   function tick(now){
-    raf = requestAnimationFrame(tick); const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+    raf = requestAnimationFrame(tick); if (now - last < 31) return;   /* v1.1298: снег в 30 кадров — телефону вдвое меньше работы */
+    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
     const want = isOn() && !busy() ? 1 : 0; alpha += (want - alpha) * Math.min(1, dt * 3); cx.clearRect(0, 0, W, H);
-    if (!isOn() && alpha < .02) { stop(); return; } PC.forEach(c => { c.style.opacity = alpha < .02 ? 0 : alpha.toFixed(2); }); if (alpha < .02) return;
-    if (now - scanAt > 200) { scanAt = now; scan(); }
-    S = S.filter(s => s.e.isConnected); S.forEach(geom);
+    if (!isOn() && alpha < .02) { stop(); return; } PC.forEach(c => { c.style.opacity = alpha < .02 ? 0 : alpha.toFixed(2); }); if (alpha < .02) { if (!want) nap(); return; }
+    if (now - scanAt > (window.scrollY === sy ? 600 : 200)) { scanAt = now; sy = window.scrollY; scan(); }
+    const had = S.length; S = S.filter(s => s.e.isConnected); if (S.length < had) scanAt = 0; S.forEach(geom);
     const T = now / 1000, light = document.documentElement.dataset.mode === 'light', img = light ? LT : DK, wind = Math.sin(T * .23) * 14 + Math.sin(T * .61) * 6;
     for (const f of F) {
       if (f.dead) continue;
@@ -19283,6 +19282,8 @@ init();
       for (let i = 0; i < N; i++) { const base = MAX * .62 * (.8 + .2 * Math.sin(i * .33 + s.p.s)); if (t[i] < base) t[i] = Math.min(base, t[i] + dt * .16); d[i] += (t[i] - d[i]) * Math.min(1, dt * (d[i] > t[i] + 1 ? 5 : .9)); }
       const c = pile(s), w = s.e.offsetWidth, up = s.inset ? 0 : MAX + 4, h0 = up + MAX + Math.ceil(s.rad * .3) + 4;
       if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h0 * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h0 * dpr); c.style.width = w + 'px'; c.style.height = h0 + 'px'; c.style.left = -s.bl + 'px'; c.style.top = -(up + s.bt) + 'px'; c.style.opacity = alpha.toFixed(2); }
+      /* v1.1298: сугроб перерисовываем, только когда он заметно изменился */
+      let sig = (light ? 1 : 0) + '|' + c.width + '|' + c.height; for (let i = 0; i < N; i += 2) sig += ',' + Math.round(d[i] * 2); if (c.__sig === sig) continue; c.__sig = sig;
       const g2 = c.getContext('2d'); g2.setTransform(dpr, 0, 0, dpr, 0, 0); g2.clearRect(0, 0, w, h0);
       const top = [], bot = [], x0 = s.rad * .35, ww = w - s.rad * .7;
       for (let i = 0; i < N; i++) { const h = (d[Math.max(0, i - 1)] + d[i] * 2 + d[Math.min(N - 1, i + 1)]) / 4 * env(i), x = x0 + ww * i / (N - 1), y = up + corner(x, w, s.rad); if (h > mx) mx = h;
@@ -19296,6 +19297,8 @@ init();
     }
     cx.globalAlpha = 1;
   }
+  /* v1.1298: пока идёт таймер отдыха или игра, снег не считается вовсе; раз в 0,4 с смотрим, не пора ли вернуться */
+  function nap(){ cancelAnimationFrame(raf); raf = 0; nt = setInterval(() => { if (!isOn()) { stop(); return; } if (busy()) return; clearInterval(nt); nt = 0; last = performance.now(); scanAt = 0; raf = requestAnimationFrame(tick); }, 400); }
   /* v1.1247: встряхнул телефон — сугробы сдувает, потом они набираются заново */
   function blow(){
     if (!cv || alpha < .5) return; const dir = Math.random() < .5 ? -1 : 1;
@@ -19330,7 +19333,7 @@ init();
   function askMotion(){ try { if (!tgApp() && window.DeviceMotionEvent && DeviceMotionEvent.requestPermission) DeviceMotionEvent.requestPermission().catch(() => {}); } catch (e) {} }
   document.addEventListener('visibilitychange', () => { if (cv) sense(!document.hidden); });
   function start(){ if (cv) return; cv = document.createElement('canvas'); cv.id = 'snowfx'; cv.setAttribute('aria-hidden', 'true'); cv.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9000'; document.body.appendChild(cv); cx = cv.getContext('2d'); alpha = 0; last = performance.now(); scanAt = 0; F = []; size(); raf = requestAnimationFrame(tick); sense(true); }
-  function stop(){ sense(false); cancelAnimationFrame(raf); if (cv) cv.remove(); cv = null; PC.forEach(c => c.remove()); PC.clear(); S = []; F = []; piles.clear(); }
+  function stop(){ sense(false); cancelAnimationFrame(raf); clearInterval(nt); nt = 0; if (cv) cv.remove(); cv = null; PC.forEach(c => c.remove()); PC.clear(); S = []; F = []; piles.clear(); }
   addEventListener('resize', size);
   document.addEventListener('pointerdown', ev => { if (!cv) return; for (const s of S) { if (s.e.id === 'tabs' || !s.e.contains(ev.target) || !s.x) continue; const d = s.p.d; for (let i = 2; i < N - 2; i += 2) if (d[i] * env(i) > 2) F.push({x:s.x + s.w * i / (N - 1) + R(-3, 3), y:s.edge(i) + 4, z:.8, p:R(0, 7), r:R(2, 3.6), sp:R(90, 180), once:1}); s.p.t.fill(0); d.forEach((v, i) => d[i] = v * .15); break; } if (F.length > 320) F.splice(0, F.length - 320); }, true);
   /* v1.1248: WEB — плашка «Пейзаж»: внутри всегда идёт снег, при включении вырастает зимний пейзаж */
@@ -19345,6 +19348,7 @@ init();
   function loop(){
     if (craf) return; let L = [], prev = performance.now(), mix = null, wait = 0;
     const step = now => {
+      if (now - prev < 31) { craf = requestAnimationFrame(step); return; }
       const el = document.querySelector('.snw'); if (!el) { if (++wait > 30) { craf = 0; return; } craf = requestAnimationFrame(step); return; } wait = 0;
       const c = el.querySelector('canvas'), w = c.clientWidth, h = c.clientHeight, dt = Math.min(.05, (now - prev) / 1000 || 0); prev = now;
       if (w && h) {
