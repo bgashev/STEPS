@@ -6319,7 +6319,7 @@ window.UNG = UNG;
 <script>
 'use strict';
 /* ============================================================ основа ==== */
-const APP = 'VOOB (by BGASHEV) Mini App v1.1305';
+const APP = 'VOOB (by BGASHEV) Mini App v1.1306';
 const API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/STEPS';
 const FEED_API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/voob-feed';   // лента друзей и лайки (v1.420)
 /* v1.694: WEB — возврат с 404.html (GitHub Pages) на нужный адрес, например /friends */
@@ -9861,7 +9861,7 @@ function msAboutMeHTML(){
 }
 function msLookHTML(){
   let h = '';
-  h += `<div class="card"><h3>${IC('palette')}Оформление</h3><div class="f"><span>Тема</span>${seg2('theme', [['auto',`<span class="tgi">${SOC_LOGO.tg}</span>Как Telegram`],['light','Светлая'],['dark','Тёмная']], db.settings.theme).replace('class="seg"', 'class="seg fill thm"')}</div>
+  h += `<div class="card"><h3>${IC('palette')}Оформление</h3><div class="f"><span>Тема</span>${seg2('theme', [['auto','Как Telegram'],['light','Светлая'],['dark','Тёмная']], db.settings.theme).replace('class="seg"', 'class="seg fill thm"')}</div>
     ${themeMode() === 'dark' ? `<div class="f"><span>Оттенок</span><div class="dv2s">${[['graphite','Графит','dark'],['black','Чёрная','black']].map(([k, l, t]) => `<button type="button" class="dv2${dvEff() === k ? ' on' : ''}" data-act="dv" data-v="${k}"><i style="background:linear-gradient(135deg,${THEMES[t].surface2},${THEMES[t].bg})"></i>${l}</button>`).join('')}</div></div>` : ''}
     <div class="f"><span>Акцентный цвет · ${(ACCENTS.find(a => a[0] === db.settings.accent) || ACCENTS[5])[1]}${isPro() ? '' : '<i class="prot inl" data-act="prosheet" role="button">PRO</i>'}</span><div class="sws">${ACCENTS.map(([k, , c]) => `<button type="button" class="swc${db.settings.accent === k ? ' on' : ''}" data-act="accent" data-v="${k}" style="background:${k === 'mono' ? 'linear-gradient(90deg,#26262C 50%,#EDEDF2 50%)' : c}" aria-label="${k}"></button>`).join('')}</div></div>
     <div class="f"><span>Фон · ${(TEX.find(x => x[0] === texKey()) || TEX[0])[1]}</span><div class="texpv" aria-hidden="true"><div class="texpv-in"><i class="pvt${texKey() === 'none' ? '' : ' tex-' + texKey()}" key="${texKey()}"></i><div class="pvs"><span>9:41</span><i class="isl"></i><span class="pvr"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.7" y="5" width="3" height="6" rx="1"/><rect x="9.4" y="2.5" width="3" height="8.5" rx="1"/><rect x="14" y="0" width="3" height="11" rx="1"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><rect x="23" y="4" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".5"/></svg></span></div><div class="pvh"><b></b><u></u></div><div class="pvc"><i></i><i></i></div></div><em>Так выглядит фон на всех экранах приложения: он начинается сверху и растворяется вниз</em></div><div class="texs">${TEX.map(([k, l]) => `<button type="button" class="texb${k === 'none' ? '' : ' tex-' + k}${texKey() === k ? ' on' : ''}" data-act="tex" data-v="${k}" aria-label="${l}" title="${l}"><span>${l}</span></button>`).join('')}</div></div>
