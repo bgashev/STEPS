@@ -677,7 +677,6 @@ html[data-mode="light"] .gen i.on .ebolt{fill:#F0A000;filter:none}
 .gpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .gp{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border-radius:16px;border:1px solid var(--border);background:var(--surface2);color:var(--text);transition:transform .12s}
 .gp i{font-style:normal;font-size:12px;color:var(--muted)}
-.gp.has::after{content:'';position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.6}
 .gp:active{transform:scale(.95)}.gp:disabled{opacity:.4}
 .gin{text-align:center}.gbig{font-size:72px;line-height:1.1;margin:6px 0 10px;animation:pop .5s}
 @keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
@@ -2493,7 +2492,7 @@ html:not(.web) #fab.mini.has-go .wd-add.wd-go{border-color:color-mix(in srgb,var
 .ghx>div{min-height:0;overflow:hidden;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .ght{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;padding:9px 5px;border-radius:14px;background:var(--surface2);text-align:center;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}
 .ghx.on .ght{opacity:1;transform:none}.ghx.on .ght:nth-child(2){transition-delay:.07s}.ghx.on .ght:nth-child(3){transition-delay:.14s}
-.ght svg{color:var(--accent)}.ght s{width:9px;height:9px;margin:4.5px 0;border-radius:50%;background:var(--muted)}.ght b{font-size:13px}.ght small{color:var(--muted);font-size:11px;line-height:1.2}
+.ght svg{color:var(--accent)}.ght s{text-decoration:none;font-size:8.5px;line-height:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:1px 4px;margin:1.5px 0;border:1.5px solid currentColor;border-radius:5px;transform:rotate(-10deg)}.ght b{font-size:13px}.ght small{color:var(--muted);font-size:11px;line-height:1.2}
 .m1 .d1-acts{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}.m1 .d1-acts .hb-btn{width:auto;flex:0 1 auto;height:44px;min-height:44px;padding:0 14px;border-radius:999px;font-size:13px;white-space:nowrap;margin:0!important}
 .gpsec{display:flex;align-items:center;gap:7px;margin:18px 2px 10px;font-size:12.5px;color:var(--muted)}
 .gpsec svg{color:#E9A91F}.gpsec b{color:var(--text);letter-spacing:.02em}.gpsec span{margin-left:auto;font-size:11.5px}
@@ -2501,6 +2500,11 @@ html:not(.web) #fab.mini.has-go .wd-add.wd-go{border-color:color-mix(in srgb,var
 .gp.gprem{overflow:hidden;border-color:color-mix(in srgb,#E9A91F 55%,var(--border));background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,#F5B23C 20%,var(--surface2)),var(--surface2))}
 .gp.gprem::before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,236,170,.28) 50%,transparent 65%);transform:translateX(-120%);animation:skm 3.8s ease-in-out infinite;pointer-events:none}
 .gp.gprem .gi{filter:drop-shadow(0 4px 8px rgba(233,169,42,.35))}
+/* v1.1312: у друга уже есть — штамп «ЕСТЬ» */
+.gp.has,.gp.gprem.has{background:transparent;border:1.5px dashed color-mix(in srgb,var(--muted) 45%,transparent)}
+.gp.has .gi,.gp.gprem.has .gi{filter:grayscale(1);opacity:.32}.gp.has i{opacity:.6}.gp.gprem.has::before{display:none}
+.gst{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) rotate(-10deg);white-space:nowrap;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--text);border:2px solid currentColor;border-radius:8px;padding:3px 7px;background:color-mix(in srgb,var(--bg) 55%,transparent);pointer-events:none;animation:gst .35s ease-in both}
+@keyframes gst{from{transform:translate(-50%,-50%) rotate(-10deg) scale(1.8);opacity:0}}
 .gp u.prot{position:absolute;top:4px;right:4px;text-decoration:none;font-style:normal;font-size:7.5px;font-weight:850;letter-spacing:.06em;padding:2px 4px;border-radius:999px;background:linear-gradient(120deg,#F5B23C,#FFE08A);color:#3a2600}
 .gcf{position:fixed;inset:0;z-index:9720;display:grid;place-items:center;padding:24px;background:color-mix(in srgb,var(--bg) 45%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);animation:gcfBg .3s ease both}
 .gcf.out{animation:gcfOut .25s ease both}
@@ -2681,7 +2685,7 @@ html.web #view.nav-in,html.web #view.nav-out{animation:navFade .4s ease-out back
 @keyframes gspk{0%{opacity:0;transform:rotate(var(--a)) translateY(0) scale(.3)}12%{opacity:1}70%{opacity:.9}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(var(--d) * -1)) scale(1)}}
 .nt-art.prem .gspk i{--d:70px}
 @media (prefers-reduced-motion:reduce){.gspk{display:none}}
-@media (prefers-reduced-motion:reduce){#view.wvin>*,#pub.blurin>*,.gp.gprem::before{animation:none!important}}
+@media (prefers-reduced-motion:reduce){#view.wvin>*,#pub.blurin>*,.gp.gprem::before,.gst{animation:none!important}}
 
 /* ===== М2 ===== */
 /* п.2 · промокод */
@@ -6343,7 +6347,7 @@ window.UNG = UNG;
 <script>
 'use strict';
 /* ============================================================ основа ==== */
-const APP = 'VOOB (by BGASHEV) Mini App v1.1311';
+const APP = 'VOOB (by BGASHEV) Mini App v1.1312';
 const API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/STEPS';
 const FEED_API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/voob-feed';   // лента друзей и лайки (v1.420)
 /* v1.694: WEB — возврат с 404.html (GitHub Pages) на нужный адрес, например /friends */
@@ -7775,11 +7779,11 @@ function openGiftPicker(id){
   // v1.1308: пояснение показываем один раз, дальше — по «i» у заголовка
   let hint = true; try { hint = !localStorage.getItem('voob_ghint'); localStorage.setItem('voob_ghint', '1'); } catch (e) {}
   openSheet(`<div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px"><div class="ghh"><h2>Подарить: ${esc(f.name)}</h2><button type="button" class="ghi" data-act="ghint" aria-expanded="${hint}" aria-label="Как это работает">i</button></div><span class="ebar">${energyHTML(en)}</span></div>
-    <div class="ghx${hint ? ' on' : ''}"><div><div class="ght">${IC('bolt', 18)}<b>1 энергия</b><small>обычный · премиум 2</small></div><div class="ght"><s></s><b>Точка</b><small>уже есть у друга</small></div><div class="ght">${IC('sparkle', 18)}<b>+100 очков</b><small>другу за новый вид</small></div></div></div>
+    <div class="ghx${hint ? ' on' : ''}"><div><div class="ght">${IC('bolt', 18)}<b>1 энергия</b><small>обычный · премиум 2</small></div><div class="ght"><s>Есть</s><b>Штамп</b><small>уже есть у друга</small></div><div class="ght">${IC('sparkle', 18)}<b>+100 очков</b><small>другу за новый вид</small></div></div></div>
     ${en.left ? '' : '<div class="cap" style="margin-bottom:12px">Энергия кончилась — новые подарки с 1-го числа.</div>'}
-    <div class="gpick">` + GIFT_KEYS.filter(k => k !== 'pro').map(k => `<button type="button" class="gp${has.has(k) ? ' has' : ''}" data-act="gsend" data-id="${id}" data-k="${k}"${en.left ? '' : ' disabled'}><span class="gi">${giftArt(k)}</span><i>${GIFT_T[k][1]}</i></button>`).join('') + `</div>
+    <div class="gpick">` + GIFT_KEYS.filter(k => k !== 'pro').map(k => `<button type="button" class="gp${has.has(k) ? ' has' : ''}" data-act="gsend" data-id="${id}" data-k="${k}"${en.left ? '' : ' disabled'}><span class="gi">${giftArt(k)}</span><i>${GIFT_T[k][1]}</i>${has.has(k) ? '<b class="gst">Есть</b>' : ''}</button>`).join('') + `</div>
     <div class="gpsec">${IC('crown', 13)}<b>Премиум</b><span>${en.left >= 2 ? '2 энергии · +200 очков' : en.left ? 'осталась 1, а нужно 2' : 'нужно 2 энергии'}</span></div>
-    <div class="gpick prem">` + PGIFTS.map(k => `<button type="button" class="gp gprem${has.has(k) ? ' has' : ''}${en.left >= 2 ? '' : ' no'}" data-act="${en.left >= 2 ? 'gsend' : 'gneed'}" data-id="${id}" data-k="${k}"><span class="gi">${giftArt(k)}</span><i>${GIFT_T[k][1]}</i></button>`).join('') + `</div>`, {type:'gpick', id});
+    <div class="gpick prem">` + PGIFTS.map(k => `<button type="button" class="gp gprem${has.has(k) ? ' has' : ''}${en.left >= 2 ? '' : ' no'}" data-act="${en.left >= 2 ? 'gsend' : 'gneed'}" data-id="${id}" data-k="${k}"><span class="gi">${giftArt(k)}</span><i>${GIFT_T[k][1]}</i>${has.has(k) ? '<b class="gst">Есть</b>' : ''}</button>`).join('') + `</div>`, {type:'gpick', id});
 }
 /* v1.429 · М5: VOOB PRO в подарок другу — оплата звёздами */
 const GP = {id:0, plan:'year', plans:[]};
@@ -9570,7 +9574,7 @@ for (const [k, v] of Object.entries({"Вибрация": "Vibration", "в кон
 for (const [k, v] of Object.entries({"Вибрация": "Діріл", "в конце отдыха": "демалыс соңында", "Автостарт": "Авто қосу", "по «Ещё подход»": "«Тағы бір жаттығу» кезінде", "Мини-игры": "Мини-ойындар", "пока идёт отдых": "демалыс кезінде", "по умолчанию": "әдепкі", "Звук": "Дыбыс"})) if (!I18N.kk[k]) I18N.kk[k] = v;
 for (const [k, v] of Object.entries({"Привет! Это VOOB делаю я.":["Hi! I'm the one building VOOB.","Сәлем! VOOB-ты жасап жатқан мен."],"Что добавить, что сломалось, что бесит?":["What should I add, what broke, what annoys you?","Не қосайын, не бұзылды, не ашуыңды келтіреді?"]})) { if (!I18N.en[k]) I18N.en[k] = v[0]; if (!I18N.kk[k]) I18N.kk[k] = v[1]; }
 if (!I18N.en['Отправлено. Спасибо!']) { I18N.en['Отправлено. Спасибо!'] = 'Sent. Thank you!'; I18N.kk['Отправлено. Спасибо!'] = 'Жіберілді. Рахмет!'; }
-for (const [k, v] of Object.entries({"1 энергия":["1 energy","1 энергия"],"за подарок":["per gift","бір сыйлыққа"],"Точка":["A dot","Нүкте"],"уже есть у друга":["your friend has it","досыңда бар"],"+100 очков":["+100 points","+100 ұпай"],"другу за новый вид":["to them for a new kind","досыңа жаңа түр үшін"],"Как это работает":["How it works","Бұл қалай істейді"]})) { if (!I18N.en[k]) I18N.en[k] = v[0]; if (!I18N.kk[k]) I18N.kk[k] = v[1]; }
+for (const [k, v] of Object.entries({"1 энергия":["1 energy","1 энергия"],"за подарок":["per gift","бір сыйлыққа"],"Штамп":["A stamp","Мөр"],"Есть":["Owned","Бар"],"уже есть у друга":["your friend has it","досыңда бар"],"+100 очков":["+100 points","+100 ұпай"],"другу за новый вид":["to them for a new kind","досыңа жаңа түр үшін"],"Как это работает":["How it works","Бұл қалай істейді"]})) { if (!I18N.en[k]) I18N.en[k] = v[0]; if (!I18N.kk[k]) I18N.kk[k] = v[1]; }
 for (const [k, v] of Object.entries({"Управление":["Manage","Басқару"],"2 энергии · +200 очков":["2 energy · +200 points","2 энергия · +200 ұпай"],"осталась 1, а нужно 2":["1 left, 2 needed","1 қалды, 2 керек"],"нужно 2 энергии":["needs 2 energy","2 энергия керек"],"Нужно 2 энергии":["Needs 2 energy","2 энергия керек"],"обычный · премиум 2":["regular · premium 2","қарапайым · премиум 2"],"Премиум стоит 2 энергии.":["Premium costs 2 energy.","Премиум 2 энергия тұрады."],"Премиум-подарок стоит 2 молнии.":["A premium gift costs 2 bolts.","Премиум сыйлық 2 найзағай тұрады."],"Премиум стоит 2 энергии, а осталась 1":["Premium costs 2 energy, you have 1","Премиум 2 энергия тұрады, ал 1 қалды"],"Не хватает энергии: премиум стоит 2":["Not enough energy: premium costs 2","Энергия жетпейді: премиум 2 тұрады"],"Подарить · −2 энергии":["Send · −2 energy","Сыйлау · −2 энергия"]})) { if (!I18N.en[k]) I18N.en[k] = v[0]; if (!I18N.kk[k]) I18N.kk[k] = v[1]; }
 const tgLang = () => { const c = String((tgUser && tgUser.language_code) || (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code) || 'ru').slice(0, 2).toLowerCase(); return c === 'kk' || c === 'en' ? c : 'ru'; };
 const langSync = () => { try { return localStorage.getItem(LTK) === '1'; } catch (e) { return false; } };
