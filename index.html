@@ -1840,19 +1840,9 @@ html:not(.web) #fab.mini.has-go .wd-add.wd-go{border-color:color-mix(in srgb,var
   box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 26%,transparent)}
 .fpb.gift span{background:rgba(255,255,255,.28)!important;color:var(--on-accent)!important}
 .fpb.poke{background:linear-gradient(135deg,rgba(242,208,100,.13),rgba(242,208,100,.04))!important;border-color:rgba(242,208,100,.28)!important}
-/* PRO в настройках */
-.prox{position:relative;overflow:hidden;border-radius:24px;padding:18px 18px 16px;margin-bottom:14px;border:1px solid rgba(233,185,73,.45);
-  background:radial-gradient(90% 80% at 0% 0%,rgba(233,185,73,.20),transparent 60%),linear-gradient(140deg,color-mix(in srgb,var(--surface) 82%,#3a2c0c),var(--surface) 55%,color-mix(in srgb,var(--surface) 88%,var(--accent)))}
-.prox::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 0 34%,rgba(255,255,255,.10) 50%,transparent 66% 100%);background-size:200% 100%;background-repeat:repeat-x;
-  animation:proSh 5s linear infinite;animation-delay:var(--ph,0ms)}
-/* v1.447: сдвиг ровно на одну плитку — блик идёт по кругу без скачка; фаза общая для всех перерисовок */
-@keyframes proSh{from{background-position:200% 0}to{background-position:0 0}}
-.prox-top{display:flex;align-items:center;gap:12px}
+/* PRO: общие части окон */
+@keyframes proLd{50%{opacity:.45}}
 .prox-em{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#2A2110;background:linear-gradient(140deg,#FFE29A,#E9B949 55%,#B9852A);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
-.prox-t{font-size:19px;font-weight:900;letter-spacing:.3px;background:linear-gradient(90deg,#FFE29A,#E9B949);-webkit-background-clip:text;background-clip:text;color:transparent}
-.prox-s{font-size:12.5px;color:var(--muted);margin-top:1px;white-space:nowrap}
-.prox-pill{white-space:nowrap;margin-left:auto;align-self:flex-start;font-size:10px;font-weight:850;letter-spacing:.08em;padding:4px 9px;border-radius:999px;color:#E9B949;border:1px solid rgba(233,185,73,.4);background:rgba(233,185,73,.10)}
-.prox-pill.on{color:var(--green);border-color:rgba(95,201,138,.4);background:rgba(95,201,138,.10)}
 .prox-perks{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
 .prox-perks span{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:650;padding:6px 10px;border-radius:999px;background:color-mix(in srgb,var(--text) 5%,transparent);border:1px solid rgba(233,185,73,.16)}
 .prox-perks svg{color:#E9B949}
@@ -1873,44 +1863,14 @@ html:not(.web) #fab.mini.has-go .wd-add.wd-go{border-color:color-mix(in srgb,var
 .prox-plan em{display:inline-block;margin-top:7px;font-style:normal;font-size:10.5px;font-weight:800;color:var(--green);background:rgba(95,201,138,.13);padding:3px 7px;border-radius:999px}
 .prox-plan u{position:absolute;top:10px;right:10px;text-decoration:none;font-size:10px;font-weight:900;color:#2A2110;background:linear-gradient(90deg,#E9B949,#FFE29A);padding:3px 7px;border-radius:999px}
 .prox-note{font-size:11px;color:var(--muted);margin-top:10px;text-align:center}
-.prox-top{cursor:pointer;-webkit-tap-highlight-color:transparent}
-.prox-tg{margin-left:auto;flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#E9B949;background:rgba(233,185,73,.10);transition:transform .3s}
-.prox-tg svg{transform:rotate(-90deg);transition:transform .7s cubic-bezier(.32,.72,0,1)}
-.prox.min .prox-tg svg{transform:rotate(90deg)}
-.prox .prox-pill{align-self:center}
-.prox-pill~.prox-tg{margin-left:0}   /* v1.1294: стрелка — у правого края плашки */
-.prox{transition:padding .7s cubic-bezier(.32,.72,0,1)}
-.prox-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .7s cubic-bezier(.32,.72,0,1)}
-.prox-body>div{overflow:hidden;min-height:0;opacity:1;filter:blur(0);transition:opacity .5s ease .1s,filter .6s ease .05s}
-.prox.min{padding:12px 14px}
-.prox.min .prox-body{grid-template-rows:0fr}
-.prox.min .prox-body>div{opacity:0;filter:blur(8px);transition-duration:.22s;transition-delay:0s}
 /* v1.453: раскрытие «ярусами» — сначала возможности по одной, затем тарифы (годовой чуть позже и с упругим подъёмом), в конце примечание */
 @keyframes proIn{from{opacity:0;transform:translateY(8px) scale(.97);filter:blur(10px)}}
 @keyframes proUp{from{opacity:0;transform:translateY(14px) scale(.97);filter:blur(12px)}}
-@keyframes proEm{0%{transform:scale(.9);filter:blur(4px)}100%{transform:none;filter:none}}
 /* v1.456: раскрытие в духе iOS — без пружинных отскоков: плавное «выплывание» из размытия, мягкая кривая и аккуратный каскад */
-.prox:not(.min) .prox-perks span{animation:proIn .8s cubic-bezier(.32,.72,0,1) both;animation-delay:var(--d,0s)}
-.prox:not(.min) .prox-plan{animation:proUp .9s cubic-bezier(.32,.72,0,1) both;animation-delay:var(--d,.4s)}
-.prox:not(.min) .prox-note,.prox:not(.min) .prox-body .cap{animation:proIn .8s cubic-bezier(.32,.72,0,1) both;animation-delay:.5s}
-.prox:not(.min) .prox-em{animation:proEm .8s cubic-bezier(.32,.72,0,1)}
 .prox-perks span:nth-child(1){--d:.08s}.prox-perks span:nth-child(2){--d:.12s}.prox-perks span:nth-child(3){--d:.16s}
 .prox-perks span:nth-child(4){--d:.20s}.prox-perks span:nth-child(5){--d:.24s}.prox-perks span:nth-child(6){--d:.28s}
 .prox-plan:nth-child(1){--d:.34s}.prox-plan:nth-child(2){--d:.44s}
-.prox-em,.prox-t{transition:width .6s cubic-bezier(.32,.72,0,1),height .6s cubic-bezier(.32,.72,0,1),border-radius .6s cubic-bezier(.32,.72,0,1),font-size .6s cubic-bezier(.32,.72,0,1)}
-@media (prefers-reduced-motion:reduce){.prox-perks span,.prox-plan,.prox-note,.prox-em,.prosh .prox-perks span,.prosh #pro-pl.in .prox-plan{animation:none!important}.prox,.prox-body,.prox-body>div{transition:none!important}}
-.prox.min .prox-em{width:36px;height:36px;border-radius:12px}
-.prox.min .prox-t{font-size:16px}
-.prox-s{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* v1.453: пока тарифы грузятся — спокойный «скелет» вместо подписи и плашки, потом всё проявляется плавно, без смены текста на глазах */
-.prox-s{position:relative}
-.prox-s span{transition:opacity .6s ease}
-.prox-s.ld span{opacity:0}
-.prox-s.ld::before{content:"";position:absolute;left:0;top:4px;width:118px;height:9px;border-radius:5px;background:color-mix(in srgb,var(--text) 10%,transparent);animation:proLd 1.3s ease-in-out infinite}
-@keyframes proLd{50%{opacity:.45}}
-.prox-pill{transition:opacity .6s ease,color .3s,border-color .3s,background .3s}
-.prox-pill.ld{opacity:0}
-@media (prefers-reduced-motion:reduce){.prox-s span,.prox-pill{transition:none!important}.prox-s.ld::before{animation:none}}
+@media (prefers-reduced-motion:reduce){.prox-perks span,.prox-plan,.prox-note,.prox-em,.prosh .prox-perks span,.prosh #pro-pl.in .prox-plan{animation:none!important}}
 /* соцсети */
 .socs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .socs:empty{display:none}
@@ -2875,7 +2835,6 @@ html:not(.web) .hero.hbg::after{-webkit-backdrop-filter:none;backdrop-filter:non
 @media (prefers-reduced-motion:reduce){.gpx-ban::after,.gprd-em,.gprd-tr,.gprd-av,.gprd-bx>*,.gpx>*{animation:none!important}}
 
 /* ===== М6: заморозка PRO ===== */
-.prox-pill.ice{color:#9FD2FF;border-color:rgba(127,181,255,.45);background:rgba(127,181,255,.12)}
 .fzc{margin-top:12px;padding:14px;border-radius:18px;border:1px solid var(--border);background:linear-gradient(160deg,rgba(127,181,255,.09),rgba(127,181,255,.02));text-align:left}
 .fzc.ice{border-color:rgba(127,181,255,.35);background:linear-gradient(160deg,rgba(127,181,255,.16),rgba(127,181,255,.03))}
 .fzc-t{display:flex;align-items:center;gap:8px;color:#9FD2FF;font-size:14px}
@@ -3001,8 +2960,6 @@ html.web:root.thz-fin .mset-top::before{animation:msgIn 1.1s cubic-bezier(.22,.7
 .mset-top .sync2{flex:0 1 auto;min-width:0}
 .mset-top .sync2 .st{min-width:0}
 .mset-top .sync2 .st>span{text-overflow:ellipsis}
-:root[data-mode=light] .prox-t{background:linear-gradient(90deg,#7A4E00,#A86F0A);-webkit-background-clip:text;background-clip:text;color:transparent}
-:root[data-mode=light] .prox-s{color:color-mix(in srgb,var(--text) 62%,transparent)}
 /* v1.494: соцсети — плитки с состояниями, плавное окно ввода, галочка вместо резкого закрытия */
 .soc-card h3{display:flex;align-items:center;gap:8px}
 .soc-cnt{margin-left:auto;font-size:11.5px;font-weight:750;color:var(--muted);padding:3px 9px;border-radius:999px;background:var(--surface2);transition:color .4s,background .4s}
@@ -6313,7 +6270,7 @@ window.UNG = UNG;
 <script>
 'use strict';
 /* ============================================================ основа ==== */
-const APP = 'VOOB (by BGASHEV) Mini App v1.1299';
+const APP = 'VOOB (by BGASHEV) Mini App v1.1300';
 const API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/STEPS';
 const FEED_API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/voob-feed';   // лента друзей и лайки (v1.420)
 /* v1.694: WEB — возврат с 404.html (GitHub Pages) на нужный адрес, например /friends */
@@ -9825,7 +9782,6 @@ function viewMeSettings(){
   h += '<!--M1-->';
   h += `<div class="prof pc"><div class="pcfx" aria-hidden="true">${myBg() ? bgFx(myBg()) : '<i class="a"></i><i class="b"></i><i class="c"></i>'}</div><i class="pcw" aria-hidden="true"></i><i class="pcw r2" aria-hidden="true"></i><div class="pcs" aria-hidden="true"></div><div class="ava${frameCls((db.settings || {}).frame || '', lv.level)}"><div class="fi">${photo ? `<img src="${esc(photo)}" alt="">` : esc((name[0] || 'S').toUpperCase())}</div><span class="lvb${tierOf(lv.level).idx ? ' tg' : ''}" data-t="${tierOf(lv.level).idx}">${lv.level}</span></div>
     <div class="pcwho" style="min-width:0"><h1 class="nmrow" style="font-size:22px"><span class="nm">${esc(name || 'Гость')}</span>${tgUser ? bdgHTML(tgUser.id, 20) : ''}</h1>${tgUser ? creatorHTML(tgUser.id) : ''}<div class="prof-act">${tgUser ? socialsHTML(tgUser.id, true) : ''}</div></div><button type="button" class="pcr" data-act="persopen" aria-label="Персонализация"><span class="pct">Персонализация<small><span class="n">свой стиль профиля</span><span class="h">вот так это выглядит</span></small></span><span class="pco" aria-hidden="true"><i class="pk"></i><i class="pk b"></i><span class="pcc">${IC('sparkle', 18)}</span></span></button></div>${inTG ? '' : `<div class="prof-sync">${syncHTML()}</div>`}`;
-  if (inTG) h += proCardHTML();
   // v1.1285: «Смотреть как без PRO» убрано — PRO у всех
   // v1.1299: плашка «Промокод» убрана — всё и так открыто у всех
   // v1.436 · М2: оформление
@@ -9888,25 +9844,6 @@ function viewMeSettings(){
 }
 /* ---- PRO (v1.423) ---- */
 const PROM = {st:null, busy:false, ext:false};
-const proForever = st => /^\d{4}/.test(String(st.until || '')) && +String(st.until).slice(0, 4) >= 2090;
-function proCardHTML(){
-  if (!PROM.st && !PROM.busy) { PROM.busy = true; apiAuth('/pro/status', {}).then(j => { setProSt(j); if (S.tab === 'me' && S.meSet) render(); }).catch(() => {}).finally(() => { PROM.busy = false; }); }
-  const st = PROM.st || {}, by = Object.fromEntries((st.plans || []).map(p => [p.plan, p])), m = by.month, y = by.year;
-  const save = m && y ? Math.round(100 - y.stars * 100 / (m.stars * 12)) : 0;
-  const plan = (p, best) => p ? `<button type="button" class="prox-plan${best ? ' best' : ''}" data-act="probuy" data-v="${p.plan}"><i>${best ? 'Год' : 'Месяц'}</i>
-    <b>${p.stars}<svg width="18" height="18" viewBox="0 0 24 24"><path fill="#E9B949" d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8L12 2.8Z"/></svg></b>
-    <small>${best ? `≈ ${Math.round(p.stars / 12)} ⭐ в месяц` : 'в месяц'}</small>${p.bonus_days ? `<em>+${p.bonus_days} дней в подарок</em>` : ''}${best && save > 0 ? `<u>−${save}%</u>` : ''}</button>` : '';
-  const perks = [['stats', 'Статистика+'], ['clock', 'Вся история'], ['sparkle', 'Рамки'], ['palette', 'Фоны и цвета'], ['crown', 'Галочка'], ['gift', 'Особые подарки'], ['pad', 'Игры']];
-  const min = !!lsGet('voob_pro_min');            // v1.438: плашку можно свернуть, выбор запоминается
-  const sub = st.frozen ? `заморожен до ${fmtDate(dn(String(st.frozen_until).slice(0, 10)))}`  : 'у всех, бесплатно и навсегда';
-  const plansH = (st.plans || []).length ? `<div class="prox-plans">${plan(m)}${plan(y, true)}</div>` : '<div class="cap">Загружаю тарифы…</div>', noteH = '<div class="prox-note">Оплата звёздами Telegram · без автопродления</div>';
-  const bodyH = fzBlockHTML(st);   // v1.1285: тарифов и оплаты больше нет
-  return `<div class="prox${min ? ' min' : ''}"><div class="prox-top" data-act="promin" role="button" aria-expanded="${!min}"><div class="prox-em">${IC('crown', 22)}</div><div style="min-width:0"><div class="prox-t">Всё открыто</div><div class="prox-s"><span>${sub}</span></div></div>
-    ${st.frozen ? '<span class="prox-pill ice">ПАУЗА</span>' : ''}<span class="prox-tg">${IC('chev', 16)}</span></div>
-    <div class="prox-body"><div>
-    <div class="prox-perks">${perks.map(([i, t]) => `<span>${IC(i, 13)}${t}</span>`).join('')}</div>
-    ${bodyH}</div></div></div>`;
-}
 async function proBuy(plan){
   hap.imp();
   try {
@@ -10584,7 +10521,6 @@ function render(){
   updFab();
   bmTween();
   festCountUp();
-  document.querySelectorAll('.prox:not([data-ph])').forEach(el => { el.dataset.ph = 1; el.style.setProperty('--ph', -Math.round(performance.now() % 5000) + 'ms'); });   // блик PRO не начинается заново
   setTimeout(checkRewards, 700);
   const tb = $('#tabs'), tk = S.tab === 'weight' ? 'apps' : S.tab, ti = TABS.findIndex(t => t[0] === tk);   // v1.883: «Вес» живёт внутри «Приложений», в доке подсвечиваем их
   if (!tb.querySelector('.tab')) tb.innerHTML = (inWeb ? '<span class="brand">' + WM_LOGO(20) + '</span>' : '') + (inWeb ? '<span class="wver" data-act="copyver" title="Скопировать версию">WEB ' + ((APP.match(/v[\d.]+/) || [''])[0]) + '</span>' : '') + '<i class="tbi"></i>' + TABS.map(([k, l, ic]) => `<button type="button" class="tab" data-act="tab" data-tab="${k}" aria-label="${inWeb && k === 'me' ? 'Профиль' : l}"><span class="ti">${IC(ic, 22)}</span><span class="tl">${inWeb && k === 'me' ? 'Профиль' : l}</span></button>`).join('') + (inWeb ? '<button type="button" class="siteb stb" data-act="webset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.7l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.7v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Настройки</span></button><button type="button" class="siteb" data-act="tosite"><span>VOOB.KZ</span></button>' : '');
@@ -14848,8 +14784,6 @@ const ACT = {
   probuy: el => proBuy(el.dataset.v),
   proext: () => { hap.tap(); PROM.ext = !PROM.ext; render(); },
   prosheet: () => openPro(),
-  promin: el => { hap.tap(); const c = el.closest('.prox'); if (!c) return; const m = !c.classList.contains('min');
-    c.classList.toggle('min', m); el.setAttribute('aria-expanded', String(!m)); lsSet('voob_pro_min', m); },
   socedit: el => { hap.tap(); socSheet(el.dataset.net); },
   goaled: () => { hap.tap(); const g = G();
     openSheet(`<div class="row" style="gap:12px;margin-bottom:14px"><span class="wa" style="width:44px;height:44px">${IC('target', 22)}</span><div><h2 style="margin:0">Цель недели</h2><div class="cap">Неделя начинается с первой тренировки</div></div></div>
