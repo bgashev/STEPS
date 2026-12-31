@@ -2944,6 +2944,11 @@ body.frozen .stp .sb{opacity:.45}
 #view .hero.hbg:not(.bgpv){animation:heroIris .95s cubic-bezier(.62,.02,.2,1) backwards}
 #view .hero.hbg:not(.bgpv)>.hbgfx,#view .hero.hbg:not(.bgpv)::before{animation:none}
 #view .hero.hbg:not(.bgpv)::after{-webkit-backdrop-filter:none;backdrop-filter:none;animation:none}
+/* v1.1296: «Друзья» и «Настройки» с первого кадра такие же, как в конце: размытие iOS включала только после круга */
+#view .hero.hbg .fchipb{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.26);animation:none}
+#view .hero.hbg .fchipb.ld::after{content:none}
+/* v1.1296: «глитч» дёргает цветной слой вбок — берём его с запасом, чтобы у краёв не появлялась щель */
+.hbgfx.bg-glitch .c,.hbgfx.bg-corrupt .c{inset:0 -10px}
 #view .hero.hbg:not(.bgpv)>.hero-av{animation:heroAv .9s cubic-bezier(.2,.9,.25,1.25) backwards!important}
 @keyframes heroIris{from{clip-path:circle(0px at 50% var(--iris))}to{clip-path:circle(125vmax at 50% var(--iris))}}
 @keyframes heroAv{from{transform:scale(.62)}}
@@ -6326,7 +6331,7 @@ window.UNG = UNG;
 <script>
 'use strict';
 /* ============================================================ основа ==== */
-const APP = 'VOOB (by BGASHEV) Mini App v1.1295';
+const APP = 'VOOB (by BGASHEV) Mini App v1.1296';
 const API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/STEPS';
 const FEED_API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/voob-feed';   // лента друзей и лайки (v1.420)
 /* v1.694: WEB — возврат с 404.html (GitHub Pages) на нужный адрес, например /friends */
