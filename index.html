@@ -2502,8 +2502,11 @@ html:not(.web) #fab.mini.has-go .wd-add.wd-go{border-color:color-mix(in srgb,var
 .gp.gprem .gi{filter:drop-shadow(0 4px 8px rgba(233,169,42,.35))}
 /* v1.1313: «Приложения» — «Настроить»: домики на карточках вместо списка «На главной» (телефон) */
 .ax-cfg{position:relative}
-.ax-cfg .ax-edb{position:absolute;top:11px;right:0;z-index:2;font:inherit;font-size:13.5px;font-weight:800;line-height:1.2;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:8px 15px;cursor:pointer;transition:background .25s,color .25s,transform .2s}
-.ax-cfg .ax-st~.ax-edb{top:-1px}
+/* v1.1321: заголовок и «Настроить» в одной строке: середина кнопки = середина букв, правый край = край карточек */
+.ax-cfg .ax-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;margin:6px 0 2px}
+.ax-cfg .ax-hd :is(.ax-h1,.ax-st){margin:0;line-height:1;min-width:0;white-space:nowrap}
+@media (max-width:359px){.ax-cfg .ax-hd :is(.ax-h1,.ax-st){font-size:26px}.ax-cfg .ax-hd .ax-edb{padding:8px 11px;font-size:13px}}
+.ax-cfg .ax-edb{flex:none;font:inherit;font-size:13.5px;font-weight:800;line-height:1.2;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:8px 15px;cursor:pointer;transition:background .25s,color .25s,transform .2s}
 .ax-cfg .ax-edb.on{background:var(--accent);color:var(--on-accent);border-color:transparent}
 .ax-cfg .ax-edb:active{transform:scale(.94)}
 .ax-cfg .ax-leg{display:none;align-items:center;gap:7px;margin:-4px 4px 12px;color:var(--muted);font-size:12.5px}
@@ -6535,7 +6538,7 @@ window.UNG = UNG;
 <script>
 'use strict';
 /* ============================================================ основа ==== */
-const APP = 'VOOB (by BGASHEV) Mini App v1.1320';
+const APP = 'VOOB (by BGASHEV) Mini App v1.1321';
 const API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/STEPS';
 const FEED_API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/voob-feed';   // лента друзей и лайки (v1.420)
 /* v1.694: WEB — возврат с 404.html (GitHub Pages) на нужный адрес, например /friends */
@@ -15988,7 +15991,7 @@ const AX = (function(){
     // v1.1313: домик на карточке (кроме «Уровня») — то же, что раньше делал переключатель в списке «На главной»
     const PINS = {w:['w', a.pw !== 0], k:['c', a.pc !== 0], wt:['wt', a.pwt === 1], h:['h', a.ph === 1], g:['g', a.pg !== 0]};
     const hubTiles = () => hubOrder().filter(k => inWeb || !(a.hide || {})[k]).map(k => { if (inWeb) return hubT[k]; const t = hubSkin(hubT[k], k, a), p = PINS[k]; return !p ? t : t.slice(0, -6) + `<button type="button" class="ax-pin${p[1] ? ' on' : ''}" data-act="axpin" data-k="${p[0]}" aria-label="На главную" aria-pressed="${p[1]}">${HOUSE}</button></div>`; }).join('');
-    return `<div class="ax-sh${inWeb ? '' : ' ax-cfg' + (HUBED ? ' editing' : '')}"><div class="ax-st">Приложения</div>${inWeb ? '' : `<button type="button" class="ax-edb${HUBED ? ' on' : ''}" data-act="axedit">${edbIn(HUBED)}</button>`}<div class="ax-ss">всё под рукой — без лишних вкладок</div>
+    return `<div class="ax-sh${inWeb ? '' : ' ax-cfg' + (HUBED ? ' editing' : '')}">${inWeb ? '' : '<div class="ax-hd">'}<div class="ax-st">Приложения</div>${inWeb ? '' : `<button type="button" class="ax-edb${HUBED ? ' on' : ''}" data-act="axedit">${edbIn(HUBED)}</button></div>`}<div class="ax-ss">всё под рукой — без лишних вкладок</div>
     ${inWeb ? (hubHintSeen() ? '' : `<div class="ax-hint">Зажми карточку и перетащи, чтобы поменять порядок</div>`) : `<div class="ax-leg">${HOUSE}<span>на главную · тап по карточке — настройки</span></div>`}
     ${GLX.defs}
     <div class="ax-bn hx" id="ax-bn">
