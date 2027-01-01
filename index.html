@@ -5396,6 +5396,24 @@ html.web .ax-hub .ax-bn.hx{gap:16px}@media (min-width:900px){html.web .ax-hub .a
 .yr-k{font-size:15px;font-weight:700;opacity:.75}.yr-v{font:800 76px/1 Unbounded,system-ui,sans-serif;letter-spacing:-3px;word-break:break-word}.yr-v.s{font-size:42px;letter-spacing:-1.5px;line-height:1.1}.yr-t{font-size:18px;line-height:1.4;font-weight:600}
 .yr-sum{display:grid;grid-template-columns:1fr 1fr;gap:10px}.yr-sum div{background:#ffffff1f;border-radius:18px;padding:14px}.yr-sum b{display:block;font-size:24px;font-weight:800}.yr-sum small{opacity:.75;font-size:12px}
 .yr-sh{position:relative;z-index:2;border:0;border-radius:99px;height:50px;font:inherit;font-weight:800;font-size:15px;background:#fff;color:#1a1030;cursor:pointer}
+/* v1.1316: итоги года в стиле плашек «Приложений» — тёмная основа, свечение цвета слайда, стеклянная иллюстрация, зерно */
+.yr-box{background:radial-gradient(120% 70% at 85% 8%,color-mix(in srgb,var(--c) 62%,transparent),transparent 68%),radial-gradient(90% 55% at 0 100%,color-mix(in srgb,var(--c) 34%,transparent),transparent 70%),linear-gradient(170deg,#1c1b26,#101016 60%,#0c0c11);box-shadow:inset 0 0 0 1px #ffffff1f}
+.yr-box::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.yr-art{position:absolute;right:-7%;top:17%;width:min(84%,340px);aspect-ratio:1;pointer-events:none;animation:yrArt .8s cubic-bezier(.2,1.1,.3,1) both}
+.yr-art .gla{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;transform:rotate(6deg);-webkit-mask-image:none;mask-image:none;z-index:0;filter:drop-shadow(0 24px 40px color-mix(in srgb,var(--c) 55%,transparent))}
+.yr-art .gla .glst>svg{width:100%;height:100%;overflow:visible}
+.yr-art.a5{top:13%;right:50%;margin-right:-110px;width:220px}
+@keyframes yrArt{from{opacity:0;transform:translate(46px,-22px) scale(.72) rotate(14deg)}}
+.yr-bar,.yr-sl,.yr-x,.yr-sh{position:relative;z-index:2}
+.yr-sl{justify-content:flex-end;padding-bottom:7%}
+.yr-k{align-self:flex-start;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:99px;background:color-mix(in srgb,var(--c) 28%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 70%,transparent);opacity:1}
+.yr-v{font-size:88px;text-shadow:0 8px 30px #000a}
+.yr-v.s{font-size:46px;letter-spacing:-1.5px;line-height:1.08}
+.yr-t{color:#ffffffd0}.yr-t b{color:#fff}
+.yr-sum div{background:linear-gradient(160deg,#ffffff1c,#ffffff0a);box-shadow:inset 0 1px 0 #ffffff2e,inset 0 0 0 1px #ffffff14}
+.yr-sum b{font-family:Unbounded,system-ui,sans-serif;letter-spacing:-.8px}
+@media (max-height:700px){.yr-art{width:250px;top:14%}.yr-v{font-size:68px}.yr-art.a5{display:none}}
+@media (prefers-reduced-motion:reduce){.yr-art,.yr-art .glst{animation:none!important}}
 /* v1.1314: «Лига» — друзья и рейтинг одним списком */
 .lgr-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:18px 4px 10px}.lgr-h h3{margin:0;font-size:17px;display:flex;align-items:center;gap:8px}
 .lgr-chip{font-size:11px;font-weight:800;padding:6px 10px;border-radius:99px;background:var(--accent-soft)}
@@ -14895,7 +14913,7 @@ function yearData(ws, y){
   const loc = ({ru:'ru-RU', en:'en-GB', kk:'kk-KZ'})[curLang()] || 'ru-RU';
   const mname = new Date(Date.UTC(y, bm, 15)).toLocaleDateString(loc, {month:'long', timeZone:'UTC'});
   return {y, n:a.length, min:Math.round(sum(a, w => +w.minutes || 0)), days:days.length, best, xp:Math.round(sum(a, workoutXp)),
-    fav:(ACTS.find(x => x[0] === fav[0]) || ACTS[0])[1], favN:fav[1], month:mname.charAt(0).toUpperCase() + mname.slice(1), monthMin:Math.round(mon[bm])};
+    fav:(ACTS.find(x => x[0] === fav[0]) || ACTS[0])[1], em:YR_EM[fav[0]] || (/вел/i.test((ACTS.find(x => x[0] === fav[0]) || ACTS[0])[1]) ? '🚴' : '🏋️'), favN:fav[1], month:mname.charAt(0).toUpperCase() + mname.slice(1), monthMin:Math.round(mon[bm])};
 }
 function yearCard(ws){
   const y = yearNum(); if (!y || !ws.some(w => String(w.date).startsWith(y + '-'))) return '';
@@ -14903,6 +14921,12 @@ function yearCard(ws){
 }
 const YR = {i:0, d:null, t:0};
 const YR_G = ['linear-gradient(165deg,#5b43e8,#2a1a6e)', 'linear-gradient(165deg,#e0567a,#5a1f63)', 'linear-gradient(165deg,#1fa58a,#0b3d52)', 'linear-gradient(165deg,#f08a3e,#7a2350)', 'linear-gradient(165deg,#2f6bf0,#14205c)', 'linear-gradient(165deg,#7b4fe0,#b43f86 60%,#e0704a)'];
+const YR_EM = {run:'🏃', walk:'🚶', bike:'🚴', swim:'🏊', yoga:'🧘', gym:'🏋️'};
+const YR_TINT = ['#7c6bff', '#ff5f86', '#27d3a2', '#5c9bff', '#ff8a3d', '#ffc94a'];
+function yearArt(i, d){
+  const G = AX.gl, em = e => () => G.hold(e, '#9a7dff'), src = [em('🏋️'), em('⏰'), em(d.em), G.cal, G.fire, G.cup][i];
+  return `<div class="yr-art a${i}"><div class="gla"><div class="glst">${G.art(src())}</div></div></div>`;
+}
 function yearSlides(d){
   const sl = (k, v, t, small) => `<div class="yr-k">${k}</div><div class="yr-v${small ? ' s' : ''}">${v}</div><div class="yr-t">${t}</div>`;
   return [
@@ -14929,7 +14953,7 @@ function yearOpen(){
 function yearDraw(){
   const o = document.getElementById('yrov'); if (!o) return;
   const S6 = yearSlides(YR.d), last = YR.i === S6.length - 1;
-  o.innerHTML = `<div class="yr-box" style="--g:${YR_G[YR.i]};background:var(--g)"><div class="yr-bar">${S6.map((_, i) => `<i class="${i < YR.i ? 'done' : i === YR.i ? (last ? 'done' : 'cur') : ''}"></i>`).join('')}</div><button type="button" class="yr-x" aria-label="Закрыть">✕</button><div class="yr-sl">${S6[YR.i]}</div>${last ? '<button type="button" class="yr-sh">Поделиться</button>' : ''}</div>`;
+  o.innerHTML = `<div class="yr-box" style="--c:${YR_TINT[YR.i]}">${AX.gl.defs}${yearArt(YR.i, YR.d)}<div class="yr-bar">${S6.map((_, i) => `<i class="${i < YR.i ? 'done' : i === YR.i ? (last ? 'done' : 'cur') : ''}"></i>`).join('')}</div><button type="button" class="yr-x" aria-label="Закрыть">✕</button><div class="yr-sl">${S6[YR.i]}</div>${last ? '<button type="button" class="yr-sh">Поделиться</button>' : ''}</div>`;
   clearTimeout(YR.t); if (!last) YR.t = setTimeout(() => yearGo(1), 5000);
 }
 function yearGo(k){ const n = clamp(YR.i + k, 0, 5); if (n === YR.i) return; YR.i = n; hap.tap(); yearDraw(); }
@@ -15597,7 +15621,7 @@ const AX = (function(){
     };
     const mark = (dd, w, col) => { col = col || '#fff'; const a = ' stroke-linecap="round" stroke-linejoin="round" fill="none"'; return `<path d="${dd}" stroke="${col}" stroke-width="${w + 2}"${a} opacity=".5" filter="url(#glb3)"/><path d="${dd}" stroke="${col}" stroke-width="${w}"${a}/>`; };
     const sp = (x, y, s, dl) => `<path class="gltw" style="animation-delay:${dl}s" d="M${x} ${y - s}Q${x} ${y} ${x + s} ${y}Q${x} ${y} ${x} ${y + s}Q${x} ${y} ${x - s} ${y}Q${x} ${y} ${x} ${y - s}z" fill="#fff"/>`;
-    const defs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="glF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".5" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity=".07"/></linearGradient><linearGradient id="glE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".98"/><stop offset=".45" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient><linearGradient id="glR" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7fe9ff"/><stop offset=".55" stop-color="#ff8ae6"/><stop offset="1" stop-color="#fff"/></linearGradient><linearGradient id="glW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd8ff"/><stop offset="1" stop-color="#2f6bff"/></linearGradient><linearGradient id="glA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8ffe6" stop-opacity=".55"/><stop offset="1" stop-color="#b8ffe6" stop-opacity="0"/></linearGradient><linearGradient id="glL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#d6fff0"/><stop offset="1" stop-color="#fff"/></linearGradient><filter id="glb2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6"/></filter><filter id="glb3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter><filter id="glb8" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter></defs></svg>`;
+    const defs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="glF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".5" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity=".07"/></linearGradient><linearGradient id="glE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".98"/><stop offset=".45" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient><linearGradient id="glR" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7fe9ff"/><stop offset=".55" stop-color="#ff8ae6"/><stop offset="1" stop-color="#fff"/></linearGradient><linearGradient id="glW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd8ff"/><stop offset="1" stop-color="#2f6bff"/></linearGradient><linearGradient id="glA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8ffe6" stop-opacity=".55"/><stop offset="1" stop-color="#b8ffe6" stop-opacity="0"/></linearGradient><linearGradient id="glL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#d6fff0"/><stop offset="1" stop-color="#fff"/></linearGradient><filter id="glb2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6"/></filter><filter id="glb3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter><filter id="glb8" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="9"/></filter></defs></svg>`;
     const st = (d, o, w, c) => `<path d="${d}" stroke="${c || '#fff'}" stroke-opacity="${o}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
     const art = src => {   // v1.1281: статика с блюрами — отдельно (рисуется один раз), анимированное (волна <!--L-->, искры .gltw) — в своих svg-слоях
       const tag = (src.match(/^<svg[^>]*>/) || ['<svg viewBox="0 0 100 100">'])[0], vb = (tag.match(/viewBox="[^"]*"/) || ['viewBox="0 0 100 100"'])[0];
@@ -15676,6 +15700,9 @@ const AX = (function(){
         const fb = (e, c) => `<svg viewBox="0 0 100 100">${glass('M10 50a40 40 0 1080 0a40 40 0 10-80 0', c || '#9a7dff')}<text x="50" y="66" text-anchor="middle" font-size="46" opacity=".92">${e}</text>${st('M20 36a34 34 0 0122-17', .85, 3)}${sp(86, 22, 4, .2)}</svg>`;
         return (e, c) => A[e] ? A[e]() : (e === '🎮' ? `<svg viewBox="0 0 100 100">${glass('M24 34C14 34 6 60 8 76c2 11 15 11 22 2l8-10h24l8 10c7 9 20 9 22-2 2-16-6-42-16-42z', '#9a7dff')}${mark('M31 46v18M22 55h18', 5.5)}<circle cx="70" cy="48" r="4.6" fill="#fff" opacity=".95"/><circle cx="80" cy="57" r="4.6" fill="#fff" opacity=".95"/>${st('M24 38c7-4 15-4 22-3', .9, 3)}${sp(88, 26, 4, .8)}</svg>` : fb(e, c));
       })(),
+      fire: () => `<svg viewBox="0 0 100 100">${glass('M52 4C56 24 80 34 82 58c2 22-13 36-32 36S18 82 18 62c0-14 8-22 14-30 1 10 5 14 10 14C40 30 42 16 52 4z', '#ff7a3a')}${glass('M50 48c4 12 17 16 17 30 0 10-7 16-17 16s-17-6-17-15c0-12 12-17 17-31z', '#ffd45a')}${st('M29 58c0 10 3 17 9 22', .85, 3.4)}${sp(86, 22, 5, .2)}${sp(12, 34, 3, 1.1)}${sp(90, 72, 2.6, .7)}</svg>`,
+      cal: () => `<svg viewBox="0 0 100 100"><g transform="rotate(-7 50 50)">${glass('M18 16h64a10 10 0 0 1 10 10v56a10 10 0 0 1-10 10H18a10 10 0 0 1-10-10V26a10 10 0 0 1 10-10z', '#7aa8ff')}${glass('M18 16h64a10 10 0 0 1 10 10v12H8V26a10 10 0 0 1 10-10z', '#ff6a8a')}${mark('M30 8v16M70 8v16', 6)}${[0, 1, 2, 3].map(i => `<circle cx="${26 + i * 16}" cy="52" r="4.6" fill="#fff" opacity=".45"/><circle cx="${26 + i * 16}" cy="76" r="4.6" fill="#fff" opacity=".3"/>`).join('')}${mark('M34 66l9 9 20-21', 6)}</g>${sp(92, 10, 4.5, .4)}${sp(6, 88, 3, 1.3)}</svg>`,
+      cup: () => `<svg viewBox="0 0 100 100">${glass('M26 20H12c0 18 8 28 22 30l2-9c-8-2-12-8-13-13h5z', '#ffd36a')}${glass('M74 20h14c0 18-8 28-22 30l-2-9c8-2 12-8 13-13h-5z', '#ffd36a')}${glass('M44 60h12v18H44z', '#ffb84a')}${glass('M30 76h40l5 16H25z', '#ff9a4a')}${glass('M24 8h52v24c0 18-11 32-26 32S24 50 24 32z', '#ffc94a')}${mark('M50 20l4.4 9 10 1.4-7.2 7 1.7 10-8.9-4.7-8.9 4.7 1.7-10-7.2-7 10-1.4z', 2.6)}${st('M32 16c-1 14 2 26 8 34', .8, 3.4)}${sp(90, 52, 4, .3)}${sp(10, 66, 3.4, 1)}</svg>`,
       lvl: f => { const C = 2 * Math.PI * 33, off = C * (1 - clamp(f, 0, 1)); return `<svg viewBox="0 0 100 100">${glass('M8 50a42 42 0 1 0 84 0a42 42 0 1 0-84 0', '#c77dff')}<circle cx="50" cy="50" r="33" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="5"/>${f > 0 ? `<circle cx="50" cy="50" r="33" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 5px #ff9ae8)"/>` : ''}${glass('M56 18L32 54h16l-6 28 26-38H52z', '#ffb0f0')}${st('M24 34c5-9 12-14 20-16', .85, 3.2)}${sp(90, 16, 5, .3)}${sp(10, 88, 3.4, 1.2)}</svg>`; },   // v1.1286: «Уровень» — молния и кольцо XP
       pad: () => `<svg viewBox="0 0 100 100">${glass('M24 34C14 34 6 60 8 76c2 11 15 11 22 2l8-10h24l8 10c7 9 20 9 22-2 2-16-6-42-16-42z', '#9a7dff')}${mark('M31 46v18M22 55h18', 5.5)}<circle cx="70" cy="48" r="4.6" fill="#fff" opacity=".95"/><circle cx="80" cy="57" r="4.6" fill="#fff" opacity=".95"/>${st('M24 38c7-4 15-4 22-3', .9, 3)}${sp(88, 26, 4, .8)}</svg>`
     };
@@ -16908,7 +16935,7 @@ const NETP = Array.from({length: 14}, (_, i) => `<i class="pt" style="--x:${(i *
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'axs-n') acts.axnum(); });
   document.addEventListener('change', e => { if (e.target && e.target.id === 'ax-cu') { const c = CAL(); if (c.custom < 800) { c.custom = 800; e.target.value = 800; } save(); render(); } });
   function hub(){ return `<div class="ax-pg ax-hub">${sheetHTML().replace('<div class="ax-sh"><div class="ax-st">Приложения</div>', '<div class="ax-sh"><div class="ax-h1">Приложения</div>')}</div>`; }
-  return {hwkRow, hwkOn, hwkMark, hwkUnlink, hwkLinked, view, hub, tiles:homeTiles, acts, leave, st: () => ST.s, active:() => !!(S.app && ST.s), btn:() => ''};
+  return {gl:GLX, hwkRow, hwkOn, hwkMark, hwkUnlink, hwkLinked, view, hub, tiles:homeTiles, acts, leave, st: () => ST.s, active:() => !!(S.app && ST.s), btn:() => ''};
 })();
 
 /* ===== v1.1062: «Своя активность» — свои виды тренировок (запись синка kind = cact) ===== */
