@@ -5388,7 +5388,7 @@ html.web .ax-hub .ax-bn.hx{gap:16px}@media (min-width:900px){html.web .ax-hub .a
 .yrc{display:flex;align-items:center;gap:14px;width:100%;border:0;text-align:left;font:inherit;color:#fff;cursor:pointer;padding:16px 18px;margin:10px 0 12px;border-radius:24px;position:relative;overflow:hidden;background:radial-gradient(90% 140% at 100% 0,#ff8a5c99,transparent 60%),linear-gradient(120deg,#5b43e8,#8b46d6 55%,#c6488f);box-shadow:inset 0 1px 0 #ffffff33}
 .yrc b{display:block;font:700 20px/26px Unbounded,system-ui,sans-serif;letter-spacing:-.4px}.yrc small{display:block;opacity:.8;font-size:13px;margin-top:2px}.yrc .go{margin-left:auto;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#ffffff26}.yrc::after{content:"";position:absolute;top:0;bottom:0;width:70px;left:-90px;background:linear-gradient(90deg,transparent,#ffffff30,transparent);transform:skewX(-18deg);animation:yrSh 4.6s ease-in-out infinite}@keyframes yrSh{0%,60%{left:-90px}100%{left:115%}}
 #yrov{position:fixed;inset:0;z-index:400;display:grid;place-items:center;background:#07060dcc;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:yrIn .35s ease both}@keyframes yrIn{from{opacity:0}}
-.yr-box{width:min(420px,100vw);height:100%;position:relative;overflow:hidden;color:#fff;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + var(--yr-top,14px)) 22px calc(env(safe-area-inset-bottom,0px) + 22px);background:var(--g);transition:background .5s;box-sizing:border-box}
+.yr-box{width:min(420px,100vw);height:100%;position:relative;overflow:hidden;color:#fff;display:flex;flex-direction:column;padding:calc(max(env(safe-area-inset-top,0px),var(--tg-content-safe-area-inset-top,0px) + var(--tg-safe-area-inset-top,0px)) + var(--yr-top,14px)) 22px calc(env(safe-area-inset-bottom,0px) + 22px);background:var(--g);transition:background .5s;box-sizing:border-box}
 @media (min-width:600px){.yr-box{height:min(760px,100%);border-radius:32px;--yr-top:18px}}
 .yr-bar{display:flex;gap:5px}.yr-bar i{flex:1;height:3px;border-radius:2px;background:#ffffff30;overflow:hidden}.yr-bar i.done{background:#fff}.yr-bar i.cur::after{content:"";display:block;height:100%;background:#fff;animation:yrP 5s linear both}@keyframes yrP{from{width:0}to{width:100%}}
 .yr-x{align-self:flex-end;margin-top:12px;width:36px;height:36px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:17px;cursor:pointer;position:relative;z-index:2}
@@ -6418,7 +6418,7 @@ window.UNG = UNG;
 <script>
 'use strict';
 /* ============================================================ основа ==== */
-const APP = 'VOOB (by BGASHEV) Mini App v1.1314';
+const APP = 'VOOB (by BGASHEV) Mini App v1.1315';
 const API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/STEPS';
 const FEED_API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/voob-feed';   // лента друзей и лайки (v1.420)
 /* v1.694: WEB — возврат с 404.html (GitHub Pages) на нужный адрес, например /friends */
@@ -10595,6 +10595,12 @@ Promise.all([
 ]).then(() => new Promise(r => setTimeout(r, 500))).then(() => { updFab.ok = true; fabY = window.scrollY || 0; fabMiniOn = false; const bx = $('#fab'); if (bx) { bx.classList.remove('mini'); const bb = bx.querySelector('button'); if (bb) bb.style.width = ''; } updFab(); });
 setTimeout(() => { if (!updFab.ok) { updFab.ok = true; updFab(); } }, 3000);
 /* v1.462: раздел «Вес» — карточки проявляются каскадом из размытия, текущий вес «набегает» */
+function appsIntro(v){   // v1.1315: открытие «Приложений» как у остальных разделов: заголовок и карточки мягко поднимаются по очереди
+  if (reducedMotion() || !v.animate) return;
+  const els = [];
+  v.querySelectorAll('.ax-hub .ax-sh > *').forEach(el => { if (el.classList.contains('ax-bn')) els.push(...el.children); else els.push(el); });
+  els.forEach((el, i) => el.animate([{opacity:0, transform:'translateY(16px) scale(.98)'}, {opacity:1, transform:'none'}], {duration:520, delay:Math.min(i, 9) * 55, easing:'cubic-bezier(.2,.8,.2,1)', fill:'backwards'}));
+}
 function statsIntro(v){   // v1.544: плавное открытие «Итогов» — тики-развёртка, дуги, счётчик времени, каскад блоков
   const s = v.querySelector('.stv'); if (!s || reducedMotion()) return;
   [...s.children].forEach((c, i) => c.style.setProperty('--i', i));
@@ -10785,7 +10791,7 @@ function render(){
   if (same) morphSoft(v, html);   // v1.442: та же вкладка — правим только изменившееся, без мерцаний
   else { v.innerHTML = html; revealNew(v);
     tabSlide(v, prevT, rkey);
-    { const dir = rkey === 'app' ? 'ax-in' : prevT === 'app' ? 'ax-out' : ''; if (dir) { v.classList.remove('ax-in', 'ax-out'); void v.offsetWidth; v.classList.add(dir); setTimeout(() => v.classList.remove(dir), 700); } }   /* v1.906: плавный въезд приложения из раздела и возврат назад */ if (S.tab === 'weight') weightIntro(v); if (S.tab === 'stats') statsIntro(v); }
+    { const dir = rkey === 'app' ? 'ax-in' : prevT === 'app' ? 'ax-out' : ''; if (dir) { v.classList.remove('ax-in', 'ax-out'); void v.offsetWidth; v.classList.add(dir); setTimeout(() => v.classList.remove(dir), 700); } }   /* v1.906: плавный въезд приложения из раздела и возврат назад */ if (S.tab === 'weight') weightIntro(v); if (S.tab === 'stats') statsIntro(v); if (rkey === 'apps' && prevT !== 'app') appsIntro(v); }
   updFab();
   bmTween();
   festCountUp();
@@ -14875,7 +14881,7 @@ function actsHTML0(){
 function tabSlide(v, from, to){
   v.classList.remove('tab-l', 'tab-r'); clearTimeout(tabSlide.t);
   const ids = TABS.map(t => t[0]), a = ids.indexOf(from), b = ids.indexOf(to);
-  if (a < 0 || b < 0 || a === b || reducedMotion()) return;
+  if (a < 0 || b < 0 || a === b || to === 'apps' || reducedMotion()) return;   // v1.1315: «Приложения» не въезжают боком — у них свой каскад (appsIntro)
   void v.offsetWidth; v.classList.add(b > a ? 'tab-r' : 'tab-l'); tabSlide.t = setTimeout(() => v.classList.remove('tab-l', 'tab-r'), 460);
 }
 function trS(k){ const d = I18N[curLang()]; return (d && d[k]) || k; }
