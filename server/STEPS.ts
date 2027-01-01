@@ -2496,7 +2496,7 @@ async function routeHabitsRemind(body: any) {
     const { error } = await db.from("habit_reminders").upsert(up, { onConflict: "tg_id,hid" });
     if (error) return fail("Не получилось сохранить напоминания", 500);
   }
-  const drop = (old ?? []).map((o: any) => o.hid).filter((h: string) => !seen.has(h));
+  const drop = (old ?? []).map((o: any) => o.hid).filter((h: string) => !seen.has(h) && (body?.v === 2 || !h.startsWith("_")));   // «_» — вода и вес: старое приложение о них не знает
   if (drop.length) await db.from("habit_reminders").delete().eq("tg_id", me).in("hid", drop);
   return json({ status: "ok", n: rows.length });
 }
@@ -2512,7 +2512,10 @@ async function routeCronHabits(req: Request) {
   let sent = 0;
   for (const [id, list] of by) {
     if (!ok.has(id)) { await db.from("habit_reminders").update({ sent_day: today }).eq("tg_id", id).in("hid", list.map((x: any) => x.hid)); continue; }
-    const text = list.length === 1 ? `⏰ ${list[0].emoji} «${list[0].title}» — пора отметить. Серия ждёт` : `⏰ Пора отметить привычки:\n${list.slice(0, 6).map((x: any) => `${x.emoji} ${x.title}`).join("\n")}`;
+    const own = list.filter((x: any) => String(x.hid).startsWith("_")), hab = list.filter((x: any) => !String(x.hid).startsWith("_"));   // «_» — вода и вес из «Приложений»
+    const parts = [...new Set(own.map((x: any) => `${x.emoji} ${x.title}`))];
+    if (hab.length) parts.push(hab.length === 1 ? `⏰ ${hab[0].emoji} «${hab[0].title}» — пора отметить. Серия ждёт` : `⏰ Пора отметить привычки:\n${hab.slice(0, 6).map((x: any) => `${x.emoji} ${x.title}`).join("\n")}`);
+    const text = parts.join("\n\n");
     const r = await tg("sendMessage", { chat_id: id, text, reply_markup: openBtnMk() }).catch(() => null);
     if (r?.ok) { sent++; await db.from("habit_reminders").update({ sent_day: today }).eq("tg_id", id).in("hid", list.map((x: any) => x.hid)); }
     else await db.from("users").update({ notify_ok: false }).eq("tg_id", id);
