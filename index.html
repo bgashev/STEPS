@@ -5472,7 +5472,7 @@ html.web .ax-hub .ax-bn.hx{gap:16px}@media (min-width:900px){html.web .ax-hub .a
 @font-face{font-family:'Unbounded Afisha';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/unbounded-latin-900-normal.woff2) format('woff2');unicode-range:U+20-7E,U+A0-B4,U+B6-FF,U+131,U+152-153,U+1D5-1D8,U+1DB-1DC,U+1DE-1DF,U+1FA-1FB,U+22A-22D,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+327,U+329,U+1E08-1E09,U+1E2E-1E2F,U+1E4C-1E4F,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
 /* v1.1316: итоги года «Афиша» — большая стеклянная иллюстрация целиком в кадре, крупная цифра */
 .yr-box{background:radial-gradient(120% 70% at 85% 8%,color-mix(in srgb,var(--c) 62%,transparent),transparent 68%),radial-gradient(90% 55% at 0 100%,color-mix(in srgb,var(--c) 34%,transparent),transparent 70%),linear-gradient(170deg,#1c1b26,#101016 60%,#0c0c11);box-shadow:inset 0 0 0 1px #ffffff1f}
-.yr-box::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.yr-box::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .yrc.mrc{background:radial-gradient(90% 140% at 100% 0,#5ce0c399,transparent 60%),linear-gradient(120deg,#1f6fd0,#3b55d6 55%,#6a3fd0);margin-bottom:0}.mrc+.yrc{margin-top:10px}
 /* v1.1318: плашка итогов года «Афиша» */
 .yrc.yra{display:block;height:148px;padding:0;border-radius:26px;isolation:isolate;background:radial-gradient(90% 120% at 88% 10%,#8b6cffaa,transparent 62%),radial-gradient(70% 90% at 0 110%,#ff5d8f66,transparent 70%),linear-gradient(160deg,#221f33,#121119 60%,#0d0c12);box-shadow:inset 0 0 0 1px #ffffff1f;transition:transform .35s cubic-bezier(.3,1.6,.5,1);animation:yraIn .6s cubic-bezier(.2,.9,.25,1) backwards;-webkit-tap-highlight-color:transparent}
@@ -5534,7 +5534,9 @@ html.web .ax-hub .ax-bn.hx{gap:16px}@media (min-width:900px){html.web .ax-hub .a
 @media (prefers-reduced-motion:reduce){.yr-box.burst .yr-art{animation:none}}
 /* v1.1322: переход «Цифры»: год (месяц) с плашки летит на зрителя, за ним проявляется показ */
 .yr-fly{position:absolute;left:0;top:0;z-index:5;white-space:nowrap;color:#fff;pointer-events:none;transform-origin:0 0;will-change:transform,opacity}
-.yr-box::after{transition:opacity .4s}.yr-box.enter::after{opacity:0}
+.yr-dim{position:absolute;inset:0;background:#07060dcc;pointer-events:none}
+@media (max-width:600px){#yrov{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+html.yr-open .yrc,html.yr-open .yrc *,html.yr-open .yrc::after{animation-play-state:paused!important}   /* под показом плашки не анимируются */
 /* v1.1314: «Лига» — друзья и рейтинг одним списком */
 .lgr-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:18px 4px 10px}.lgr-h h3{margin:0;font-size:17px;display:flex;align-items:center;gap:8px}
 .lgr-chip{font-size:11px;font-weight:800;padding:6px 10px;border-radius:99px;background:var(--accent-soft)}
@@ -6557,7 +6559,7 @@ window.UNG = UNG;
 <script>
 'use strict';
 /* ============================================================ основа ==== */
-const APP = 'VOOB (by BGASHEV) Mini App v1.1323';
+const APP = 'VOOB (by BGASHEV) Mini App v1.1324';
 const API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/STEPS';
 const FEED_API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/voob-feed';   // лента друзей и лайки (v1.420)
 /* v1.694: WEB — возврат с 404.html (GitHub Pages) на нужный адрес, например /friends */
@@ -15110,6 +15112,7 @@ function yearFit(){
     let f = v.classList.contains('w') ? 62 : (+v.dataset.n < 100 ? (short ? 150 : 180) : 128);
     const now = v.textContent; if (v.dataset.n) v.textContent = numSep(+v.dataset.n);
     v.style.fontSize = f + 'px';
+    const ink = v.offsetWidth - f * .2; if (ink > max) { f = Math.max(22, Math.floor(f * max / ink) + 1); v.style.fontSize = f + 'px'; }
     while (f > 22 && v.offsetWidth - f * .2 > max) v.style.fontSize = (--f) + 'px';   // .2em — поля .yr-v, чтобы край букв не срезался
     v.textContent = now;
   }
@@ -15122,7 +15125,7 @@ function yearFit(){
 function yearCount(){
   const v = document.querySelector('#yrov .yr-v[data-n]'); if (!v || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const n = +v.dataset.n, t0 = performance.now();
-  const step = t => { if (!v.isConnected) return; const k = Math.min(1, (t - t0) / 900); v.textContent = numSep(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  const step = t => { if (!v.isConnected) return; const k = Math.min(1, (t - t0) / 900); v.firstChild.nodeValue = numSep(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
   v.textContent = '0'; requestAnimationFrame(step);
 }
 /* заставка первого слайда: дни года (месяца) загораются там, где были тренировки, и слетаются в фигуру */
@@ -15168,7 +15171,7 @@ function yearIntro(box){
       const x = p.x + (cx - p.x) * fly * fly, y = p.y + (cy - p.y) * fly, pop = 1 + Math.sin(q * 3.1416) * .9;
       dot(x, y, rad * 2.6 * pop, tint, .22 * q); dot(x, y, rad * pop * (1 + fly * .6), fly > .6 ? '#ffffff' : tint, 1); dot(x, y, rad * .45, '#ffffff', q);
     }
-    c.globalAlpha = 1; num.textContent = numSep(d.n * lit / len);
+    c.globalAlpha = 1; const t2 = numSep(d.n * lit / len); if (num.firstChild.nodeValue !== t2) num.firstChild.nodeValue = t2;
     requestAnimationFrame(step);
   };
   const later = (ms, fn) => YR.ti.push(setTimeout(fn, wait + ms));
@@ -15188,6 +15191,7 @@ function yearIntro(box){
 function yearRun(last){ yearCount(); if (!last) YR.t = setTimeout(() => yearGo(1), 5000); }
 function yearStop(){ YR.lock = 0; clearTimeout(YR.t); YR.ti.forEach(clearTimeout); YR.ti = []; YR.skip = null; }
 /* переход от плашки к показу; только transform и opacity. Возвращает true, если запущен */
+const YR_FLY = 1100;
 function yearEnter(o, card){
   const src = card && (card.querySelector('strong') || card.querySelector('b')), box = o.firstChild;
   if (!src || !o.animate || matchMedia('(prefers-reduced-motion:reduce)').matches) return false;
@@ -15198,17 +15202,21 @@ function yearEnter(o, card){
   const w0 = g.offsetWidth; if (!w0 || !r.width) { g.remove(); return false; }
   const W = o.offsetWidth, H = o.offsetHeight, z = W * .82 / w0;
   g.style.fontSize = fs * z + 'px';   // рисуем сразу в крупном размере, чтобы цифры не мылились
-  const w = g.offsetWidth, h = g.offsetHeight, at = k => `translate(${W / 2 - w * k / 2}px,${H * .45 - h * k / 2}px) scale(${k})`, D = 1250;
-  o.style.animation = 'none'; o.style.backdropFilter = o.style.webkitBackdropFilter = 'none';
-  o.animate([{backgroundColor:'rgba(7,6,13,0)'}, {backgroundColor:'rgba(7,6,13,.8)'}], {duration:520, easing:'ease-out'});
+  const w = g.offsetWidth, h = g.offsetHeight, at = k => `translate(${W / 2 - w * k / 2}px,${H * .45 - h * k / 2}px) scale(${k})`;
+  o.style.animation = 'none'; o.style.background = 'transparent'; o.style.backdropFilter = o.style.webkitBackdropFilter = 'none';
+  // фигура слайда (два десятка размытий) появится после полёта: во время анимации телефон только двигает готовые слои
+  const art = box.querySelector('.yr-art'), fig = art && art.firstElementChild; if (fig) fig.remove();
+  const dim = document.createElement('div'); dim.className = 'yr-dim'; o.insertBefore(dim, box);
+  dim.animate([{opacity:0}, {opacity:1}], {duration:420, easing:'ease-out'});
   g.animate([
     {transform:`translate(${r.left - O.left}px,${r.top - O.top}px) scale(${1 / z})`, opacity:1, easing:'cubic-bezier(.32,.72,0,1)'},
-    {transform:at(1), opacity:1, offset:.44, easing:'linear'},
-    {transform:at(1.06), opacity:1, offset:.56, easing:'cubic-bezier(.5,0,.75,0)'},
-    {transform:at(3), opacity:0}], {duration:D, fill:'forwards'}).onfinish = () => g.remove();
-  box.classList.add('enter');
-  box.animate([{opacity:0, transform:'scale(1.08)'}, {opacity:1, transform:'none'}], {duration:D - 620, delay:600, easing:'cubic-bezier(.22,.8,.28,1)', fill:'backwards'}).onfinish = () => box.classList.remove('enter');
-  src.style.visibility = 'hidden'; setTimeout(() => { src.style.visibility = ''; }, 800);
+    {transform:at(1), opacity:1, offset:.46, easing:'linear'},
+    {transform:at(1.04), opacity:1, offset:.56, easing:'cubic-bezier(.5,0,.75,0)'},
+    {transform:at(1.7), opacity:0}], {duration:YR_FLY, fill:'forwards'});
+  box.animate([{opacity:0}, {opacity:1}], {duration:YR_FLY - 600, delay:600, easing:'ease-in-out', fill:'backwards'});
+  src.style.visibility = 'hidden';
+  setTimeout(() => { g.remove(); dim.remove(); o.style.background = ''; if (fig && art.isConnected) art.appendChild(fig); }, YR_FLY);
+  setTimeout(() => { src.style.visibility = ''; }, 800);
   return true;
 }
 function yearOpen(month, card){
@@ -15225,20 +15233,21 @@ function yearOpen(month, card){
   });
   document.body.appendChild(o);
   const fly = !!card && !matchMedia('(prefers-reduced-motion:reduce)').matches;
-  YR.wait = fly ? 900 : 0; yearDraw(); hap.ok();
-  if (fly && yearEnter(o, card)) YR.lock = performance.now() + 1250;
+  document.documentElement.classList.add('yr-open');
+  YR.wait = fly ? YR_FLY : 0; yearDraw(); hap.ok();
+  if (fly && yearEnter(o, card)) YR.lock = performance.now() + YR_FLY;
 }
 function yearDraw(){
   const o = document.getElementById('yrov'); if (!o) return;
   const S6 = yearSlides(YR.d), last = YR.i === S6.length - 1;
   yearStop();
   o.innerHTML = `<div class="yr-box" style="--c:${YR_TINT[YR.i]}">${AX.gl.defs}${yearArt(YR.i, YR.d)}<div class="yr-bar">${S6.map((_, i) => `<i class="${i < YR.i ? 'done' : i === YR.i ? (last ? 'done' : 'cur') : ''}"></i>`).join('')}</div><div class="yr-top"><span class="yr-brand">VOOB</span><button type="button" class="yr-x" aria-label="Закрыть">✕</button></div><div class="yr-sl">${S6[YR.i]}</div>${last ? `<button type="button" class="yr-sh">${IC('share', 18)}<span>Поделиться</span></button>` : ''}</div>`;
-  yearFit(); setTimeout(yearFit, 60); if (document.fonts) document.fonts.ready.then(yearFit);
+  yearFit(); if (!YR.wait) setTimeout(yearFit, 60); if (document.fonts) document.fonts.ready.then(yearFit);
   if (YR.intro) { YR.intro = false; if (yearIntro(o.firstChild)) return; }   // заставка играет один раз, при открытии
   yearRun(last);
 }
 function yearGo(k){ const n = clamp(YR.i + k, 0, 5); if (n === YR.i) return; YR.i = n; hap.tap(); yearDraw(); }
-function yearClose(){ yearStop(); const o = document.getElementById('yrov'); if (o) o.remove(); }
+function yearClose(){ yearStop(); document.documentElement.classList.remove('yr-open'); const o = document.getElementById('yrov'); if (o) o.remove(); }
 async function yearShare(){
   const d = YR.d, cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1920; const c = cv.getContext('2d');
   c.fillStyle = '#101016'; c.fillRect(0, 0, 1080, 1920);
