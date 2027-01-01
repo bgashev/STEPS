@@ -34,3 +34,6 @@ begin
   delete from pro_subs where tg_id = p_tg;
   delete from users where tg_id = p_tg;
 end $function$;
+
+-- Сервер (service_role) вызывает функцию при окончательном удалении; права не было, из-за этого удаление не выполнялось.
+grant execute on function public.delete_account(bigint) to service_role;
