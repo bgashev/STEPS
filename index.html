@@ -5408,6 +5408,22 @@ html.web .ax-hub .ax-bn.hx{gap:16px}@media (min-width:900px){html.web .ax-hub .a
 .yr-box{background:radial-gradient(120% 70% at 85% 8%,color-mix(in srgb,var(--c) 62%,transparent),transparent 68%),radial-gradient(90% 55% at 0 100%,color-mix(in srgb,var(--c) 34%,transparent),transparent 70%),linear-gradient(170deg,#1c1b26,#101016 60%,#0c0c11);box-shadow:inset 0 0 0 1px #ffffff1f}
 .yr-box::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .yrc.mrc{background:radial-gradient(90% 140% at 100% 0,#5ce0c399,transparent 60%),linear-gradient(120deg,#1f6fd0,#3b55d6 55%,#6a3fd0);margin-bottom:0}.mrc+.yrc{margin-top:10px}
+/* v1.1318: плашка итогов года «Афиша» */
+.yrc.yra{display:block;height:148px;padding:0;border-radius:26px;isolation:isolate;background:radial-gradient(90% 120% at 88% 10%,#8b6cffaa,transparent 62%),radial-gradient(70% 90% at 0 110%,#ff5d8f66,transparent 70%),linear-gradient(160deg,#221f33,#121119 60%,#0d0c12);box-shadow:inset 0 0 0 1px #ffffff1f;transition:transform .35s cubic-bezier(.3,1.6,.5,1);animation:yraIn .6s cubic-bezier(.2,.9,.25,1) backwards;-webkit-tap-highlight-color:transparent}
+.yrc.yra::after{display:none}.yrc.yra:active{transform:scale(.975)}@keyframes yraIn{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.yra-tx{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 20px}
+.yra em{font-style:normal;font-size:11px;line-height:1.35;font-weight:800;letter-spacing:.24em;text-transform:uppercase;opacity:.7}
+.yra strong{display:flex;font:900 58px/1.08 'Unbounded Afisha',Unbounded,system-ui,sans-serif;letter-spacing:-.045em;margin:2px 0 4px -3px}
+.yra strong i{font-style:normal;padding:0 .02em;background:linear-gradient(180deg,#fff 40%,#c7b6ff);-webkit-background-clip:text;background-clip:text;color:transparent;animation:yraDig .75s cubic-bezier(.2,1.3,.3,1) backwards;animation-delay:calc(var(--i)*80ms + .15s)}
+@keyframes yraDig{from{opacity:0;transform:translateY(24px) rotate(8deg)}}
+.yra small{display:block;max-width:200px;margin:0;opacity:1;color:#ffffffb8;font-size:12.5px;line-height:1.3;font-weight:600}
+.yra-cup{position:absolute;right:2px;top:12px;width:122px;height:122px;z-index:2;pointer-events:none;animation:yraCup .9s .25s cubic-bezier(.2,1.25,.3,1) backwards}
+@keyframes yraCup{from{opacity:0;transform:translateY(-30px) rotate(22deg) scale(.6)}}
+.yra-cup .gla,.yra-cup .gla .glst,.yra-cup .gla .glst>svg{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.yra-cup .gla{padding:0;margin:0;z-index:0;-webkit-mask-image:none;mask-image:none;transform:rotate(9deg);filter:drop-shadow(0 14px 22px #8b6cff66)}
+.yra-spk{position:absolute;z-index:1;width:9px;height:9px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;pointer-events:none;animation:yraTw 3.2s ease-in-out infinite}
+@keyframes yraTw{0%,55%,100%{opacity:0;transform:scale(.3)}75%{opacity:.9;transform:scale(1) rotate(45deg)}}
+@media (prefers-reduced-motion:reduce){.yrc.yra,.yra *{animation:none!important}.yra-spk{display:none}}
 .yr-art{position:absolute;left:7%;top:90px;width:300px;aspect-ratio:1;pointer-events:none;animation:yrArt .85s cubic-bezier(.2,1.1,.3,1) both}
 .yr-art .gla{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;-webkit-mask-image:none;mask-image:none;z-index:0;filter:drop-shadow(0 24px 40px color-mix(in srgb,var(--c) 55%,transparent))}
 .yr-art .gla .glst>svg{width:100%;height:100%;overflow:visible}
@@ -6446,7 +6462,7 @@ window.UNG = UNG;
 <script>
 'use strict';
 /* ============================================================ основа ==== */
-const APP = 'VOOB (by BGASHEV) Mini App v1.1317';
+const APP = 'VOOB (by BGASHEV) Mini App v1.1318';
 const API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/STEPS';
 const FEED_API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/voob-feed';   // лента друзей и лайки (v1.420)
 /* v1.694: WEB — возврат с 404.html (GitHub Pages) на нужный адрес, например /friends */
@@ -14927,7 +14943,12 @@ function yearData(ws, y){
 }
 function yearCard(ws){
   const y = yearNum(); if (!y || !ws.some(w => String(w.date).startsWith(y + '-'))) return '';
-  return `<button type="button" class="yrc" data-act="yropen"><span><b translate="no">${trS('Твой {0}').replace('{0}', y)}</b><small>Год в движении за минуту</small></span><span class="go">${IC('stats', 20)}</span></button>`;
+  /* v1.1318: «Афиша» — крупный год и стеклянный кубок. Кубок собираем один раз: id внутри него растут с каждым вызовом, и экран перерисовывался бы зря */
+  const cup = yearCard.cup || (yearCard.cup = AX.gl.art(AX.gl.cup()));
+  const words = trS('Твой {0}').split('{0}').map(x => x.trim()).filter(Boolean).join(' ');   // в казахском слова стоят по обе стороны года
+  const digits = String(y).split('').map((c, i) => `<i style="--i:${i}">${c}</i>`).join('');
+  const sparks = [[208, 14, 0], [232, 126, 1.1], [326, 20, 2.1], [320, 126, 1.8]].map(p => `<i class="yra-spk" style="left:${p[0]}px;top:${p[1]}px;animation-delay:${p[2]}s"></i>`).join('');
+  return `<button type="button" class="yrc yra" data-act="yropen" aria-label="${trS('Твой {0}').replace('{0}', y)}">${AX.gl.defs}${sparks}<span class="yra-tx"><em translate="no">${words}</em><strong translate="no">${digits}</strong><small>Год в движении за минуту</small></span><span class="yra-cup"><span class="gla"><span class="glst">${cup}</span></span></span></button>`;
 }
 const YR = {i:0, d:null, t:0};
 const YR_G = ['linear-gradient(165deg,#5b43e8,#2a1a6e)', 'linear-gradient(165deg,#e0567a,#5a1f63)', 'linear-gradient(165deg,#1fa58a,#0b3d52)', 'linear-gradient(165deg,#f08a3e,#7a2350)', 'linear-gradient(165deg,#2f6bf0,#14205c)', 'linear-gradient(165deg,#7b4fe0,#b43f86 60%,#e0704a)'];
@@ -17971,7 +17992,7 @@ function fitFrames(root){
   (root || document).querySelectorAll('.fav[class*=" fr-"]:not([data-fro]),.ava[class*=" fr-"]:not([data-fro])').forEach(el => { el.dataset.fro = '1'; frRO.observe(el); });
 }
 const offIO = window.IntersectionObserver ? new IntersectionObserver(es => { for (const e of es) e.target.classList.toggle('offv', !e.isIntersecting); }, {rootMargin:'120px'}) : null;
-function watchOff(){ if (offIO) document.querySelectorAll('.fav[class*=" fr-"]:not([data-off]),.ava[class*=" fr-"]:not([data-off]),.hbgfx:not([data-off])').forEach(el => { el.dataset.off = '1'; offIO.observe(el); }); }
+function watchOff(){ if (offIO) document.querySelectorAll('.fav[class*=" fr-"]:not([data-off]),.ava[class*=" fr-"]:not([data-off]),.hbgfx:not([data-off]),.yra:not([data-off])').forEach(el => { el.dataset.off = '1'; offIO.observe(el); }); }
 try { new MutationObserver(() => { if (!fitFrames.t) fitFrames.t = requestAnimationFrame(() => { fitFrames.t = 0; fitFrames(); watchOff(); }); })
   .observe(document.body, {childList:true, subtree:true}); } catch (e) {}
 /* объявления от команды VOOB: подарок, уведомление, акция */
