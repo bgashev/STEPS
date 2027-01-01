@@ -1570,7 +1570,7 @@ async function routeCronRemind(req: Request) {
   if (hour < 11 || hour >= 21) return json({ status: "quiet" });
   const cool = new Date(Date.now() - 20 * 3600 * 1000).toISOString();
   const { data: us } = await db.from("users").select("tg_id, first_name, handle, created_at, remind_n, remind_at, notify_ok")
-    .eq("notify_ok", true).or("blocked.is.null,blocked.eq.false").is("delete_at", null).lt("remind_n", 3).limit(400);
+    .eq("notify_ok", true).or("blocked.is.null,blocked.eq.false").is("delete_at", null).order("created_at", { ascending: false }).limit(1000);   // remind_n ограничивает только тех, у кого нет ни одной тренировки
   let sent = 0;
   for (const u of us ?? []) {
     if (u.remind_at && u.remind_at > cool) continue;
@@ -1588,15 +1588,23 @@ async function routeCronRemind(req: Request) {
     }
     let text = "";
     if (days.size === 0) {
+      if (u.remind_n >= 3) continue;
       const need = [20 * 3600e3, 3 * DAY, 7 * DAY][u.remind_n];
       if (age >= need) text = [
         `👟 ${u.first_name || "Привет"}, твой первый шаг в VOOB — одно касание. Награда и достижение «Первый шаг» уже ждут.`,
         `🎁 В VOOB идёт неделя новичка: тебя ждёт награда дня. Загляни — это быстро.`,
         `✨ Последнее напоминание: отметь первую прогулку в VOOB — и получишь уровень, XP и достижение.`,
       ][u.remind_n];
-    } else if (!days.has(today) && days.has(today - 1)) {
+    } else if (lday(new Date(u.created_at).getTime()) + 7 === today) {   // итог первой недели: один календарный день, cooldown не даёт повторить
+      const week = (ws ?? []).filter((r: any) => { const d = dnum(r.data?.date); return d != null && d > today - 8; });
+      const min = Math.round(week.reduce((a: number, r: any) => a + (Number(r.data?.minutes) || 0), 0));
+      if (week.length) text = `📊 ${u.first_name || "Привет"}, твоя первая неделя в VOOB: тренировок ${week.length}, в движении ${min} мин. Открой «Итоги» и поделись с друзьями.`;
+    } else if (!days.has(today) && days.has(today - 1) && hour >= 17) {
       let run = 0; for (let d = today - 1; days.has(d); d--) run++;
-      if (run >= 3 && hour >= 17) text = `🔥 Серия ${run} дн. подряд — сегодня ещё без тренировки. Отметь её, пока серия не прервалась.`;
+      const fresh = age < 14 * DAY;
+      if (run >= 3) text = `🔥 Серия ${run} дн. подряд — сегодня ещё без тренировки. Отметь её, пока серия не прервалась.`;
+      else if (fresh && run === 1) text = `👟 ${u.first_name || "Привет"}, вчера было начало. 10 минут прогулки сегодня, и это уже серия из 2 дней.`;
+      else if (fresh && run === 2) text = `✨ Ещё одна тренировка сегодня, и у тебя серия из 3 дней.`;
     }
     if (!text) continue;
     const r = await tg("sendMessage", { chat_id: u.tg_id, text, reply_markup: openBtnMk() });
