@@ -1330,7 +1330,7 @@ async function routeBot(req: Request) {
     return new Response("ok");
   }
   if (/^\/paysupport(@\w+)?$/.test(text)) {
-    await tg("sendMessage", { chat_id: msg.chat.id, text: "Помощь с оплатой VOOB.\n\nОпиши проблему одним сообщением через «Идеи и жалобы» в программе (Профиль → Ник и профиль) или напиши разработчику. Если PRO не включился после оплаты — он включится вручную или звёзды вернутся.\n\nУсловия: PRO продлевает доступ к дополнительным функциям на оплаченный срок; автопродления нет." });
+    await tg("sendMessage", { chat_id: msg.chat.id, text: "Помощь с оплатой VOOB.\n\nСейчас всё в VOOB бесплатно, покупок нет. Вопрос по прежней оплате или возврату напиши на voob@ibvv.ru или через «Идеи и жалобы» в приложении.\n\nОферта: https://voob.kz/offer/" });
     return new Response("ok");
   }
   const rf = text.match(/^\/refund\s+(\S+)$/);
