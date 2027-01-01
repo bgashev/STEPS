@@ -5396,23 +5396,33 @@ html.web .ax-hub .ax-bn.hx{gap:16px}@media (min-width:900px){html.web .ax-hub .a
 .yr-k{font-size:15px;font-weight:700;opacity:.75}.yr-v{font:800 76px/1 Unbounded,system-ui,sans-serif;letter-spacing:-3px;word-break:break-word}.yr-v.s{font-size:42px;letter-spacing:-1.5px;line-height:1.1}.yr-t{font-size:18px;line-height:1.4;font-weight:600}
 .yr-sum{display:grid;grid-template-columns:1fr 1fr;gap:10px}.yr-sum div{background:#ffffff1f;border-radius:18px;padding:14px}.yr-sum b{display:block;font-size:24px;font-weight:800}.yr-sum small{opacity:.75;font-size:12px}
 .yr-sh{position:relative;z-index:2;border:0;border-radius:99px;height:50px;font:inherit;font-weight:800;font-size:15px;background:#fff;color:#1a1030;cursor:pointer}
-/* v1.1316: итоги года в стиле плашек «Приложений» — тёмная основа, свечение цвета слайда, стеклянная иллюстрация, зерно */
+@font-face{font-family:'Unbounded Afisha';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/unbounded-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+20,U+A0,U+301,U+400-45F,U+490-491,U+2116}
+@font-face{font-family:'Unbounded Afisha';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/unbounded-cyrillic-ext-500-normal.woff2) format('woff2');unicode-range:U+20,U+A0,U+20B4}
+@font-face{font-family:'Unbounded Afisha';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/unbounded-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+20,U+A0,U+100-130,U+132-151,U+154-181,U+186-18A,U+18E-194,U+196-1A1,U+1A4-1A5,U+1A9-1AA,U+1AC-1B9,U+1C0-1F5,U+1F8-220,U+226-233,U+237-23E,U+241-254,U+256-257,U+259,U+25B,U+25F-261,U+263-26A,U+26C,U+26F,U+271-272,U+275,U+278,U+27D-27E,U+283-284,U+288-28C,U+28E,U+292,U+294-295,U+298,U+29D,U+2A7,U+2B0-2B3,U+2B7-2B9,U+2BC,U+2BE-2C1,U+2C7-2C9,U+2DD,U+2E1-2E3,U+300-301,U+303-304,U+306-309,U+30B-30C,U+30F,U+311,U+31B,U+323-326,U+328-329,U+32D-32E,U+330-331,U+1D7D,U+1DBB,U+1DBF,U+1E00-1E9B,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6,U+20A9,U+20AB,U+20AD,U+20B1-20B2,U+20B4-20B5,U+20B8-20BA,U+20BC-20BD,U+2C63-2C66,U+2C6D-2C70,U+2C72-2C73,U+A726-A727,U+A78B-A78D,U+A798-A799,U+A7AA,U+A7AC-A7AE,U+A7B2-A7B7}
+@font-face{font-family:'Unbounded Afisha';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/unbounded-latin-500-normal.woff2) format('woff2');unicode-range:U+20-7E,U+A0-B4,U+B6-FF,U+131,U+152-153,U+1D5-1D8,U+1DB-1DC,U+1DE-1DF,U+1FA-1FB,U+22A-22D,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+327,U+329,U+1E08-1E09,U+1E2E-1E2F,U+1E4C-1E4F,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:'Unbounded Afisha';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/unbounded-cyrillic-900-normal.woff2) format('woff2');unicode-range:U+20,U+A0,U+301,U+400-45F,U+490-491,U+2116}
+@font-face{font-family:'Unbounded Afisha';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/unbounded-cyrillic-ext-900-normal.woff2) format('woff2');unicode-range:U+20,U+A0,U+20B4}
+@font-face{font-family:'Unbounded Afisha';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/unbounded-latin-ext-900-normal.woff2) format('woff2');unicode-range:U+20,U+A0,U+100-130,U+132-151,U+154-181,U+186-18A,U+18E-194,U+196-1A1,U+1A4-1A5,U+1A9-1AA,U+1AC-1B9,U+1C0-1F5,U+1F8-220,U+226-233,U+237-23E,U+241-254,U+256-257,U+259,U+25B,U+25F-261,U+263-26A,U+26C,U+26F,U+271-272,U+275,U+278,U+27D-27E,U+283-284,U+288-28C,U+28E,U+292,U+294-295,U+298,U+29D,U+2A7,U+2B0-2B3,U+2B7-2B9,U+2BC,U+2BE-2C1,U+2C7-2C9,U+2DD,U+2E1-2E3,U+300-301,U+303-304,U+306-309,U+30B-30C,U+30F,U+311,U+31B,U+323-326,U+328-329,U+32D-32E,U+330-331,U+1D7D,U+1DBB,U+1DBF,U+1E00-1E9B,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6,U+20A9,U+20AB,U+20AD,U+20B1-20B2,U+20B4-20B5,U+20B8-20BA,U+20BC-20BD,U+2C63-2C66,U+2C6D-2C70,U+2C72-2C73,U+A726-A727,U+A78B-A78D,U+A798-A799,U+A7AA,U+A7AC-A7AE,U+A7B2-A7B7}
+@font-face{font-family:'Unbounded Afisha';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/unbounded-latin-900-normal.woff2) format('woff2');unicode-range:U+20-7E,U+A0-B4,U+B6-FF,U+131,U+152-153,U+1D5-1D8,U+1DB-1DC,U+1DE-1DF,U+1FA-1FB,U+22A-22D,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+327,U+329,U+1E08-1E09,U+1E2E-1E2F,U+1E4C-1E4F,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+/* v1.1316: итоги года «Афиша» — большая стеклянная иллюстрация целиком в кадре, крупная цифра */
 .yr-box{background:radial-gradient(120% 70% at 85% 8%,color-mix(in srgb,var(--c) 62%,transparent),transparent 68%),radial-gradient(90% 55% at 0 100%,color-mix(in srgb,var(--c) 34%,transparent),transparent 70%),linear-gradient(170deg,#1c1b26,#101016 60%,#0c0c11);box-shadow:inset 0 0 0 1px #ffffff1f}
 .yr-box::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.yr-art{position:absolute;right:-7%;top:17%;width:min(84%,340px);aspect-ratio:1;pointer-events:none;animation:yrArt .8s cubic-bezier(.2,1.1,.3,1) both}
-.yr-art .gla{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;transform:rotate(6deg);-webkit-mask-image:none;mask-image:none;z-index:0;filter:drop-shadow(0 24px 40px color-mix(in srgb,var(--c) 55%,transparent))}
+.yrc.mrc{background:radial-gradient(90% 140% at 100% 0,#5ce0c399,transparent 60%),linear-gradient(120deg,#1f6fd0,#3b55d6 55%,#6a3fd0);margin-bottom:0}.mrc+.yrc{margin-top:10px}
+.yr-art{position:absolute;left:7%;top:90px;width:300px;aspect-ratio:1;pointer-events:none;animation:yrArt .85s cubic-bezier(.2,1.1,.3,1) both}
+.yr-art .gla{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;-webkit-mask-image:none;mask-image:none;z-index:0;filter:drop-shadow(0 24px 40px color-mix(in srgb,var(--c) 55%,transparent))}
 .yr-art .gla .glst>svg{width:100%;height:100%;overflow:visible}
-.yr-art.a5{top:13%;right:50%;margin-right:-110px;width:220px}
-@keyframes yrArt{from{opacity:0;transform:translate(46px,-22px) scale(.72) rotate(14deg)}}
-.yr-bar,.yr-sl,.yr-x,.yr-sh{position:relative;z-index:2}
-.yr-sl{justify-content:flex-end;padding-bottom:7%}
-.yr-k{align-self:flex-start;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:99px;background:color-mix(in srgb,var(--c) 28%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 70%,transparent);opacity:1}
-.yr-v{font-size:88px;text-shadow:0 8px 30px #000a}
-.yr-v.s{font-size:46px;letter-spacing:-1.5px;line-height:1.08}
-.yr-t{color:#ffffffd0}.yr-t b{color:#fff}
-.yr-sum div{background:linear-gradient(160deg,#ffffff1c,#ffffff0a);box-shadow:inset 0 1px 0 #ffffff2e,inset 0 0 0 1px #ffffff14}
-.yr-sum b{font-family:Unbounded,system-ui,sans-serif;letter-spacing:-.8px}
-@media (max-height:700px){.yr-art{width:250px;top:14%}.yr-v{font-size:68px}.yr-art.a5{display:none}}
+@keyframes yrArt{from{opacity:0;transform:translateY(-26px) scale(.74) rotate(10deg)}}
+.yr-bar,.yr-top,.yr-sl,.yr-sh{position:relative;z-index:2}
+.yr-top{display:flex;justify-content:space-between;align-items:center;margin-top:12px}.yr-brand{font:900 15px 'Unbounded Afisha',Unbounded,system-ui,sans-serif;letter-spacing:.02em;opacity:.9}.yr-top .yr-x{margin:0;align-self:auto}
+.yr-sl{flex:none;margin-top:auto;display:block}
+.yr-k{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;opacity:1}.yr-k i{flex:1;height:1px;background:linear-gradient(90deg,#ffffff66,transparent)}.yr-k em{font-style:normal;letter-spacing:.08em;opacity:.55}
+.yr-v{width:max-content;white-space:nowrap;word-break:normal;font:900 130px/.98 'Unbounded Afisha',Unbounded,system-ui,sans-serif;letter-spacing:-.05em;margin:12px 0 0 -3px;padding-bottom:6px;font-variant-numeric:tabular-nums;text-shadow:none;background:linear-gradient(180deg,#fff 45%,color-mix(in srgb,var(--c) 45%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent}
+.yr-u{font:500 min(23px,5.9vw)/1.25 'Unbounded Afisha',Unbounded,system-ui,sans-serif;letter-spacing:-.03em;color:color-mix(in srgb,var(--c) 40%,#fff)}.yr-u b{font-weight:500}
+.yr-t{margin-top:8px;font-size:16px;line-height:1.45;font-weight:500;color:#ffffffb8}
+.yr-sum{margin-top:14px}.yr-sum div{background:linear-gradient(160deg,#ffffff1c,#ffffff0a);box-shadow:inset 0 1px 0 #ffffff2e,inset 0 0 0 1px #ffffff14}
+.yr-sum b{font-family:'Unbounded Afisha',Unbounded,system-ui,sans-serif;letter-spacing:-.8px}.yr-sl .yr-sum+.yr-t{text-align:center;margin-top:12px}
+.yr-sh{display:flex;align-items:center;justify-content:center;gap:9px;align-self:center;margin-top:16px;padding:0 26px;flex:none}
+@media (max-height:700px){.yr-v{margin-top:8px}.yr-u{font-size:min(20px,5.6vw)}}
 @media (prefers-reduced-motion:reduce){.yr-art,.yr-art .glst{animation:none!important}}
 /* v1.1314: «Лига» — друзья и рейтинг одним списком */
 .lgr-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:18px 4px 10px}.lgr-h h3{margin:0;font-size:17px;display:flex;align-items:center;gap:8px}
@@ -6436,7 +6446,7 @@ window.UNG = UNG;
 <script>
 'use strict';
 /* ============================================================ основа ==== */
-const APP = 'VOOB (by BGASHEV) Mini App v1.1315';
+const APP = 'VOOB (by BGASHEV) Mini App v1.1316';
 const API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/STEPS';
 const FEED_API = 'https://nszndchtspjtlravojda.supabase.co/functions/v1/voob-feed';   // лента друзей и лайки (v1.420)
 /* v1.694: WEB — возврат с 404.html (GitHub Pages) на нужный адрес, например /friends */
@@ -9486,7 +9496,7 @@ function viewStats(){
   let h = `<div class="stv"><div class="head"><div><h1>Итоги</h1><div class="sub">${ws.length ? 'Всё, что ты сделал — по любым видам активности' : 'Здесь соберётся вся твоя активность'}</div></div></div>
     <div class="sp-wrap" style="margin-bottom:6px">${seg('sp', [['7', '7 дней'], ['30', '30 дней'], ['12m', '12 месяцев'], ['all', 'Всё время']], 'fit')}</div>`;
   if (!ws.length) return h + `<div class="card empty"><div class="badge">${IC('stats', 30)}</div><h3 style="justify-content:center">Пока нечего подводить</h3><div class="muted">Добавь первую тренировку — любой вид: бег, силовые, йога, плавание. Итоги появятся здесь.</div></div></div><div class="wdock-sp"></div>`;
-  h += yearCard(ws);
+  h += monthCard(ws) + yearCard(ws);
   h += '<!--H-->';
   if (n) {
     h += '<!--L-->';
@@ -14917,7 +14927,7 @@ function yearData(ws, y){
 }
 function yearCard(ws){
   const y = yearNum(); if (!y || !ws.some(w => String(w.date).startsWith(y + '-'))) return '';
-  return `<button type="button" class="yrc" data-act="yropen"><span><b>Твой ${y}</b><small>Год в движении за минуту</small></span><span class="go">${IC('stats', 20)}</span></button>`;
+  return `<button type="button" class="yrc" data-act="yropen"><span><b translate="no">${trS('Твой {0}').replace('{0}', y)}</b><small>Год в движении за минуту</small></span><span class="go">${IC('stats', 20)}</span></button>`;
 }
 const YR = {i:0, d:null, t:0};
 const YR_G = ['linear-gradient(165deg,#5b43e8,#2a1a6e)', 'linear-gradient(165deg,#e0567a,#5a1f63)', 'linear-gradient(165deg,#1fa58a,#0b3d52)', 'linear-gradient(165deg,#f08a3e,#7a2350)', 'linear-gradient(165deg,#2f6bf0,#14205c)', 'linear-gradient(165deg,#7b4fe0,#b43f86 60%,#e0704a)'];
@@ -14927,19 +14937,74 @@ function yearArt(i, d){
   const G = AX.gl, em = e => () => G.hold(e, '#9a7dff'), src = [em('🏋️'), em('⏰'), em(d.em), G.cal, G.fire, G.cup][i];
   return `<div class="yr-art a${i}"><div class="gla"><div class="glst">${G.art(src())}</div></div></div>`;
 }
+const YR_W = {en:{'тренировка':'workout','тренировки':'workouts','тренировок':'workouts','минута':'minute','минуты':'minutes','минут':'minutes','день подряд':'day in a row','дня подряд':'days in a row','дней подряд':'days in a row','Активных дней:':'Active days:','Это время ты подарил себе.':'Time you gave to yourself.','Твой главный вид активности.':'Your number one activity.','Твой самый активный месяц.':'Your most active month.','Без единого пропуска.':'Not a single day skipped.'},
+  kk:{'тренировка':'жаттығу','тренировки':'жаттығу','тренировок':'жаттығу','минута':'минут','минуты':'минут','минут':'минут','день подряд':'күн қатарынан','дня подряд':'күн қатарынан','дней подряд':'күн қатарынан','Активных дней:':'Белсенді күндер:','Это время ты подарил себе.':'Бұл уақытты өзіңе сыйладың.','Твой главный вид активности.':'Сенің басты белсенділік түрің.','Твой самый активный месяц.':'Ең белсенді айың.','Без единого пропуска.':'Бірде-бір күн үзіліссіз.'}};
+Object.assign(YR_W.en, {'активный день':'active day','активных дня':'active days','Итоги {0}':'{0} in review','Итоги месяца':'Month in review','Итоги месяца за минуту':'Your month in a minute','Раз за месяц:':'Times this month:','Лучший день':'Best day','Твой самый активный день.':'Your most active day.','Увидимся в следующем месяце':'See you next month','В этом месяце пока нет тренировок':'No workouts this month yet'});
+Object.assign(YR_W.kk, {'активный день':'белсенді күн','активных дня':'белсенді күн','Итоги {0}':'{0} қорытындысы','Итоги месяца':'Ай қорытындысы','Итоги месяца за минуту':'Айың бір минутта','Раз за месяц:':'Айына неше рет:','Лучший день':'Ең үздік күн','Твой самый активный день.':'Ең белсенді күнің.','Увидимся в следующем месяце':'Келесі айда кездескенше','В этом месяце пока нет тренировок':'Бұл айда әзірге жаттығу жоқ'});
+for (const l in YR_W) for (const k in YR_W[l]) if (I18N[l] && !I18N[l][k]) I18N[l][k] = YR_W[l][k];
+const yrStats = (d, a, b) => [[numSep(d.n), plural(d.n, ['тренировка', 'тренировки', 'тренировок'])], [numSep(d.min), plural(d.min, ['минута', 'минуты', 'минут'])], [String(a), plural(a, ['активный день', 'активных дня', 'активных дней'])], [numSep(b), 'очков XP']];
+const yrSum = d => `<div class="yr-sum">${yrStats(d, d.days, d.xp).map(r => `<div><b>${r[0]}</b><small>${r[1]}</small></div>`).join('')}</div>`;
 function yearSlides(d){
-  const sl = (k, v, t, small) => `<div class="yr-k">${k}</div><div class="yr-v${small ? ' s' : ''}">${v}</div><div class="yr-t">${t}</div>`;
+  const head = (k, i) => `<div class="yr-k"><span>${k}</span><i></i><em>0${i + 1} / 06</em></div>`;
+  const num = (n) => `<div class="yr-v" data-n="${n}">${numSep(n)}</div>`, word = w => `<div class="yr-v w">${w}</div>`;
+  const sl = (i, k, v, u, t) => `${head(k, i)}${v}<div class="yr-u">${u}</div><div class="yr-t">${t}</div>`;
+  if (d.mo) return [
+    sl(0, `<span translate="no">${d.name} ${d.y}</span>`, num(d.n), `<span>${plural(d.n, ['тренировка', 'тренировки', 'тренировок'])}</span>`, `<span>Активных дней:</span> ${d.days}`),
+    sl(1, 'В движении', num(d.min), `<span>${plural(d.min, ['минута', 'минуты', 'минут'])}</span>`, 'Это время ты подарил себе.'),
+    sl(2, 'Любимый вид', word(d.fav), `<span>Раз за месяц:</span> <b>${d.favN}</b>`, 'Твой главный вид активности.'),
+    sl(3, 'Лучший день', word(`<span translate="no">${d.topDay}</span>`), `<span>Минут в движении:</span> <b>${numSep(d.topMin)}</b>`, 'Твой самый активный день.'),
+    sl(4, 'Лучшая серия', num(d.best), `<span>${plural(d.best, ['день подряд', 'дня подряд', 'дней подряд'])}</span>`, 'Без единого пропуска.'),
+    `${head(`<span>Итоги месяца</span>`, 5)}${yrSum(d)}<div class="yr-t">Увидимся в следующем месяце</div>`
+  ];
   return [
-    sl(`Твой ${d.y}`, numSep(d.n), 'тренировок за год'),
-    sl('В движении', numSep(d.min), 'минут. Это время ты подарил себе'),
-    sl('Любимый вид', d.fav, `<span>Раз за год:</span> <b>${d.favN}</b>`, true),
-    sl('Лучший месяц', d.month, `<span>Минут в движении:</span> <b>${numSep(d.monthMin)}</b>`, true),
-    sl('Лучшая серия', d.best, 'дней подряд'),
-    `<div class="yr-k">Итоги ${d.y}</div><div class="yr-sum"><div><b>${numSep(d.n)}</b><small>тренировок</small></div><div><b>${numSep(d.min)}</b><small>минут</small></div><div><b>${d.days}</b><small>активных дней</small></div><div><b>${numSep(d.xp)}</b><small>очков XP</small></div></div><div class="yr-t">Увидимся в новом году движения</div>`
+    sl(0, `<span translate="no">${trS('Твой {0}').replace('{0}', d.y)}</span>`, num(d.n), `<span>${plural(d.n, ['тренировка', 'тренировки', 'тренировок'])}</span>`, `<span>Активных дней:</span> ${d.days}`),
+    sl(1, 'В движении', num(d.min), `<span>${plural(d.min, ['минута', 'минуты', 'минут'])}</span>`, 'Это время ты подарил себе.'),
+    sl(2, 'Любимый вид', word(d.fav), `<span>Раз за год:</span> <b>${d.favN}</b>`, 'Твой главный вид активности.'),
+    sl(3, 'Лучший месяц', word(d.month), `<span>Минут в движении:</span> <b>${numSep(d.monthMin)}</b>`, 'Твой самый активный месяц.'),
+    sl(4, 'Лучшая серия', num(d.best), `<span>${plural(d.best, ['день подряд', 'дня подряд', 'дней подряд'])}</span>`, 'Без единого пропуска.'),
+    `${head(`<span translate="no">${trS('Итоги {0}').replace('{0}', d.y)}</span>`, 5)}${yrSum(d)}<div class="yr-t">Увидимся в новом году движения</div>`
   ];
 }
-function yearOpen(){
-  const y = yearNum() || new Date().getFullYear(), d = yearData(valid(), y); if (!d) { toast('За этот год пока нет тренировок'); return; }
+/* итоги месяца: тот же «Афиша»-показ; без тренировок в текущем месяце их нет вообще */
+const YR_MN = {ru:MONF.map(m => m[0].toUpperCase() + m.slice(1)), en:['January','February','March','April','May','June','July','August','September','October','November','December'], kk:['Қаңтар','Ақпан','Наурыз','Сәуір','Мамыр','Маусым','Шілде','Тамыз','Қыркүйек','Қазан','Қараша','Желтоқсан']};
+const YR_MG = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+function monthNow(ws){ const t = new Date(), m = t.getMonth(), key = t.getFullYear() + '-' + String(m + 1).padStart(2, '0') + '-'; return {y:t.getFullYear(), m, a:ws.filter(w => String(w.date).startsWith(key))}; }
+function monthData(ws){
+  const {y, m, a} = monthNow(ws); if (!a.length) return null;
+  const d = yearData(a, y), by = {}; for (const w of a) { const k = +w.date.slice(8, 10); by[k] = (by[k] || 0) + (+w.minutes || 0); }
+  const top = Object.entries(by).sort((x, z) => z[1] - x[1])[0], l = YR_MN[curLang()] ? curLang() : 'ru';
+  return Object.assign(d, {mo:true, name:YR_MN[l][m], topDay:top[0] + ' ' + (l === 'ru' ? YR_MG[m] : YR_MN[l][m]), topMin:Math.round(top[1])});
+}
+function monthCard(ws){
+  const {m, a} = monthNow(ws); if (!a.length) return '';
+  return `<button type="button" class="yrc mrc" data-act="mropen"><span><b translate="no">${YR_MN[curLang()] ? YR_MN[curLang()][m] : YR_MN.ru[m]}</b><small>Итоги месяца за минуту</small></span><span class="go">${IC('flame', 20)}</span></button>`;
+}
+/* крупная цифра или слово всегда по ширине экрана; иллюстрация занимает только свободное место и не обрезается */
+function yearFit(){
+  const box = document.querySelector('#yrov .yr-box'); if (!box) return;
+  const v = box.querySelector('.yr-v');
+  if (v) {
+    const short = innerHeight < 700, max = box.clientWidth - 44;
+    let f = v.classList.contains('w') ? 62 : (+v.dataset.n < 100 ? (short ? 150 : 180) : 128);
+    const now = v.textContent; if (v.dataset.n) v.textContent = numSep(+v.dataset.n);
+    v.style.fontSize = f + 'px';
+    while (f > 22 && v.offsetWidth > max) v.style.fontSize = (--f) + 'px';
+    v.textContent = now;
+  }
+  const art = box.querySelector('.yr-art'), top = box.querySelector('.yr-top'), sl = box.querySelector('.yr-sl');
+  if (!art || !top || !sl) return;
+  const y0 = top.offsetTop + top.offsetHeight + 6, h = sl.offsetTop - y0 - 10, z = Math.min(box.clientWidth * .87, h, 360);
+  art.style.display = z < 110 ? 'none' : '';
+  art.style.width = z + 'px'; art.style.left = (box.clientWidth - z) / 2 + 'px'; art.style.top = y0 + (h - z) / 2 + 'px';
+}
+function yearCount(){
+  const v = document.querySelector('#yrov .yr-v[data-n]'); if (!v || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const n = +v.dataset.n, t0 = performance.now();
+  const step = t => { if (!v.isConnected) return; const k = Math.min(1, (t - t0) / 900); v.textContent = numSep(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  v.textContent = '0'; requestAnimationFrame(step);
+}
+function yearOpen(month){
+  const y = yearNum() || new Date().getFullYear(), d = month ? monthData(valid()) : yearData(valid(), y); if (!d) { toast(month ? 'В этом месяце пока нет тренировок' : 'За этот год пока нет тренировок'); return; }
   yearClose(); YR.d = d; YR.i = 0;
   const o = document.createElement('div'); o.id = 'yrov';
   o.addEventListener('click', e => {
@@ -14953,21 +15018,35 @@ function yearOpen(){
 function yearDraw(){
   const o = document.getElementById('yrov'); if (!o) return;
   const S6 = yearSlides(YR.d), last = YR.i === S6.length - 1;
-  o.innerHTML = `<div class="yr-box" style="--c:${YR_TINT[YR.i]}">${AX.gl.defs}${yearArt(YR.i, YR.d)}<div class="yr-bar">${S6.map((_, i) => `<i class="${i < YR.i ? 'done' : i === YR.i ? (last ? 'done' : 'cur') : ''}"></i>`).join('')}</div><button type="button" class="yr-x" aria-label="Закрыть">✕</button><div class="yr-sl">${S6[YR.i]}</div>${last ? '<button type="button" class="yr-sh">Поделиться</button>' : ''}</div>`;
+  o.innerHTML = `<div class="yr-box" style="--c:${YR_TINT[YR.i]}">${AX.gl.defs}${yearArt(YR.i, YR.d)}<div class="yr-bar">${S6.map((_, i) => `<i class="${i < YR.i ? 'done' : i === YR.i ? (last ? 'done' : 'cur') : ''}"></i>`).join('')}</div><div class="yr-top"><span class="yr-brand">VOOB</span><button type="button" class="yr-x" aria-label="Закрыть">✕</button></div><div class="yr-sl">${S6[YR.i]}</div>${last ? `<button type="button" class="yr-sh">${IC('share', 18)}<span>Поделиться</span></button>` : ''}</div>`;
+  yearFit(); yearCount(); setTimeout(yearFit, 60); if (document.fonts) document.fonts.ready.then(yearFit);
   clearTimeout(YR.t); if (!last) YR.t = setTimeout(() => yearGo(1), 5000);
 }
 function yearGo(k){ const n = clamp(YR.i + k, 0, 5); if (n === YR.i) return; YR.i = n; hap.tap(); yearDraw(); }
 function yearClose(){ clearTimeout(YR.t); const o = document.getElementById('yrov'); if (o) o.remove(); }
 async function yearShare(){
   const d = YR.d, cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1920; const c = cv.getContext('2d');
-  const g = c.createLinearGradient(0, 0, 1080, 1920); g.addColorStop(0, '#5b43e8'); g.addColorStop(.55, '#b43f86'); g.addColorStop(1, '#e0704a'); c.fillStyle = g; c.fillRect(0, 0, 1080, 1920);
-  c.fillStyle = '#fff'; c.textBaseline = 'alphabetic';
-  const txt = (t, x, y, px, w, a) => { c.globalAlpha = a || 1; c.font = `${w || 800} ${px}px Unbounded, system-ui, sans-serif`; c.fillText(t, x, y, 1080 - x - 60); c.globalAlpha = 1; };
-  txt('VOOB', 90, 170, 54); txt(trS('Твой {0}').replace('{0}', d.y), 90, 400, 96);
-  [[numSep(d.n), 'тренировок'], [numSep(d.min), 'минут'], [String(d.days), 'активных дней'], [String(d.best), 'дней подряд']].forEach((r, i) => { const y = 640 + i * 240; txt(r[0], 90, y, 130); txt(trS(r[1]), 92, y + 58, 40, 600, .75); });
-  txt('t.me/voobkz_bot', 90, 1830, 40, 600, .8);
+  c.fillStyle = '#101016'; c.fillRect(0, 0, 1080, 1920);
+  const glow = (x, y, r, col) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, col.slice(0, 7) + '00'); c.fillStyle = g; c.fillRect(0, 0, 1080, 1920); };
+  glow(900, 220, 1100, '#ffc94a80'); glow(0, 1920, 1000, '#7c6bff70');
+  try { await Promise.all([500, 900].map(w => document.fonts.load(`${w} 40px 'Unbounded Afisha'`, 'VOOBТвойжқ0'))); } catch (e) {}
+  try {   // тот же стеклянный кубок, что на экране
+    const defs = (AX.gl.defs.match(/<defs>[\s\S]*<\/defs>/) || [''])[0];
+    const svg = AX.gl.cup().replace(/^<svg[^>]*>/, `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="-15 -15 130 130">${defs}`);
+    const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await img.decode();
+    c.drawImage(img, 90, 170, 900, 900);
+  } catch (e) {}
+  c.textBaseline = 'alphabetic';
+  const txt = (t, x, y, px, w, a, mw) => { c.fillStyle = '#fff'; c.globalAlpha = a || 1; c.font = `${w || 900} ${px}px 'Unbounded Afisha', Unbounded, system-ui, sans-serif`; c.fillText(t, x, y, mw || 1080 - x - 60); c.globalAlpha = 1; };
+  txt('VOOB', 80, 150, 54, 900); txt(d.mo ? `${d.name} ${d.y}` : trS('Твой {0}').replace('{0}', d.y), 80, 1150, 96, 900);
+  [...yrStats(d, d.days, 0).slice(0, 3), [String(d.best), plural(d.best, ['день подряд', 'дня подряд', 'дней подряд'])]].forEach((r, i) => {
+    const x = 80 + (i % 2) * 470, y = 1210 + Math.floor(i / 2) * 260;
+    c.fillStyle = '#ffffff14'; c.strokeStyle = '#ffffff2e'; c.lineWidth = 2; c.beginPath(); if (c.roundRect) c.roundRect(x, y, 450, 240, 44); else c.rect(x, y, 450, 240); c.fill(); c.stroke();
+    txt(r[0], x + 38, y + 128, 88, 900, 1, 380); txt(trS(r[1]), x + 40, y + 190, 34, 500, .65, 380);
+  });
+  txt('t.me/voobkz_bot', 80, 1840, 40, 500, .8);
   const blob = await new Promise(r => cv.toBlob(r, 'image/png')); if (!blob) return;
-  const name = `VOOB_${d.y}.png`;
+  const name = d.mo ? `VOOB_${d.y}_${String(new Date().getMonth() + 1).padStart(2, '0')}.png` : `VOOB_${d.y}.png`;
   try { const f = new File([blob], name, {type:'image/png'}); if (navigator.canShare && navigator.canShare({files:[f]})) { await navigator.share({files:[f], title:'VOOB'}); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
   const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
 }
@@ -15061,6 +15140,7 @@ if (inWeb) window.addEventListener('keydown', e => {
 [["en", {"Твой {0}": "Your {0}", "Год в движении за минуту": "Your year in motion in a minute", "тренировок за год": "workouts this year", "В движении": "In motion", "минут. Это время ты подарил себе": "minutes. Time you gave yourself", "Любимый вид": "Favourite activity", "Раз за год:": "Times this year:", "Лучший месяц": "Best month", "Минут в движении:": "Minutes in motion:", "Лучшая серия": "Best streak", "дней подряд": "days in a row", "Итоги {0}": "{0} recap", "тренировок": "workouts", "минут": "minutes", "активных дней": "active days", "очков XP": "XP points", "Увидимся в новом году движения": "See you in a new year of movement", "За этот год пока нет тренировок": "No workouts this year yet", "Вместе за месяц": "Together this month", "из": "of", "Твой вклад:": "Your share:", "Первая тренировка есть!": "First workout done!", "Поставь VOOB на экран «Домой», и он будет открываться в одно нажатие": "Add VOOB to your Home Screen to open it in one tap", "Добавить на экран «Домой»": "Add to Home Screen", "Не сейчас": "Not now", "Выпить 250 мл воды": "Drink 250 ml of water", "Взвеситься": "Log weight", "Пригласить друга": "Invite a friend", "Сменить тему": "Switch theme", "Итоги года": "Year recap", "Что сделать?": "What to do?", "Ничего не нашлось": "Nothing found"}], ["kk", {"Твой {0}": "Сенің {0} жылың", "Год в движении за минуту": "Қозғалыс жылы бір минутта", "тренировок за год": "жыл ішіндегі жаттығу", "В движении": "Қозғалыста", "минут. Это время ты подарил себе": "минут. Бұл өзіңе сыйлаған уақыт", "Любимый вид": "Сүйікті түрі", "Раз за год:": "Жыл ішінде рет:", "Лучший месяц": "Үздік ай", "Минут в движении:": "Қозғалыстағы минут:", "Лучшая серия": "Үздік серия", "дней подряд": "күн қатарынан", "Итоги {0}": "{0} қорытындысы", "тренировок": "жаттығу", "минут": "минут", "активных дней": "белсенді күн", "очков XP": "XP ұпайы", "Увидимся в новом году движения": "Жаңа қозғалыс жылында кездесеміз", "За этот год пока нет тренировок": "Бұл жылы әзірге жаттығу жоқ", "Вместе за месяц": "Бір айда бірге", "из": "/", "Твой вклад:": "Сенің үлесің:", "Первая тренировка есть!": "Алғашқы жаттығу дайын!", "Поставь VOOB на экран «Домой», и он будет открываться в одно нажатие": "VOOB-ты «Басты» экранға қос, бір басумен ашылады", "Добавить на экран «Домой»": "«Басты» экранға қосу", "Не сейчас": "Қазір емес", "Выпить 250 мл воды": "250 мл су ішу", "Взвеситься": "Салмақ өлшеу", "Пригласить друга": "Дос шақыру", "Сменить тему": "Тақырыпты ауыстыру", "Итоги года": "Жыл қорытындысы", "Что сделать?": "Не істейміз?", "Ничего не нашлось": "Ештеңе табылмады"}]].forEach(([l, d]) => Object.keys(d).forEach(k => { if (!(k in I18N[l])) I18N[l][k] = d[k]; }));
 const ACT = {
   yropen: () => yearOpen(),
+  mropen: () => yearOpen(true),
   a2hs: () => { hap.imp(); closeSheet(); try { tg.addToHomeScreen(); } catch (e) {} },
   a2hsno: () => { hap.tap(); closeSheet(); },
   tab: el => { if (el.dataset.tab === 'me' && S.tab === 'me' && S.meSet && !S.fprof && !S.app) { ACT.mesback(); return; }   // v1.1310: повторный тап по «Я» — шаг назад в профиль
@@ -15621,7 +15701,7 @@ const AX = (function(){
     };
     const mark = (dd, w, col) => { col = col || '#fff'; const a = ' stroke-linecap="round" stroke-linejoin="round" fill="none"'; return `<path d="${dd}" stroke="${col}" stroke-width="${w + 2}"${a} opacity=".5" filter="url(#glb3)"/><path d="${dd}" stroke="${col}" stroke-width="${w}"${a}/>`; };
     const sp = (x, y, s, dl) => `<path class="gltw" style="animation-delay:${dl}s" d="M${x} ${y - s}Q${x} ${y} ${x + s} ${y}Q${x} ${y} ${x} ${y + s}Q${x} ${y} ${x - s} ${y}Q${x} ${y} ${x} ${y - s}z" fill="#fff"/>`;
-    const defs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="glF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".5" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity=".07"/></linearGradient><linearGradient id="glE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".98"/><stop offset=".45" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient><linearGradient id="glR" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7fe9ff"/><stop offset=".55" stop-color="#ff8ae6"/><stop offset="1" stop-color="#fff"/></linearGradient><linearGradient id="glW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd8ff"/><stop offset="1" stop-color="#2f6bff"/></linearGradient><linearGradient id="glA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8ffe6" stop-opacity=".55"/><stop offset="1" stop-color="#b8ffe6" stop-opacity="0"/></linearGradient><linearGradient id="glL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#d6fff0"/><stop offset="1" stop-color="#fff"/></linearGradient><filter id="glb2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6"/></filter><filter id="glb3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter><filter id="glb8" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="9"/></filter></defs></svg>`;
+    const defs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="glF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".5" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity=".07"/></linearGradient><linearGradient id="glE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".98"/><stop offset=".45" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient><linearGradient id="glR" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7fe9ff"/><stop offset=".55" stop-color="#ff8ae6"/><stop offset="1" stop-color="#fff"/></linearGradient><linearGradient id="glW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd8ff"/><stop offset="1" stop-color="#2f6bff"/></linearGradient><linearGradient id="glA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8ffe6" stop-opacity=".55"/><stop offset="1" stop-color="#b8ffe6" stop-opacity="0"/></linearGradient><linearGradient id="glL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#d6fff0"/><stop offset="1" stop-color="#fff"/></linearGradient><filter id="glb2" filterUnits="userSpaceOnUse" x="-60" y="-60" width="240" height="220"><feGaussianBlur stdDeviation="1.6"/></filter><filter id="glb3" filterUnits="userSpaceOnUse" x="-60" y="-60" width="240" height="220"><feGaussianBlur stdDeviation="3"/></filter><filter id="glb8" filterUnits="userSpaceOnUse" x="-60" y="-60" width="240" height="220"><feGaussianBlur stdDeviation="9"/></filter></defs></svg>`;
     const st = (d, o, w, c) => `<path d="${d}" stroke="${c || '#fff'}" stroke-opacity="${o}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
     const art = src => {   // v1.1281: статика с блюрами — отдельно (рисуется один раз), анимированное (волна <!--L-->, искры .gltw) — в своих svg-слоях
       const tag = (src.match(/^<svg[^>]*>/) || ['<svg viewBox="0 0 100 100">'])[0], vb = (tag.match(/viewBox="[^"]*"/) || ['viewBox="0 0 100 100"'])[0];
